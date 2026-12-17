@@ -195,7 +195,7 @@
             <!-- Kolom Kiri: Foto Armada + Dark Quote Strip Terintegrasi -->
             <div class="lg:col-span-5">
                 <div class="border border-slate-200 overflow-hidden bg-white">
-                    <img src="{{ asset('images/dokumgsc (6).jpg') }}"
+                    <img src="{{ asset('images/dokumgsc (6).JPG') }}"
                          alt="Pusat Operasional & Armada Ambulans Siaga"
                          class="w-full aspect-[4/3] object-cover block">
                     <div class="bg-[#077A97] text-white p-5 sm:p-6">
@@ -325,7 +325,7 @@
                 <!-- Card 1: Ambulans Darurat -->
                 <article class="bg-white border border-slate-200/90 hover:border-primary-600/50 transition-colors overflow-hidden flex flex-col">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100">
-                        <img src="{{ asset('images/dokumgsc (3).jpg') }}"
+                        <img src="{{ asset('images/dokumgsc (3).JPG') }}"
                              alt="Ambulans Gawat Darurat"
                              class="w-full h-full object-cover">
                     </div>
@@ -347,7 +347,7 @@
                 <!-- Card 2: Logistik Tanggap Bencana -->
                 <article class="bg-white border border-slate-200/90 hover:border-primary-600/50 transition-colors overflow-hidden flex flex-col">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100">
-                        <img src="{{ asset('images/dokumgsc (14).jpg') }}"
+                        <img src="{{ asset('images/dokumgsc (14).JPG') }}"
                              alt="Logistik & Tanggap Bencana"
                              class="w-full h-full object-cover">
                     </div>
@@ -369,7 +369,7 @@
                 <!-- Card 3: Pendampingan Sosial Dhuafa -->
                 <article class="bg-white border border-slate-200/90 hover:border-primary-600/50 transition-colors overflow-hidden flex flex-col">
                     <div class="aspect-[16/10] overflow-hidden bg-slate-100">
-                        <img src="{{ asset('images/dokumgsc (5).jpg') }}"
+                        <img src="{{ asset('images/dokumgsc (5).JPG') }}"
                              alt="Pendampingan Sosial Dhuafa"
                              class="w-full h-full object-cover">
                     </div>
@@ -545,10 +545,10 @@
                      x-data="{
                          active: 0,
                          slides: [
-                             { src: '{{ asset('images/dokumgsc (27).jpg') }}', caption: 'Tim Relawan & Operasional Lapangan GSC' },
-                             { src: '{{ asset('images/dokumgsc (7).jpg') }}', caption: 'Kesiapsiagaan Armada Ambulans Siaga' },
-                             { src: '{{ asset('images/mitra.jpg') }}', caption: 'Kolaborasi Lintas Mitra Layanan Kesehatan' },
-                             { src: '{{ asset('images/dokumgsc (28).jpg') }}', caption: 'Pelayanan Evakuasi & Kemanusiaan 24 Jam' }
+                             { src: '{{ asset('images/dokumgsc (27).JPG') }}', caption: 'Tim Relawan & Operasional Lapangan GSC' },
+                             { src: '{{ asset('images/dokumgsc (7).JPG') }}', caption: 'Kesiapsiagaan Armada Ambulans Siaga' },
+                             { src: '{{ asset('images/mitra.JPG') }}', caption: 'Kolaborasi Lintas Mitra Layanan Kesehatan' },
+                             { src: '{{ asset('images/dokumgsc (28).JPG') }}', caption: 'Pelayanan Evakuasi & Kemanusiaan 24 Jam' }
                          ],
                          next() { this.active = (this.active + 1) % this.slides.length; },
                          prev() { this.active = (this.active - 1 + this.slides.length) % this.slides.length; }

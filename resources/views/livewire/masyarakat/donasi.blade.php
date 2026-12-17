@@ -539,7 +539,7 @@
                 {
                     type: 'video',
                     src: '{{ asset('images/videogsc (2).mp4') }}',
-                    thumb: '{{ asset('images/mitra.jpg') }}',
+                    thumb: '{{ asset('images/mitra.JPG') }}',
                     badge: 'Video Testimoni',
                     title: 'Video Testimoni: Pelayanan Ramah & Siaga 24 Jam',
                     desc: 'Testimoni warga dan kerabat atas dedikasi supir serta relawan Ambulans Siaga dalam melayani masyarakat.'

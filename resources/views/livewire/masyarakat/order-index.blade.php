@@ -5,7 +5,7 @@
     <section class="relative pt-20 overflow-hidden bg-[#077A97]">
         <!-- Background Image -->
         <div class="absolute inset-0 z-0 bg-cover bg-center"
-             style="background-image: url('{{ asset('images/dokumgsc (6).jpg') }}');">
+             style="background-image: url('{{ asset('images/dokumgsc (6).JPG') }}');">
             <div class="absolute inset-0 bg-black/25"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></div>
         </div>
