@@ -13,11 +13,17 @@ class EmailVerificationNotificationController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        if ($request->user()->hasVerifiedEmail()) {
+        if (! config('auth.otp_enabled', true) || $request->user()->hasVerifiedEmail()) {
             return redirect()->intended(route('dashboard', absolute: false));
         }
 
-        $request->user()->sendEmailVerificationNotification();
+        try {
+            $request->user()->sendEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Gagal mengirim email verifikasi: ' . $e->getMessage());
+
+            return back()->with('error', 'Server email (SMTP) belum dikonfigurasi. Silakan gunakan verifikasi OTP atau hubungi admin.');
+        }
 
         return back()->with('status', 'verification-link-sent');
     }

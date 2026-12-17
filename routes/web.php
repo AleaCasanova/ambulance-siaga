@@ -45,8 +45,13 @@ Route::get('/order/{id}/complete', OrderComplete::class)->middleware('auth')->na
 Route::get('/order/{id}/tracking', OrderTracking::class)->name('masyarakat.tracking');
 
 // Smart Redirector untuk /dashboard berdasarkan Role
-Route::middleware(['auth', 'verified'])->get('/dashboard', function () {
+Route::middleware('auth')->get('/dashboard', function () {
     $user = auth()->user();
+
+    if (config('auth.otp_enabled', true) && ! $user->hasVerifiedEmail()) {
+        session(['verification_email' => $user->email]);
+        return redirect()->route('verification.otp.show');
+    }
 
     if ($user->hasRole('admin')) {
         return redirect()->route('filament.admin.pages.dashboard');

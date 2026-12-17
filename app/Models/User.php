@@ -168,4 +168,20 @@ class User extends Authenticatable implements MustVerifyEmail, FilamentUser, Has
     {
         return $this->avatar_url;
     }
+
+    /**
+     * Cegah kegagalan SMTP memicu HTTP 500 saat notifikasi verifikasi dikirim.
+     */
+    public function sendEmailVerificationNotification(): void
+    {
+        if (! config('auth.otp_enabled', true)) {
+            return;
+        }
+
+        try {
+            parent::sendEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('SMTP gagal saat mengirim email verifikasi: ' . $e->getMessage());
+        }
+    }
 }

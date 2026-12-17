@@ -28,6 +28,7 @@ class UserSeeder extends Seeder
                 'role_id'  => $adminRole->id,
                 'phone'    => '081234560001',
                 'is_active' => true,
+                'email_verified_at' => now(),
             ]
         );
 
@@ -40,6 +41,7 @@ class UserSeeder extends Seeder
                 'role_id'  => $operatorRole->id,
                 'phone'    => '081234560002',
                 'is_active' => true,
+                'email_verified_at' => now(),
             ]
         );
 
@@ -52,6 +54,7 @@ class UserSeeder extends Seeder
                 'role_id'  => $supirRole->id,
                 'phone'    => '081234560003',
                 'is_active' => true,
+                'email_verified_at' => now(),
             ]
         );
 
@@ -80,6 +83,7 @@ class UserSeeder extends Seeder
                 'role_id'  => $supirRole->id,
                 'phone'    => '081234560004',
                 'is_active' => true,
+                'email_verified_at' => now(),
             ]
         );
 
@@ -108,6 +112,7 @@ class UserSeeder extends Seeder
                 'role_id'  => $masyarakatRole->id,
                 'phone'    => '081234560005',
                 'is_active' => true,
+                'email_verified_at' => now(),
             ]
         );
 
@@ -131,6 +136,7 @@ class UserSeeder extends Seeder
                 'role_id'  => $masyarakatRole->id,
                 'phone'    => '081234560006',
                 'is_active' => true,
+                'email_verified_at' => now(),
             ]
         );
 
@@ -155,6 +161,7 @@ class UserSeeder extends Seeder
                     'role_id'   => $mitraRole->id,
                     'phone'     => '081234560007',
                     'is_active' => true,
+                    'email_verified_at' => now(),
                 ]
             );
         }

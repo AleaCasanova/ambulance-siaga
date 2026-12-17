@@ -12,6 +12,12 @@
                 </div>
             @endif
 
+            @if (session('error'))
+                <div class="mb-4 font-semibold text-xs text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl">
+                    {{ session('error') }}
+                </div>
+            @endif
+
             <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <form method="POST" action="{{ route('verification.send') }}" class="w-full sm:w-auto">
                     @csrf
