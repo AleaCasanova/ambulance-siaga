@@ -11,10 +11,11 @@ class Ulasan extends Component
 {
     use WithPagination;
 
-    // Filter & Sorting ala Play Store
+    // Filter, Sorting & Toggle Tampilan Ringkas
     public string $ratingFilter = 'all';
     public string $statusFilter = 'all';
     public string $sortBy = 'latest';
+    public bool $showAll = false;
 
     // Form Kirim Ulasan Publik
     public string $feedbackNama = '';
@@ -56,6 +57,12 @@ class Ulasan extends Component
     public function setStatusFilter(string $filter): void
     {
         $this->statusFilter = $filter;
+        $this->resetPage();
+    }
+
+    public function toggleShowAll(): void
+    {
+        $this->showAll = ! $this->showAll;
         $this->resetPage();
     }
 
@@ -188,8 +195,8 @@ class Ulasan extends Component
 
         if ($this->statusFilter === 'replied') {
             $query->whereNotNull('admin_reply')->where('admin_reply', '!=', '');
-        } elseif ($this->statusFilter === 'verified') {
-            $query->whereNotNull('pemesanan_id');
+        } elseif ($this->statusFilter === 'unreplied') {
+            $query->where(fn ($q) => $q->whereNull('admin_reply')->orWhere('admin_reply', ''));
         }
 
         match ($this->sortBy) {
@@ -198,10 +205,14 @@ class Ulasan extends Component
             default => $query->orderByDesc('created_at'),
         };
 
-        $reviews = $query->paginate(9);
+        $filteredTotal = (clone $query)->count();
+        $reviews = $this->showAll
+            ? $query->paginate(9)
+            : $query->take(3)->get();
 
         return view('livewire.masyarakat.ulasan', [
             'reviews' => $reviews,
+            'filteredTotal' => $filteredTotal,
             'averageRating' => $averageRating,
             'totalReviews' => $totalReviews,
             'repliedCount' => $repliedCount,

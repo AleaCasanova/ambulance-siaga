@@ -122,46 +122,89 @@
                 </div>
             </div>
 
-            <!-- Filter & Sorting Bar ala Play Store -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
-                <div class="flex flex-wrap items-center gap-2">
-                    @foreach([
-                        'all' => 'Semua Bintang',
-                        '5' => '5 Bintang',
-                        '4' => '4 Bintang',
-                        'low' => '1–3 Bintang',
-                    ] as $key => $label)
+            <!-- Filter & Sorting Bar ala Play Store (Collapsible agar Rapi di Mobile & Desktop) -->
+            @php
+                $activeFilterCount = ($ratingFilter !== 'all' ? 1 : 0) + ($statusFilter !== 'all' ? 1 : 0);
+            @endphp
+            <div x-data="{ showFilters: false }" class="mb-8 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <!-- Tombol Toggle Filter -->
+                    <div class="flex items-center gap-2.5">
                         <button type="button"
-                                wire:click="setRatingFilter('{{ $key }}')"
-                                class="px-3.5 py-2 rounded-[5px] text-xs font-bold uppercase tracking-[0.05em] border transition-colors cursor-pointer {{ $ratingFilter === $key ? 'bg-[#077A97] text-white border-[#077A97]' : 'bg-white text-[#334155] border-[#CBD5E1] hover:bg-[#EDF6F8] hover:border-[#077A97]' }}">
-                            {{ $label }}
+                                @click="showFilters = !showFilters"
+                                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-[5px] text-xs font-bold uppercase tracking-[0.05em] border transition-colors cursor-pointer"
+                                :class="showFilters || {{ $activeFilterCount > 0 ? 'true' : 'false' }} ? 'bg-[#077A97] text-white border-[#077A97]' : 'bg-white text-[#334155] border-[#CBD5E1] hover:bg-[#EDF6F8] hover:border-[#077A97]'">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                            </svg>
+                            <span>Filter Ulasan{{ $activeFilterCount > 0 ? ' (' . $activeFilterCount . ')' : '' }}</span>
+                            <svg class="w-3.5 h-3.5 transition-transform duration-200" :class="showFilters ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                            </svg>
                         </button>
-                    @endforeach
 
-                    <span class="hidden sm:inline-block h-5 w-[1px] bg-[#E2E8F0] mx-1"></span>
+                        @if($activeFilterCount > 0)
+                            <button type="button"
+                                    wire:click="setRatingFilter('all'); setStatusFilter('all')"
+                                    class="text-xs font-bold text-[#095E70] hover:text-[#077A97] underline underline-offset-2 cursor-pointer">
+                                Reset Filter
+                            </button>
+                        @endif
+                    </div>
 
-                    @foreach([
-                        'all' => 'Semua Status',
-                        'replied' => 'Dibalas Admin',
-                        'verified' => 'Layanan Terverifikasi',
-                    ] as $sKey => $sLabel)
-                        <button type="button"
-                                wire:click="setStatusFilter('{{ $sKey }}')"
-                                class="px-3.5 py-2 rounded-[5px] text-xs font-bold uppercase tracking-[0.05em] border transition-colors cursor-pointer {{ $statusFilter === $sKey ? 'bg-[#095E70] text-white border-[#095E70]' : 'bg-[#F8FAFC] text-[#475569] border-[#CBD5E1] hover:bg-[#EDF6F8]' }}">
-                            {{ $sLabel }}
-                        </button>
-                    @endforeach
+                    <!-- Sort Dropdown -->
+                    <div class="flex items-center gap-2 shrink-0 ml-auto">
+                        <label for="sortBy" class="hidden sm:inline text-[11px] font-bold uppercase tracking-[0.05em] text-[#64748B]">Urutkan:</label>
+                        <select id="sortBy" wire:model.live="sortBy"
+                                class="px-3.5 py-2.5 rounded-[5px] border border-[#CBD5E1] bg-white text-xs sm:text-sm font-semibold text-[#0F172A] focus:border-[#077A97] focus:ring-2 focus:ring-[#077A97]/20">
+                            <option value="latest">Terbaru</option>
+                            <option value="highest">Rating Tertinggi</option>
+                            <option value="lowest">Rating Terendah</option>
+                        </select>
+                    </div>
                 </div>
 
-                <!-- Sort Dropdown -->
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <label for="sortBy" class="text-[11px] font-bold uppercase tracking-[0.05em] text-[#64748B]">Urutkan:</label>
-                    <select id="sortBy" wire:model.live="sortBy"
-                            class="px-3.5 py-2 rounded-[5px] border border-[#CBD5E1] bg-white text-xs sm:text-sm font-semibold text-[#0F172A] focus:border-[#077A97] focus:ring-2 focus:ring-[#077A97]/20">
-                        <option value="latest">Terbaru</option>
-                        <option value="highest">Rating Tertinggi</option>
-                        <option value="lowest">Rating Terendah</option>
-                    </select>
+                <!-- Panel Filter Tersembunyi (Muncul Saat Tombol Filter Diklik) -->
+                <div x-show="showFilters"
+                     x-transition.opacity.duration.150ms
+                     style="display: none;"
+                     class="bg-[#F8FAFC] border border-[#E2E8F0] rounded-[5px] p-4 sm:p-5 space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase tracking-[0.05em] text-[#64748B] mb-2">Filter Bintang</span>
+                            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                                @foreach([
+                                    'all' => 'Semua Bintang',
+                                    '5' => '5 Bintang',
+                                    '4' => '4 Bintang',
+                                    'low' => '1–3 Bintang',
+                                ] as $key => $label)
+                                    <button type="button"
+                                            wire:click="setRatingFilter('{{ $key }}')"
+                                            class="px-3 py-2 rounded-[5px] text-xs font-bold uppercase tracking-[0.05em] border transition-colors cursor-pointer {{ $ratingFilter === $key ? 'bg-[#077A97] text-white border-[#077A97]' : 'bg-white text-[#334155] border-[#CBD5E1] hover:bg-[#EDF6F8] hover:border-[#077A97]' }}">
+                                        {{ $label }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="block text-[11px] font-bold uppercase tracking-[0.05em] text-[#64748B] mb-2">Filter Tanggapan</span>
+                            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                                @foreach([
+                                    'all' => 'Semua Ulasan',
+                                    'replied' => 'Sudah Dibalas Admin',
+                                    'unreplied' => 'Belum Dibalas',
+                                ] as $sKey => $sLabel)
+                                    <button type="button"
+                                            wire:click="setStatusFilter('{{ $sKey }}')"
+                                            class="px-3 py-2 rounded-[5px] text-xs font-bold uppercase tracking-[0.05em] border transition-colors cursor-pointer {{ $statusFilter === $sKey ? 'bg-[#077A97] text-white border-[#077A97]' : 'bg-white text-[#334155] border-[#CBD5E1] hover:bg-[#EDF6F8] hover:border-[#077A97]' }}">
+                                        {{ $sLabel }}
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -172,26 +215,18 @@
                         <article class="bg-white border border-[#E2E8F0] rounded-[5px] p-6 flex flex-col justify-between transition-colors hover:border-[#78B7C6]">
                             <div>
                                 <!-- Header Pengulas -->
-                                <div class="flex items-start justify-between gap-3 mb-3">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <div class="w-10 h-10 rounded-full bg-[#EDF6F8] border border-[#D4EAEF] text-[#077A97] font-black text-sm flex items-center justify-center shrink-0 uppercase">
-                                            {{ mb_substr(trim($review->nama_tampil), 0, 1) }}
-                                        </div>
-                                        <div class="min-w-0">
-                                            <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A] truncate">
-                                                {{ $review->nama_tampil }}
-                                            </h3>
-                                            <p class="text-xs font-semibold text-[#077A97] truncate">
-                                                {{ $review->peran_tampil }}
-                                            </p>
-                                        </div>
+                                <div class="flex items-center gap-3 mb-3">
+                                    <div class="w-10 h-10 rounded-full bg-[#EDF6F8] border border-[#D4EAEF] text-[#077A97] font-black text-sm flex items-center justify-center shrink-0 uppercase">
+                                        {{ mb_substr(trim($review->nama_tampil), 0, 1) }}
                                     </div>
-
-                                    @if($review->pemesanan_id)
-                                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#047857] shrink-0 pt-1">
-                                            Terverifikasi
-                                        </span>
-                                    @endif
+                                    <div class="min-w-0">
+                                        <h3 class="text-sm sm:text-base font-extrabold text-[#0F172A] truncate">
+                                            {{ $review->nama_tampil }}
+                                        </h3>
+                                        <p class="text-xs font-semibold text-[#077A97] truncate">
+                                            {{ $review->peran_tampil }}
+                                        </p>
+                                    </div>
                                 </div>
 
                                 <!-- Bintang & Tanggal (Gaya Play Store) -->
@@ -236,9 +271,23 @@
                     @endforeach
                 </div>
 
-                @if($reviews->hasPages())
+                @if($showAll && $reviews->hasPages())
                     <div class="mt-8">
                         {{ $reviews->links() }}
+                    </div>
+                @endif
+
+                @if($filteredTotal > 3)
+                    <div class="mt-8 text-center">
+                        <button type="button"
+                                wire:click="toggleShowAll"
+                                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-[5px] bg-white hover:bg-[#EDF6F8] text-[#095E70] border-[1.5px] border-[#077A97] font-bold text-xs sm:text-sm uppercase tracking-[0.05em] transition-colors cursor-pointer">
+                            @if($showAll)
+                                <span>Tampilkan Lebih Sedikit (3 Terbaru)</span>
+                            @else
+                                <span>Lihat Semua Ulasan ({{ $filteredTotal }})</span>
+                            @endif
+                        </button>
                     </div>
                 @endif
             @else
