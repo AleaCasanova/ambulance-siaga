@@ -12,6 +12,7 @@ use App\Livewire\Masyarakat\OrderComplete;
 use App\Livewire\Masyarakat\OrderCreate;
 use App\Livewire\Masyarakat\OrderIndex as MasyarakatOrderIndex;
 use App\Livewire\Masyarakat\OrderTracking;
+use App\Livewire\Masyarakat\Ulasan;
 use App\Livewire\Supir\Dashboard as SupirDashboard;
 use App\Livewire\Supir\OrderShow as SupirOrderShow;
 use Illuminate\Support\Facades\Route;
@@ -34,6 +35,9 @@ Route::get('/tentang-kami', InfoGsc::class)->name('masyarakat.info');
 // Halaman Donasi Operasional
 Route::get('/donasi', Donasi::class)->name('donasi');
 Route::get('/donasi/{id}/kuitansi', [\App\Http\Controllers\KuitansiController::class, 'donasi'])->name('donasi.kuitansi');
+
+// Halaman Ulasan & Rating Masyarakat (Ala Play Store)
+Route::get('/ulasan', Ulasan::class)->name('ulasan');
 
 // Halaman Kemitraan
 Route::get('/mitra/pengemudi', MitraPengemudi::class)->name('mitra.pengemudi');

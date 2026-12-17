@@ -20,6 +20,7 @@
         ['url' => route('masyarakat.info'), 'label' => 'Tentang Kami'],
         ['url' => route('masyarakat.order.create'), 'label' => 'Pesan Ambulans'],
         ['url' => route('donasi'), 'label' => 'Donasi & Infaq'],
+        ['url' => route('ulasan'), 'label' => 'Ulasan'],
         ['url' => route('mitra.pengemudi'), 'label' => 'Mitra Driver'],
         ['url' => route('mitra.armada'), 'label' => 'Mitra Lembaga'],
     ];
@@ -31,6 +32,7 @@
                 ['url' => route('masyarakat.order.create'), 'label' => 'Pesan Ambulans'],
                 ['url' => route('masyarakat.orders.index'), 'label' => 'Riwayat Pesanan'],
                 ['url' => route('donasi'), 'label' => 'Donasi Operasional'],
+                ['url' => route('ulasan'), 'label' => 'Ulasan Layanan'],
                 ['url' => route('masyarakat.info'), 'label' => 'Tentang Kami'],
                 ['url' => route('profile.edit'), 'label' => 'Profil Saya'],
             ];

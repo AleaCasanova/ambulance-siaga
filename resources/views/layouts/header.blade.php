@@ -24,6 +24,7 @@
     $isDarkHeroPage = request()->routeIs('home') 
         || request()->routeIs('masyarakat.dashboard') 
         || request()->routeIs('donasi') 
+        || request()->routeIs('ulasan') 
         || request()->routeIs('masyarakat.info') 
         || request()->routeIs('mitra.*') 
         || request()->routeIs('masyarakat.order.create')
@@ -110,7 +111,16 @@
                 Donasi & Infaq
             </a>
 
-            <!-- 5. Dropdown Kemitraan (Guest) -->
+            <!-- 5. Ulasan -->
+            <a href="{{ route('ulasan') }}" 
+               class="{{ $navBase }} after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2.5px] after:rounded-full after:transition-all after:duration-200"
+               :class="(!scrolled && isDarkHero)
+                    ? '{{ request()->routeIs('ulasan') ? 'text-white font-extrabold after:bg-primary-300 after:scale-x-100' : 'text-white/80 hover:text-white after:bg-primary-300 after:scale-x-0 hover:after:scale-x-100' }}'
+                    : '{{ request()->routeIs('ulasan') ? 'text-primary-600 font-extrabold after:bg-primary-600 after:scale-x-100' : 'text-slate-700 hover:text-primary-600 after:bg-primary-600 after:scale-x-0 hover:after:scale-x-100' }}'">
+                Ulasan
+            </a>
+
+            <!-- 6. Dropdown Kemitraan (Guest) -->
             <div class="relative" x-data="{ dropMitra: false }">
                 <button @click="dropMitra = !dropMitra" @click.outside="dropMitra = false" 
                         class="flex items-center gap-1 {{ $navBase }} after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2.5px] after:rounded-full after:transition-all after:duration-200"
@@ -175,7 +185,16 @@
                     Donasi
                 </a>
 
-                <!-- 5. Dropdown Informasi & Layanan (Masyarakat) -->
+                <!-- 5. Ulasan -->
+                <a href="{{ route('ulasan') }}" 
+                   class="{{ $navBase }} after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2.5px] after:rounded-full after:transition-all after:duration-200"
+                   :class="(!scrolled && isDarkHero)
+                        ? '{{ request()->routeIs('ulasan') ? 'text-white font-extrabold after:bg-primary-300 after:scale-x-100' : 'text-white/80 hover:text-white after:bg-primary-300 after:scale-x-0 hover:after:scale-x-100' }}'
+                        : '{{ request()->routeIs('ulasan') ? 'text-primary-600 font-extrabold after:bg-primary-600 after:scale-x-100' : 'text-slate-700 hover:text-primary-600 after:bg-primary-600 after:scale-x-0 hover:after:scale-x-100' }}'">
+                    Ulasan
+                </a>
+
+                <!-- 6. Dropdown Informasi & Layanan (Masyarakat) -->
                 <div class="relative" x-data="{ dropInfoUser: false }">
                     <button @click="dropInfoUser = !dropInfoUser" @click.outside="dropInfoUser = false" 
                             class="flex items-center gap-1 {{ $navBase }} after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2.5px] after:rounded-full after:transition-all after:duration-200"
@@ -483,6 +502,11 @@
                     <a href="{{ route('donasi') }}" @click="mobileMenuOpen = false"
                        class="block py-3 text-base font-bold transition-colors {{ request()->routeIs('donasi') ? 'text-primary-600' : 'text-slate-700 hover:text-primary-600' }}">
                         Donasi & Infaq
+                    </a>
+
+                    <a href="{{ route('ulasan') }}" @click="mobileMenuOpen = false"
+                       class="block py-3 text-base font-bold transition-colors {{ request()->routeIs('ulasan') ? 'text-primary-600' : 'text-slate-700 hover:text-primary-600' }}">
+                        Ulasan
                     </a>
 
                     <div x-data="{ openKemitraan: {{ request()->routeIs('mitra.*') ? 'true' : 'false' }} }" class="py-1">

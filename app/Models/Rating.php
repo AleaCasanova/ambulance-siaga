@@ -20,7 +20,21 @@ class Rating extends Model
         'asal_kota',
         'skor',
         'ulasan',
+        'admin_reply',
+        'replied_by',
+        'replied_at',
+        'is_published',
+        'ip_address',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'skor' => 'integer',
+            'is_published' => 'boolean',
+            'replied_at' => 'datetime',
+        ];
+    }
 
     public function pemesanan()
     {
@@ -35,6 +49,16 @@ class Rating extends Model
     public function supir()
     {
         return $this->belongsTo(Supir::class);
+    }
+
+    public function replier()
+    {
+        return $this->belongsTo(User::class, 'replied_by');
+    }
+
+    public function scopePublished($query)
+    {
+        return $query->where('is_published', true);
     }
 
     public function getNamaTampilAttribute()
