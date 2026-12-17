@@ -66,6 +66,8 @@ class RegisteredSupirController extends Controller
         $cleanPhone = preg_replace('/^(\+?62|0)+/', '', $request->phone);
         $formattedPhone = '0' . $cleanPhone;
 
+        $otpEnabled = (bool) config('auth.otp_enabled', true);
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -74,7 +76,7 @@ class RegisteredSupirController extends Controller
             'password' => Hash::make($request->password),
             'role_id' => $supirRole?->id,
             'is_active' => false, // Supir must be verified by admin
-            'email_verified_at' => null,
+            'email_verified_at' => $otpEnabled ? null : now(),
         ]);
 
         // Upload Dokumen Pendukung Supir
@@ -106,6 +108,16 @@ class RegisteredSupirController extends Controller
 
         event(new Registered($user));
 
+        // Kirim notifikasi sistem & email ke Administrator
+        \App\Services\AdminNotificationService::notifyNewSupirRegistered($user, [
+            'nomor_sim' => $request->nomor_sim,
+            'plat_nomor' => $request->plat_nomor,
+        ]);
+
+        if (! $otpEnabled) {
+            return redirect()->route('login')->with('status', 'Pendaftaran pengemudi berhasil! Data Anda telah dikirim ke Admin untuk proses verifikasi aktivasi akun.');
+        }
+
         // Generate 6-digit OTP code and send via email
         $otpData = OtpVerification::generateForUser($user, 5);
 
@@ -117,12 +129,6 @@ class RegisteredSupirController extends Controller
 
         // Save email in session for OTP page
         session(['verification_email' => $user->email]);
-
-        // Kirim notifikasi sistem & email ke Administrator
-        \App\Services\AdminNotificationService::notifyNewSupirRegistered($user, [
-            'nomor_sim' => $request->nomor_sim,
-            'plat_nomor' => $request->plat_nomor,
-        ]);
 
         return redirect()->route('verification.otp.show')->with('status', 'Pendaftaran pengemudi berhasil! Silakan periksa email Anda dan masukkan kode OTP 6-digit untuk verifikasi. Notifikasi telah dikirim ke Admin untuk proses verifikasi.');
     }

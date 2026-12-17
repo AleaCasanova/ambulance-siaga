@@ -1,6 +1,6 @@
 <x-guest-layout>
     <div class="w-full max-w-md sm:max-w-[500px] mx-auto">
-        <div class="bg-transparent sm:bg-white rounded-none sm:rounded-3xl p-0 sm:p-6 shadow-none sm:shadow-[0_15px_40px_-10px_rgba(0,156,166,0.15)] border-0 sm:border sm:border-slate-100">
+        <div class="bg-transparent sm:bg-white rounded-none sm:rounded-3xl p-0 sm:p-6 shadow-none sm:shadow-[0_15px_40px_-10px_rgba(9,94,112,0.18)] border-0 sm:border sm:border-slate-100">
             <h2 class="text-2xl font-black text-slate-900 mb-2">Verifikasi Email Anda</h2>
             <div class="mb-4 text-xs font-medium text-slate-500 leading-relaxed">
                 {{ __('Terima kasih telah mendaftar! Sebelum memulai, silakan verifikasi alamat email Anda melalui tautan yang telah kami kirimkan ke email Anda.') }}

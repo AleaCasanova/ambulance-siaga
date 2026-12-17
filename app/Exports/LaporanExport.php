@@ -30,17 +30,17 @@ class LaporanExport
         $sheet->setTitle('Laporan Ambulans');
 
         // ====== JUDUL DOKUMEN ======
-        $sheet->mergeCells('A1:T1');
+        $sheet->mergeCells('A1:V1');
         $sheet->setCellValue('A1', 'LAPORAN PEMESANAN AMBULANS — AMBULANS SIAGA (Platform Tanggap Darurat)');
         $sheet->getStyle('A1')->applyFromArray([
             'font'      => ['bold' => true, 'size' => 14, 'color' => ['argb' => 'FFFFFFFF']],
-            'fill'      => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => 'FF0284C7']],
+            'fill'      => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => 'FF077A97']],
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER, 'vertical' => Alignment::VERTICAL_CENTER],
         ]);
         $sheet->getRowDimension(1)->setRowHeight(30);
 
         // ====== INFO PERIODE ======
-        $sheet->mergeCells('A2:T2');
+        $sheet->mergeCells('A2:V2');
         $periodText = 'Periode: ' . \Carbon\Carbon::parse($this->startDate)->format('d/m/Y') . ' s.d. ' . \Carbon\Carbon::parse($this->endDate)->format('d/m/Y');
         if ($this->statusFilter) {
             $periodText .= '  |  Filter Status: ' . ucfirst(str_replace('_', ' ', $this->statusFilter));
@@ -49,7 +49,7 @@ class LaporanExport
         $sheet->setCellValue('A2', $periodText);
         $sheet->getStyle('A2')->applyFromArray([
             'font'      => ['size' => 9, 'italic' => true, 'color' => ['argb' => 'FF475569']],
-            'fill'      => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => 'FFEFF6FF']],
+            'fill'      => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => 'FFEDF6F8']],
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
         ]);
         $sheet->getRowDimension(2)->setRowHeight(16);
@@ -76,6 +76,8 @@ class LaporanExport
             'R' => ['Waktu Selesai',  16],
             'S' => ['Rating',         10],
             'T' => ['Ulasan',         35],
+            'U' => ['Pendamping',     24],
+            'V' => ['Kelengkapan Data', 18],
         ];
 
         $headerRow = 4; // baris 3 kosong sebagai spacer
@@ -86,11 +88,11 @@ class LaporanExport
             $sheet->getColumnDimension($col)->setWidth($width);
         }
 
-        $sheet->getStyle("A{$headerRow}:T{$headerRow}")->applyFromArray([
+        $sheet->getStyle("A{$headerRow}:V{$headerRow}")->applyFromArray([
             'font'      => ['bold' => true, 'size' => 9, 'color' => ['argb' => 'FFFFFFFF']],
-            'fill'      => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => 'FF0F4C81']],
+            'fill'      => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => 'FF077A97']],
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER, 'vertical' => Alignment::VERTICAL_CENTER, 'wrapText' => true],
-            'borders'   => ['allBorders' => ['borderStyle' => Border::BORDER_THIN, 'color' => ['argb' => 'FF0284C7']]],
+            'borders'   => ['allBorders' => ['borderStyle' => Border::BORDER_THIN, 'color' => ['argb' => 'FF095E70']]],
         ]);
         $sheet->getRowDimension($headerRow)->setRowHeight(22);
 
@@ -144,6 +146,8 @@ class LaporanExport
                 'R' => $row->waktu_selesai ? $row->waktu_selesai->format('d/m/Y H:i') : '-',
                 'S' => $row->rating ? $row->rating->skor . '/5' : '-',
                 'T' => $row->rating?->ulasan ?? '-',
+                'U' => $row->nama_pendamping ? ($row->nama_pendamping . ' (' . ($row->hubungan_pendamping ?: 'Pendamping') . ')') : '-',
+                'V' => $row->status === 'dibatalkan' ? '-' : ($row->needsFormCompletion() ? 'Belum Lengkap' : 'Lengkap'),
             ];
 
             foreach ($rowData as $col => $value) {
@@ -152,13 +156,13 @@ class LaporanExport
 
             // Styling per baris
             $bgColor = $isEven ? 'FFFAFAFA' : 'FFFFFFFF';
-            $sheet->getStyle("A{$r}:T{$r}")->applyFromArray([
+            $sheet->getStyle("A{$r}:V{$r}")->applyFromArray([
                 'fill'    => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => $bgColor]],
                 'borders' => ['allBorders' => ['borderStyle' => Border::BORDER_THIN, 'color' => ['argb' => 'FFE2E8F0']]],
                 'alignment' => ['vertical' => Alignment::VERTICAL_TOP, 'wrapText' => true],
             ]);
             $sheet->getStyle("B{$r}")->applyFromArray([
-                'font' => ['bold' => true, 'color' => ['argb' => 'FF0284C7']],
+                'font' => ['bold' => true, 'color' => ['argb' => 'FF077A97']],
             ]);
 
             // Warna status
@@ -194,7 +198,7 @@ class LaporanExport
         $sheet->setCellValue("A{$rekapRow}", 'REKAP RINGKAS');
         $sheet->getStyle("A{$rekapRow}")->applyFromArray([
             'font' => ['bold' => true, 'size' => 10, 'color' => ['argb' => 'FFFFFFFF']],
-            'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => 'FF0F4C81']],
+            'fill' => ['fillType' => Fill::FILL_SOLID, 'startColor' => ['argb' => 'FF077A97']],
             'alignment' => ['horizontal' => Alignment::HORIZONTAL_CENTER],
         ]);
 

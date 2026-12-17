@@ -16,7 +16,7 @@
 
         /* ====== KOP SURAT RESMI ====== */
         .kop-surat {
-            border-bottom: 2.5px solid #0f172a;
+            border-bottom: 2.5px solid #077A97;
             padding-bottom: 8px;
             margin-bottom: 12px;
             position: relative;
@@ -65,7 +65,7 @@
             font-family: monospace;
             font-size: 8.5px;
             font-weight: bold;
-            color: #0284c7;
+            color: #077A97;
         }
 
         /* ====== EXECUTIVE SUMMARY / KPI BOX ====== */
@@ -104,8 +104,8 @@
 
         /* ====== FILTER & PERIODE INFO ====== */
         .filter-bar {
-            background: #f1f5f9;
-            border-left: 3px solid #0284c7;
+            background: #EDF6F8;
+            border-left: 3px solid #077A97;
             padding: 5px 8px;
             margin-bottom: 10px;
             font-size: 7.5px;
@@ -120,21 +120,21 @@
             margin-bottom: 15px;
         }
         table.data-table thead th {
-            background-color: #f1f5f9;
-            border: 1px solid #94a3b8;
+            background-color: #077A97;
+            border: 1px solid #095E70;
             padding: 5px 5px;
             font-weight: bold;
             text-align: left;
             text-transform: uppercase;
             font-size: 7px;
-            color: #1e293b;
+            color: #ffffff;
         }
         table.data-table tbody td {
             border: 1px solid #cbd5e1;
             padding: 4.5px 5px;
             vertical-align: top;
         }
-        td.kode { font-weight: bold; color: #0284c7; font-family: monospace; font-size: 7.5px; }
+        td.kode { font-weight: bold; color: #077A97; font-family: monospace; font-size: 7.5px; }
         td.nama { font-weight: bold; color: #0f172a; }
         .status-selesai { color: #059669; font-weight: bold; }
         .status-batal   { color: #dc2626; font-weight: bold; }
@@ -197,9 +197,9 @@
     <div class="kop-surat">
         <div class="kop-inner">
             <div class="kop-col-left">
-                <div class="kop-title">🚑 AMBULANS SIAGA — UNIT TANGGAP DARURAT</div>
-                <div class="kop-sub">Sistem Informasi Pelayanan Evakuasi Medis & Ambulans Siaga Real-Time</div>
-                <div class="kop-address">Jl. Pemuda No. 123, Kabupaten Cilacap, Jawa Tengah | Hotline: (0282) 119-000 | Email: operasional@ambulansiaga.id</div>
+                <div class="kop-title">AMBULANS SIAGA — UNIT TANGGAP DARURAT</div>
+                <div class="kop-sub">Sistem Informasi Pelayanan Evakuasi Medis &amp; Ambulans Siaga Real-Time</div>
+                <div class="kop-address">Posko Pusat Dispatch Terpadu | Hotline: (0282) 119-000 | Email: operasional@ambulansiaga.id</div>
             </div>
             <div class="kop-col-right">
                 <div class="kop-meta-box">
@@ -263,9 +263,9 @@
 
     {{-- ====== BAR INFO FILTER ====== --}}
     <div class="filter-bar">
-        📅 <strong>Periode Audit:</strong> {{ \Carbon\Carbon::parse($startDate)->translatedFormat('d F Y') }} s.d. {{ \Carbon\Carbon::parse($endDate)->translatedFormat('d F Y') }}
-        &nbsp;|&nbsp; 🔍 <strong>Filter Status:</strong> {{ $statusFilter ? ucfirst(str_replace('_', ' ', $statusFilter)) : 'Semua Status' }}
-        &nbsp;|&nbsp; 📊 <strong>Total Entitas:</strong> {{ $laporan->count() }} Data Rekap
+        <strong>Periode Audit:</strong> {{ \Carbon\Carbon::parse($startDate)->translatedFormat('d F Y') }} s.d. {{ \Carbon\Carbon::parse($endDate)->translatedFormat('d F Y') }}
+        &nbsp;|&nbsp; <strong>Filter Status:</strong> {{ $statusFilter ? ucfirst(str_replace('_', ' ', $statusFilter)) : 'Semua Status' }}
+        &nbsp;|&nbsp; <strong>Total Entitas:</strong> {{ $laporan->count() }} Data Rekap
     </div>
 
     {{-- ====== TABEL DATA ====== --}}
@@ -276,11 +276,11 @@
                 <th style="width:11%;">Kode Order</th>
                 <th style="width:8%;">Waktu</th>
                 <th style="width:14%;">Nama Pasien</th>
-                <th style="width:19%;">Lokasi Jemput</th>
-                <th style="width:19%;">RS / Faskes Rujukan</th>
+                <th style="width:18%;">Lokasi Jemput</th>
+                <th style="width:18%;">RS / Faskes Rujukan</th>
                 <th style="width:8%;">Armada</th>
                 <th style="width:10%;">Driver</th>
-                <th style="width:8%; text-align:center;">Status</th>
+                <th style="width:10%; text-align:center;">Status &amp; Data</th>
             </tr>
         </thead>
         <tbody>
@@ -298,7 +298,7 @@
                     <td class="kode">
                         {{ $row->kode_order }}
                         @if($row->rating)
-                            <div style="font-size:6.5px; color:#d97706; margin-top:1px;">★ {{ $row->rating->skor }}/5</div>
+                            <div style="font-size:6.5px; color:#d97706; margin-top:1px;">&#9733; {{ $row->rating->skor }}/5</div>
                         @endif
                     </td>
                     <td>
@@ -307,13 +307,23 @@
                     </td>
                     <td class="nama">
                         {{ $row->nama_pasien }}
-                        <div style="color:#64748b; font-size:6.5px; margin-top:1px;">NIK: {{ $row->nik_pasien ?: '-' }}</div>
+                        <div style="color:#64748b; font-size:6.5px; font-weight:normal; margin-top:1px;">NIK: {{ $row->nik_pasien ?: '-' }}</div>
+                        @if($row->nama_pendamping)
+                            <div style="color:#64748b; font-size:6.5px; font-weight:normal;">Pendamping: {{ $row->nama_pendamping }}</div>
+                        @endif
                     </td>
                     <td>{{ Str::limit($row->lokasi_jemput, 55) }}</td>
                     <td>{{ Str::limit($row->tujuan_lokasi ?? $row->rumahSakit?->nama ?? '-', 55) }}</td>
                     <td><strong>{{ $row->ambulans?->kode_ambulans ?? '-' }}</strong></td>
                     <td>{{ $row->supir?->user?->name ?? '-' }}</td>
-                    <td style="text-align:center;" class="{{ $statusClass }}">{{ $row->status_label }}</td>
+                    <td style="text-align:center;" class="{{ $statusClass }}">
+                        {{ $row->status_label }}
+                        @if($row->status !== 'dibatalkan')
+                            <div style="font-size:6px; font-weight:normal; color:{{ $row->needsFormCompletion() ? '#b45309' : '#047857' }}; margin-top:2px;">
+                                {{ $row->needsFormCompletion() ? 'Data Belum Lengkap' : 'Dokumen Lengkap' }}
+                            </div>
+                        @endif
+                    </td>
                 </tr>
             @empty
                 <tr>
@@ -335,9 +345,9 @@
             <div class="ttd-nip">Operator Tanggap Darurat</div>
         </div>
         <div class="ttd-box right">
-            <div>Cilacap, {{ now()->translatedFormat('d F Y') }}</div>
+            <div>Posko Terpadu, {{ now()->translatedFormat('d F Y') }}</div>
             <div>Mengetahui & Menyetujui:</div>
-            <div style="font-weight:bold; color:#334155;">Kepala Operasional / Pimpinan Yayasan</div>
+            <div style="font-weight:bold; color:#334155;">Kepala Koordinator Dispatch / Kemitraan</div>
             <div class="ttd-space"></div>
             <div class="ttd-name">( ................................................................ )</div>
             <div class="ttd-nip">Penanggung Jawab Operasional</div>

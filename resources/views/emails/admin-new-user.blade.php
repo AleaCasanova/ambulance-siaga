@@ -15,7 +15,7 @@
                     <!-- Header Bar -->
                     <tr>
                         <td style="background-color: #0F2747; padding: 25px 30px; text-align: center;">
-                            <div style="display: inline-block; background-color: #009CA6; color: #ffffff; font-weight: 900; font-size: 16px; padding: 8px 18px; border-radius: 8px; letter-spacing: 1px; text-transform: uppercase;">
+                            <div style="display: inline-block; background-color: #077A97; color: #ffffff; font-weight: 900; font-size: 16px; padding: 8px 18px; border-radius: 8px; letter-spacing: 1px; text-transform: uppercase;">
                                 🚑 AMBULANS SIAGA ADMIN
                             </div>
                             <div style="margin-top: 10px; color: #94a3b8; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
@@ -73,7 +73,7 @@
 
                             <!-- CTA Button -->
                             <div style="text-align: center; margin: 25px 0;">
-                                <a href="{{ $verificationUrl }}" style="display: inline-block; background-color: #009CA6; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 12px rgba(0, 156, 166, 0.25);">
+                                <a href="{{ $verificationUrl }}" style="display: inline-block; background-color: #077A97; color: #ffffff; text-decoration: none; padding: 12px 28px; border-radius: 10px; font-weight: 700; font-size: 14px; box-shadow: 0 4px 12px rgba(9, 94, 112, 0.25);">
                                     Buka Panel Verifikasi Pengguna &rarr;
                                 </a>
                             </div>

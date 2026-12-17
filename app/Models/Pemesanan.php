@@ -15,6 +15,8 @@ class Pemesanan extends Model
     protected $fillable = [
         'kode_order',
         'user_id',
+        'pasien_id',
+        'tipe_pasien',
         'supir_id',
         'ambulans_id',
         'rumah_sakit_id',
@@ -33,6 +35,9 @@ class Pemesanan extends Model
         'tanggal_jemput',
         'jam_jemput',
         'jumlah_pendamping',
+        'nama_pendamping',
+        'hubungan_pendamping',
+        'no_hp_pendamping',
         'no_hp_kontak',
         'keperluan_penggunaan',
         'status',
@@ -53,6 +58,8 @@ class Pemesanan extends Model
         'photo_country',
         'photo_taken_at',
         'photo_accuracy',
+        'foto_ktp',
+        'foto_kk',
     ];
 
     protected function casts(): array
@@ -78,6 +85,11 @@ class Pemesanan extends Model
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function pasien()
+    {
+        return $this->belongsTo(Pasien::class, 'pasien_id');
     }
 
     public function supir()
@@ -174,19 +186,19 @@ class Pemesanan extends Model
     }
 
     /**
-     * URL foto bukti verifikasi / kondisi darurat
+     * Normalisasi path berkas pada disk public menjadi URL yang valid.
      */
-    public function getPhotoUrlAttribute(): ?string
+    protected function resolvePublicDiskUrl(?string $path): ?string
     {
-        if (!$this->photo_path) {
+        if (!$path) {
             return null;
         }
 
-        if (str_starts_with($this->photo_path, 'http://') || str_starts_with($this->photo_path, 'https://') || str_starts_with($this->photo_path, 'data:')) {
-            return $this->photo_path;
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://') || str_starts_with($path, 'data:')) {
+            return $path;
         }
 
-        $cleanPath = ltrim($this->photo_path, '/');
+        $cleanPath = ltrim($path, '/');
         if (str_starts_with($cleanPath, 'storage/')) {
             $cleanPath = substr($cleanPath, 8);
         }
@@ -195,16 +207,78 @@ class Pemesanan extends Model
     }
 
     /**
-     * Cek apakah pesanan membutuhkan pelengkapan formulir medis
+     * URL foto bukti verifikasi / kondisi darurat
+     */
+    public function getPhotoUrlAttribute(): ?string
+    {
+        return $this->resolvePublicDiskUrl($this->photo_path);
+    }
+
+    /**
+     * URL foto KTP pasien
+     */
+    public function getFotoKtpUrlAttribute(): ?string
+    {
+        return $this->resolvePublicDiskUrl($this->foto_ktp);
+    }
+
+    /**
+     * URL foto Kartu Keluarga (KK) pasien
+     */
+    public function getFotoKkUrlAttribute(): ?string
+    {
+        return $this->resolvePublicDiskUrl($this->foto_kk);
+    }
+
+    /**
+     * Scope pesanan yang data pasien / dokumennya (KTP & KK) belum dilengkapi.
+     * Tetap mencakup pesanan berstatus 'selesai' agar bisa ditindaklanjuti untuk arsip layanan.
+     */
+    public function scopeIncompleteData($query)
+    {
+        return $query->where('status', '!=', 'dibatalkan')
+            ->where(function ($q) {
+                $q->where('is_form_complete', false)
+                    ->orWhereNull('is_form_complete');
+            })
+            ->where(function ($q) {
+                $q->whereNull('nik_pasien')
+                    ->orWhere('nik_pasien', '')
+                    ->orWhere('nik_pasien', '-')
+                    ->orWhereNull('usia_pasien')
+                    ->orWhere('usia_pasien', '')
+                    ->orWhere('usia_pasien', '-')
+                    ->orWhereNull('no_hp_kontak')
+                    ->orWhere('no_hp_kontak', '')
+                    ->orWhere('no_hp_kontak', '-')
+                    ->orWhereNull('foto_ktp')
+                    ->orWhere('foto_ktp', '')
+                    ->orWhereNull('foto_kk')
+                    ->orWhere('foto_kk', '');
+            });
+    }
+
+    /**
+     * Cek apakah pesanan membutuhkan pelengkapan formulir medis & dokumen (KTP/KK).
+     * Berlaku baik saat perjalanan berlangsung maupun setelah perjalanan selesai.
      */
     public function needsFormCompletion(): bool
     {
-        if (in_array($this->status, ['selesai', 'dibatalkan'])) {
+        if ($this->status === 'dibatalkan') {
             return false;
         }
         if ($this->is_form_complete) {
             return false;
         }
-        return empty($this->nik_pasien) || empty($this->usia_pasien) || empty($this->no_hp_kontak) || $this->keperluan_penggunaan === 'IGD Darurat';
+
+        return empty($this->nik_pasien)
+            || $this->nik_pasien === '-'
+            || empty($this->usia_pasien)
+            || $this->usia_pasien === '-'
+            || empty($this->no_hp_kontak)
+            || $this->no_hp_kontak === '-'
+            || empty($this->foto_ktp)
+            || empty($this->foto_kk)
+            || $this->keperluan_penggunaan === 'IGD Darurat';
     }
 }

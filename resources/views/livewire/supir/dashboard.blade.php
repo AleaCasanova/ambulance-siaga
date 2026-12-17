@@ -102,19 +102,19 @@
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <!-- Aksi 1: Tugas Masuk -->
         <a href="{{ route('supir.tugas.index') }}"
-           class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-teal-500 hover:shadow-xs transition-all flex items-center justify-between group">
+           class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 hover:border-primary-600 hover:shadow-xs transition-all flex items-center justify-between group">
             <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center group-hover:bg-teal-600 group-hover:text-white transition-colors shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center group-hover:bg-primary-600 group-hover:text-white transition-colors shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
                     </svg>
                 </div>
                 <div>
-                    <h3 class="text-sm font-bold text-slate-900 group-hover:text-teal-700 transition-colors">Tugas Masuk</h3>
+                    <h3 class="text-sm font-bold text-slate-900 group-hover:text-primary-600 transition-colors">Tugas Masuk</h3>
                     <p class="text-xs text-slate-500">{{ $pendingOrdersCount > 0 ? $pendingOrdersCount . ' tugas menunggu' : 'Tidak ada antrean' }}</p>
                 </div>
             </div>
-            <span class="text-xs font-semibold text-teal-700 group-hover:translate-x-0.5 transition-transform">Lihat →</span>
+            <span class="text-xs font-semibold text-primary-600 group-hover:translate-x-0.5 transition-transform">Lihat →</span>
         </a>
 
         <!-- Aksi 2: Navigasi Peta -->
@@ -162,7 +162,7 @@
                     <h2 class="text-sm font-bold text-slate-900">Riwayat Tugas</h2>
                     <p class="text-xs text-slate-500">Misi evakuasi yang telah berhasil diselesaikan.</p>
                 </div>
-                <a href="{{ route('supir.riwayat.index') }}" class="text-xs font-semibold text-teal-700 hover:underline">
+                <a href="{{ route('supir.riwayat.index') }}" class="text-xs font-semibold text-primary-600 hover:underline">
                     Lihat semua →
                 </a>
             </div>
@@ -220,7 +220,7 @@
                 </div>
                 <div class="flex justify-between py-1">
                     <span class="text-slate-500">Alamat Pangkalan:</span>
-                    <span class="font-medium text-slate-800 text-right">{{ $supir?->alamat_unit ?: 'Kabupaten Cilacap' }}</span>
+                    <span class="font-medium text-slate-800 text-right">{{ $supir?->alamat_unit ?: 'Wilayah Layanan Terpadu' }}</span>
                 </div>
             </div>
 

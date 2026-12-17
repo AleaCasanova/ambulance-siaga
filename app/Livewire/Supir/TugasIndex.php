@@ -172,7 +172,7 @@ class TugasIndex extends Component
                 ->map(function ($order) use ($driverLat, $driverLng) {
                     $dist = $this->calculateDistanceKm($driverLat, $driverLng, (float) $order->jemput_lat, (float) $order->jemput_lng);
                     $order->distance_km = $dist;
-                    $order->distance_text = $dist ? "{$dist} km · ±" . max(2, ceil($dist * 1.1)) . " mnt" : "Kabupaten Cilacap";
+                    $order->distance_text = $dist ? "{$dist} km · ±" . max(2, ceil($dist * 1.1)) . " mnt" : "Wilayah Layanan";
                     return $order;
                 });
         }
@@ -187,7 +187,7 @@ class TugasIndex extends Component
             ->map(function ($order) use ($driverLat, $driverLng) {
                 $dist = $this->calculateDistanceKm($driverLat, $driverLng, (float) $order->jemput_lat, (float) $order->jemput_lng);
                 $order->distance_km = $dist;
-                $order->distance_text = $dist ? "{$dist} km · ±" . max(2, ceil($dist * 1.1)) . " mnt" : "Kabupaten Cilacap";
+                $order->distance_text = $dist ? "{$dist} km · ±" . max(2, ceil($dist * 1.1)) . " mnt" : "Wilayah Layanan";
                 return $order;
             });
 

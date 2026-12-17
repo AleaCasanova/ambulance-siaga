@@ -121,22 +121,25 @@ class GscSiagaFlowTest extends TestCase
         $this->actingAs($masyarakat)->get(route('masyarakat.order.create'))->assertStatus(200);
         $this->actingAs($masyarakat)->get(route('masyarakat.order.index'))->assertStatus(200);
 
-        // 2. Operator Pages
-        $this->actingAs($operator)->get(route('operator.dashboard'))->assertStatus(200);
-        $this->actingAs($operator)->get(route('operator.orders'))->assertStatus(200);
-        $this->actingAs($operator)->get(route('operator.monitoring'))->assertStatus(200);
+        // 2. Operator Pages (Filament)
+        session()->flush();
+        $this->actingAs($operator)->get(route('filament.operator.pages.dashboard'))->assertStatus(200);
+        $this->actingAs($operator)->get(route('filament.operator.resources.pesanan-darurat.index'))->assertStatus(200);
+        $this->actingAs($operator)->get(route('filament.operator.pages.radar-monitoring'))->assertStatus(200);
 
         // 3. Supir Pages
+        session()->flush();
         $this->actingAs($supirUser)->get(route('supir.dashboard'))->assertStatus(200);
 
-        // 4. Admin Pages
-        $this->actingAs($admin)->get(route('admin.dashboard'))->assertStatus(200);
-        $this->actingAs($admin)->get(route('admin.users.index'))->assertStatus(200);
-        $this->actingAs($admin)->get(route('admin.ambulans.index'))->assertStatus(200);
-        $this->actingAs($admin)->get(route('admin.rumahsakit.index'))->assertStatus(200);
-        $this->actingAs($admin)->get(route('admin.laporan.index'))->assertStatus(200);
-        $this->actingAs($admin)->get(route('admin.logs.index'))->assertStatus(200);
-        $this->actingAs($admin)->get(route('admin.settings.index'))->assertStatus(200);
+        // 4. Admin Pages (Filament)
+        session()->flush();
+        $this->actingAs($admin)->get(route('filament.admin.pages.dashboard'))->assertStatus(200);
+        $this->actingAs($admin)->get(route('filament.admin.resources.pengguna.index'))->assertStatus(200);
+        $this->actingAs($admin)->get(route('filament.admin.resources.armada-ambulans.index'))->assertStatus(200);
+        $this->actingAs($admin)->get(route('filament.admin.resources.rumah-sakit.index'))->assertStatus(200);
+        $this->actingAs($admin)->get(route('filament.admin.pages.laporan-operasional'))->assertStatus(200);
+        $this->actingAs($admin)->get(route('filament.admin.resources.log-aktivitas.index'))->assertStatus(200);
+        $this->actingAs($admin)->get(route('filament.admin.pages.pengaturan-aplikasi'))->assertStatus(200);
 
         // 5. Guest Pages (Tanpa Login / Non-Authenticated)
         auth()->logout();

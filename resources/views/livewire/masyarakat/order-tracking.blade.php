@@ -16,71 +16,31 @@
                     </div>
                     <div class="min-w-0 flex-1">
                         <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="text-[10px] sm:text-xs font-bold text-primary-100 uppercase tracking-wider">TRACKING REALTIME</span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-extrabold shadow-xs
-                                @if($order->status === 'menunggu') bg-amber-100 text-amber-700
-                                @elseif(in_array($order->status, ['diproses', 'menuju_lokasi', 'membawa_pasien'])) bg-primary-100 text-primary-700 animate-pulse
-                                @elseif($order->status === 'selesai') bg-emerald-100 text-emerald-700
-                                @else bg-slate-100 text-slate-600 @endif">
-                                <span class="w-2 h-2 rounded-full @if(in_array($order->status, ['diproses', 'menuju_lokasi', 'membawa_pasien'])) bg-primary-600 animate-ping @else bg-current @endif"></span>
-                                <span>{{ $order->status_label }}</span>
+                            <span class="text-[10px] sm:text-xs font-bold text-cyan-100 uppercase tracking-[0.16em]">Tracking Realtime</span>
+                            <span class="text-white/40">/</span>
+                            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider
+                                @if($order->status === 'menunggu') text-amber-300
+                                @elseif(in_array($order->status, ['diproses', 'menuju_lokasi', 'membawa_pasien'])) text-amber-300
+                                @elseif($order->status === 'selesai') text-emerald-300
+                                @else text-slate-200 @endif">
+                                {{ $order->status_label }}
                             </span>
                         </div>
                         <h1 class="text-lg sm:text-2xl md:text-3xl font-black text-white tracking-tight drop-shadow-md truncate sm:overflow-visible">Order #{{ $order->kode_order }}</h1>
-                        <p class="text-primary-100 text-xs sm:text-sm mt-0.5 leading-snug">Pasien: <strong class="text-white">{{ $order->nama_pasien }}</strong> • Dibuat: {{ $order->waktu_pesan ? $order->waktu_pesan->translatedFormat('d M Y, H:i') : '-' }}</p>
+                        <p class="text-primary-100 text-xs sm:text-sm mt-0.5 leading-snug">Pasien: <strong class="text-white">{{ $order->nama_pasien }}</strong> &bull; Dibuat: {{ $order->waktu_pesan ? $order->waktu_pesan->translatedFormat('d M Y, H:i') : '-' }}</p>
                     </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                    @if(in_array($order->status, ['menuju_lokasi', 'membawa_pasien']))
-                        <div x-data="{ autoDriving: false, autoDriveInterval: null }"
-                             x-init="
-                                $watch('autoDriving', val => {
-                                    if (val) {
-                                        $wire.simulateGpsStep();
-                                        autoDriveInterval = setInterval(() => {
-                                            if (!autoDriving) { clearInterval(autoDriveInterval); return; }
-                                            $wire.simulateGpsStep();
-                                        }, 2000);
-                                    } else {
-                                        if (autoDriveInterval) { clearInterval(autoDriveInterval); autoDriveInterval = null; }
-                                    }
-                                })
-                             "
-                             @gps-updated.window="if ($event.detail?.arrived) { autoDriving = false; }">
-                            <button type="button"
-                                    @click="autoDriving = !autoDriving"
-                                    :class="autoDriving ? 'bg-amber-500 hover:bg-amber-600 text-white ring-2 ring-amber-300' : 'bg-slate-900 hover:bg-slate-800 text-white'"
-                                    class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl font-extrabold text-xs shadow-md transition-all cursor-pointer active:scale-95">
-                                <template x-if="!autoDriving">
-                                    <span class="flex items-center gap-1.5">
-                                        <svg class="w-3.5 h-3.5 fill-current text-primary-400" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                        <span>▶ Simulasi Otomatis</span>
-                                    </span>
-                                </template>
-                                <template x-if="autoDriving">
-                                    <span class="flex items-center gap-1.5">
-                                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
-                                        <svg class="w-3.5 h-3.5 fill-current text-white" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                                        <span>⏸ Jeda Simulasi</span>
-                                    </span>
-                                </template>
-                            </button>
-                        </div>
-                    @endif
-
                     @if(auth()->check())
                         <a href="{{ route('masyarakat.order.complete', $order->id) }}"
-                           class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-primary-50 border border-primary-200 text-primary-700 hover:bg-primary-100 font-bold text-xs shadow-xs transition-all">
-                            <svg class="w-4 h-4 text-primary-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                            </svg>
+                           class="inline-flex items-center gap-1.5 sm:gap-2 px-4 py-2.5 rounded-lg bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs transition-colors">
                             <span>Lengkapi / Edit Formulir Medis</span>
                         </a>
                     @endif
 
                     <a href="{{ route('masyarakat.orders.index') }}"
-                       class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-white border border-transparent text-primary-600 text-xs font-bold hover:bg-primary-50 transition-colors shadow-lg">
+                       class="inline-flex items-center gap-1.5 sm:gap-2 px-4 py-2.5 rounded-lg bg-white text-primary-700 text-xs font-bold hover:bg-slate-100 transition-colors shadow-sm">
                         <span>&larr; Kembali ke Daftar</span>
                     </a>
                 </div>
@@ -131,6 +91,27 @@
             @endforeach
         </div>
     </div>
+
+    @if(auth()->check() && $order->needsFormCompletion())
+        <div class="mb-6 bg-white rounded-xl border border-amber-200 border-l-4 border-l-amber-500 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 block">
+                    Data Pasien &amp; Dokumen Belum Lengkap
+                </span>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    @if($order->status === 'selesai')
+                        Perjalanan evakuasi telah selesai, namun data pasien serta foto KTP &amp; KK masih perlu dilengkapi untuk arsip layanan.
+                    @else
+                        Mohon lengkapi NIK, data pendamping, serta foto KTP &amp; KK agar tim medis dan rumah sakit dapat menyiapkan administrasi lebih cepat.
+                    @endif
+                </p>
+            </div>
+            <a href="{{ route('masyarakat.order.complete', $order->id) }}"
+               class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                Lengkapi Data &amp; Dokumen
+            </a>
+        </div>
+    @endif
 
     @php
         $isAssigned = in_array($order->status, ['diproses', 'menuju_lokasi', 'membawa_pasien', 'selesai']) && ($order->ambulans_id || $order->supir_id || $order->latestTracking);
@@ -185,8 +166,8 @@
                             AMB
                         </div>
                         <div>
-                            <span class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-primary-100 text-primary-700 mb-0.5">
-                                {{ $order->ambulans->kode_ambulans }} • {{ $order->supir->nama_lembaga ?: 'Mitra Ambulans Siaga' }}
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-primary-700 mb-0.5">
+                                {{ $order->ambulans->kode_ambulans }} &bull; {{ $order->supir->nama_lembaga ?: 'Mitra Ambulans Siaga' }}
                             </span>
                             <h3 class="font-bold text-slate-800 text-lg leading-tight">{{ $order->supir->user->name }}</h3>
                             <p class="text-xs text-slate-500">PJ: <strong class="text-slate-700">{{ $order->supir->nama_penanggung_jawab ?: $order->supir->user->name }}</strong> • Plat: <strong class="text-slate-700">{{ $order->ambulans->plat_nomor ?? $order->supir->plat_nomor }}</strong></p>
@@ -225,9 +206,8 @@
 
             <!-- Card Informasi Pasien & Jadwal Evakuasi -->
             <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
-                <h3 class="font-bold text-slate-800 text-base mb-4 flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-                    <span>Informasi Pasien & Jadwal Evakuasi</span>
+                <h3 class="font-bold text-slate-800 text-base mb-4">
+                    Informasi Pasien &amp; Jadwal Evakuasi
                 </h3>
 
                 <div class="grid grid-cols-2 gap-3 text-xs mb-3">
@@ -250,6 +230,22 @@
                 </div>
 
                 <div class="space-y-2 text-xs">
+                    <div class="flex justify-between py-1 border-b border-slate-50">
+                        <span class="text-slate-500">Kategori Pasien:</span>
+                        <span class="font-extrabold text-primary-700 uppercase">{{ $order->tipe_pasien === 'rutin' ? 'Pasien Rutin (Tersimpan)' : 'Pasien Baru' }}</span>
+                    </div>
+                    @if($order->nama_pendamping)
+                        <div class="flex justify-between py-1 border-b border-slate-50">
+                            <span class="text-slate-500">Pemohon / Pendamping:</span>
+                            <span class="font-bold text-slate-800 text-right">{{ $order->nama_pendamping }} ({{ $order->hubungan_pendamping ?: 'Pendamping' }})</span>
+                        </div>
+                    @endif
+                    <div class="flex justify-between py-1 border-b border-slate-50">
+                        <span class="text-slate-500">Dokumen KTP / KK:</span>
+                        <span class="font-bold {{ ($order->foto_ktp || $order->foto_kk) ? 'text-emerald-700' : 'text-slate-400' }}">
+                            {{ $order->foto_ktp ? 'KTP ✓' : 'KTP -' }} &bull; {{ $order->foto_kk ? 'KK ✓' : 'KK -' }}
+                        </span>
+                    </div>
                     <div class="flex justify-between py-1 border-b border-slate-50">
                         <span class="text-slate-500">Keperluan:</span>
                         <span class="font-extrabold text-primary-600">{{ $order->keperluan_penggunaan ?: 'IGD Darurat' }}</span>
@@ -275,9 +271,8 @@
 
             <!-- Riwayat Status Perjalanan -->
             <div class="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
-                <h3 class="font-bold text-slate-800 text-base mb-4 flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-primary-600"></span>
-                    <span>Log Aktivitas Perjalanan</span>
+                <h3 class="font-bold text-slate-800 text-base mb-4">
+                    Log Aktivitas Perjalanan
                 </h3>
 
                 <div class="space-y-4">
@@ -328,14 +323,11 @@
                 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-primary-500 animate-ping"></span>
-                            <h2 class="font-bold text-slate-800 text-sm sm:text-base">Peta Satelit Live Monitoring Ambulans</h2>
-                        </div>
+                        <h2 class="font-bold text-slate-800 text-sm sm:text-base">Peta Satelit Live Monitoring Ambulans</h2>
                         <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Koordinat otomatis diperbarui secara realtime dari GPS ambulans.</p>
                     </div>
                     <button type="button" @click="fitAllMarkers()"
-                            class="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors border border-slate-200/60 shadow-xs">
+                            class="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors border border-slate-200/60 shadow-xs cursor-pointer">
                         <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
                         <span>Fokus Seluruh Jalur</span>
                     </button>
@@ -345,18 +337,19 @@
                 <div class="relative w-full h-[300px] sm:h-[400px] lg:h-[520px] rounded-xl sm:rounded-2xl overflow-hidden border border-slate-200 shadow-inner" wire:ignore>
                     <div id="tracking-map" class="w-full h-full z-0"></div>
 
-                    <!-- Floating ETA Badge -->
+                    <!-- Floating ETA Info (Kanan Atas agar Tidak Menimpa Tombol Zoom Kiri Atas) -->
                     <div x-show="routeDistance && orderStatus !== 'selesai'"
-                         class="absolute bottom-3 left-3 sm:bottom-auto sm:top-4 sm:left-4 z-[400] bg-white/95 backdrop-blur-md rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 shadow-xl border border-slate-100 flex items-center gap-2.5 sm:gap-3 max-w-[calc(100%-24px)] sm:max-w-none">
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-primary-700 flex items-center justify-center text-white shadow-md flex-shrink-0">
+                         class="absolute bottom-3 left-3 sm:bottom-auto sm:top-4 sm:right-4 sm:left-auto z-[400] bg-white/95 backdrop-blur-md rounded-xl p-2.5 sm:p-3 shadow-lg border border-slate-200 flex items-center gap-2.5 sm:gap-3 max-w-[calc(100%-24px)] sm:max-w-xs">
+                        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-primary-700 flex items-center justify-center text-white shrink-0">
                             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
                         </div>
                         <div class="min-w-0">
-                            <div class="flex items-center gap-1.5 sm:gap-2">
+                            <div class="flex items-center gap-1.5">
                                 <span class="text-xs sm:text-sm font-extrabold text-slate-900" x-text="routeEta"></span>
-                                <span class="text-[10px] sm:text-xs font-bold text-primary-800 bg-primary-100 px-2 py-0.5 rounded-full" x-text="routeDistance"></span>
+                                <span class="text-slate-300">&bull;</span>
+                                <span class="text-xs font-bold text-primary-700" x-text="routeDistance"></span>
                             </div>
-                            <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate max-w-[180px] sm:max-w-[200px]" x-text="routeSummary"></p>
+                            <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium truncate max-w-[180px] sm:max-w-[210px]" x-text="routeSummary"></p>
                         </div>
                     </div>
                 </div>
@@ -365,7 +358,7 @@
                 <div class="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-100 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 text-[11px] sm:text-xs">
                     <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
                         <div class="flex items-center gap-1.5 font-bold text-slate-700">
-                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#0891B2] inline-block flex-shrink-0"></span>
+                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#077A97] inline-block flex-shrink-0"></span>
                             <span>Ambulans Siaga</span>
                         </div>
                         <div class="flex items-center gap-1.5 font-bold text-slate-700" x-show="!['membawa_pasien', 'selesai'].includes(orderStatus)">
@@ -377,8 +370,8 @@
                             <span>Rumah Sakit Rujukan</span>
                         </div>
                     </div>
-                    <div class="flex items-center gap-1.5 text-slate-500 font-medium text-[11px]">
-                        <span>🛰️ Satelit GPS Realtime</span>
+                    <div class="text-slate-500 font-semibold text-[11px]">
+                        Pelacakan GPS Realtime
                     </div>
                 </div>
 
@@ -427,7 +420,7 @@
 
                     const ambIcon = L.divIcon({
                         className: 'custom-amb-icon',
-                        html: `<div style="background: linear-gradient(135deg, #0284C7, #0369A1); width: 38px; height: 38px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(2,132,199,0.5); display: flex; align-items: center; justify-content: center; font-size: 18px;">🚑</div>`,
+                        html: `<div style="background: linear-gradient(135deg, #077A97, #077A97); width: 38px; height: 38px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(9,94,112,0.5); display: flex; align-items: center; justify-content: center; font-size: 18px;">🚑</div>`,
                         iconSize: [38, 38],
                         iconAnchor: [19, 19]
                     });
@@ -506,6 +499,55 @@
                     this.fitAllMarkers();
                 },
 
+                _slideRafId: null,
+
+                slideToPosition(targetLat, targetLng, duration = 2000) {
+                    if (!this.ambMarker) return;
+                    const startLatLng = this.ambMarker.getLatLng();
+                    const startLat = startLatLng.lat;
+                    const startLng = startLatLng.lng;
+
+                    const deltaDist = Math.hypot(targetLat - startLat, targetLng - startLng);
+                    if (deltaDist < 0.000005) {
+                        return; // Perubahan sangat kecil / posisi tetap
+                    }
+
+                    if (this._slideRafId) {
+                        cancelAnimationFrame(this._slideRafId);
+                        this._slideRafId = null;
+                    }
+
+                    const startTime = performance.now();
+
+                    const step = (currentTime) => {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+
+                        // Smooth easeInOutQuad animation
+                        const ease = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+                        const curLat = startLat + (targetLat - startLat) * ease;
+                        const curLng = startLng + (targetLng - startLng) * ease;
+
+                        this.ambMarker.setLatLng([curLat, curLng]);
+                        if (this.ambMarker.engine3D) {
+                            this.ambMarker.engine3D.updatePosition(curLat, curLng);
+                        }
+
+                        if (progress < 1) {
+                            this._slideRafId = requestAnimationFrame(step);
+                        } else {
+                            this.ambMarker.setLatLng([targetLat, targetLng]);
+                            if (this.ambMarker.engine3D) {
+                                this.ambMarker.engine3D.updatePosition(targetLat, targetLng);
+                            }
+                            this._slideRafId = null;
+                        }
+                    };
+
+                    this._slideRafId = requestAnimationFrame(step);
+                },
+
                 updateAmbulancePos(newLat, newLng, updatedStatus) {
                     let statusChanged = false;
                     if (updatedStatus && updatedStatus !== this.orderStatus) {
@@ -517,10 +559,8 @@
                         this.ambLat = newLat;
                         this.ambLng = newLng;
                         if (this.ambMarker) {
-                            this.ambMarker.setLatLng([newLat, newLng]);
-                            if (this.ambMarker.engine3D) {
-                                this.ambMarker.engine3D.updatePosition(newLat, newLng);
-                            }
+                            // Gunakan animasi sliding halus (interpolasi 60fps)
+                            this.slideToPosition(newLat, newLng, 2000);
                         } else {
                             const targetLat = ['membawa_pasien', 'selesai'].includes(this.orderStatus) ? this.rsLat : this.jemputLat;
                             const targetLng = ['membawa_pasien', 'selesai'].includes(this.orderStatus) ? this.rsLng : this.jemputLng;
@@ -535,7 +575,7 @@
                             } else {
                                 const ambIcon = L.divIcon({
                                     className: 'custom-amb-icon',
-                                    html: `<div style="background: linear-gradient(135deg, #0284C7, #0369A1); width: 38px; height: 38px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(2,132,199,0.5); display: flex; align-items: center; justify-content: center; font-size: 18px;">🚑</div>`,
+                                    html: `<div style="background: linear-gradient(135deg, #077A97, #077A97); width: 38px; height: 38px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(9,94,112,0.5); display: flex; align-items: center; justify-content: center; font-size: 18px;">🚑</div>`,
                                     iconSize: [38, 38],
                                     iconAnchor: [19, 19]
                                 });
@@ -641,7 +681,7 @@
                             await this.fetchOsrmRoute(
                                 this.ambMarker.getLatLng(),
                                 this.rsMarker.getLatLng(),
-                                '#0891B2', 5.5, 0.95, currentReq
+                                '#077A97', 5.5, 0.95, currentReq
                             );
                         }
                         return;
@@ -671,7 +711,7 @@
                         await this.fetchOsrmRoute(
                             this.ambMarker.getLatLng(),
                             this.jemputMarker.getLatLng(),
-                            '#0891B2', 5.5, 0.95, currentReq
+                            '#077A97', 5.5, 0.95, currentReq
                         );
                     }
                 },

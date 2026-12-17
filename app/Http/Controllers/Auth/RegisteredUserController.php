@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rules;
@@ -39,6 +40,8 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        $otpEnabled = (bool) config('auth.otp_enabled', true);
+
         $masyarakatRole = \App\Models\Role::where('name', 'masyarakat')->first();
         $user = User::create([
             'name' => $request->name,
@@ -46,10 +49,16 @@ class RegisteredUserController extends Controller
             'phone' => $request->phone,
             'password' => Hash::make($request->password),
             'role_id' => $masyarakatRole?->id,
-            'email_verified_at' => null,
+            'email_verified_at' => $otpEnabled ? null : now(),
         ]);
 
         event(new Registered($user));
+
+        if (! $otpEnabled) {
+            Auth::login($user);
+
+            return redirect()->route('masyarakat.dashboard')->with('success', 'Pendaftaran akun berhasil! Selamat datang di Ambulans Siaga.');
+        }
 
         // Buat kode OTP 6-digit dan kirimkan via email
         $otpData = OtpVerification::generateForUser($user, 5);

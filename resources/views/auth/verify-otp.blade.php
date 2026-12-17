@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="w-full max-w-md sm:max-w-[500px] lg:max-w-[520px] mx-auto">
         <!-- Card Container (Borderless & Clean on Mobile, Floating Card on Desktop) -->
-        <div class="bg-transparent sm:bg-white rounded-none sm:rounded-3xl p-0 sm:p-6 lg:p-7 shadow-none sm:shadow-[0_15px_40px_-10px_rgba(0,156,166,0.15)] border-0 sm:border sm:border-slate-100 transition-all">
+        <div class="bg-transparent sm:bg-white rounded-none sm:rounded-3xl p-0 sm:p-6 lg:p-7 shadow-none sm:shadow-[0_15px_40px_-10px_rgba(9,94,112,0.18)] border-0 sm:border sm:border-slate-100 transition-all">
             
             <!-- Mobile Top Bar Navigation (Pinterest Style) -->
             <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 sm:hidden">
@@ -80,7 +80,7 @@
                                    @input="handleInput(index, $event)"
                                    @keydown="handleKeydown(index, $event)"
                                    @paste="handlePaste($event)"
-                                   class="w-10 h-12 sm:w-12 sm:h-14 text-center text-xl font-black text-[#0F2747] bg-slate-50 border-2 rounded-xl focus:bg-white focus:border-primary-600 focus:ring-4 focus:ring-[#009CA6]/15 transition-all outline-none"
+                                   class="w-10 h-12 sm:w-12 sm:h-14 text-center text-xl font-black text-[#0F2747] bg-slate-50 border-2 rounded-xl focus:bg-white focus:border-primary-600 focus:ring-4 focus:ring-primary-600/20 transition-all outline-none"
                                    :class="digits[index] ? 'border-primary-600 bg-emerald-50/20' : 'border-slate-200'"
                                    autocomplete="off">
                         </template>
@@ -111,7 +111,7 @@
                     <div>
                         <button type="submit"
                                 :disabled="combinedOtp.length < 6"
-                                class="w-full py-3 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm shadow-md shadow-[#009CA6]/20 transition-all duration-200 transform active:scale-[0.99] flex items-center justify-center tracking-wider uppercase cursor-pointer">
+                                class="w-full py-3 px-5 rounded-xl bg-primary-600 hover:bg-primary-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm shadow-md shadow-primary-600/25 transition-all duration-200 transform active:scale-[0.99] flex items-center justify-center tracking-wider uppercase cursor-pointer">
                             VERIFIKASI KODE OTP
                         </button>
                     </div>
@@ -130,7 +130,7 @@
                         <button type="submit"
                                 :disabled="resendTimer > 0"
                                 class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all"
-                                :class="resendTimer > 0 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-sky-50 hover:bg-sky-100 text-primary-600 hover:text-[#007b83] border border-sky-200 cursor-pointer'">
+                                :class="resendTimer > 0 ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-primary-50 hover:bg-primary-100 text-primary-600 hover:text-primary-700 border border-primary-200 cursor-pointer'">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                             </svg>

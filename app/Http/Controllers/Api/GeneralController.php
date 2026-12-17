@@ -23,7 +23,7 @@ class GeneralController extends Controller
                 'hotline_2' => '112',
                 'whatsapp_darurat' => '6281234567890',
                 'email' => SettingAplikasi::getVal('email_kontak', 'info@ambulansiaga.org'),
-                'alamat_kantor' => SettingAplikasi::getVal('alamat_kantor', 'Jl. Tentara Pelajar No. 45, Cilacap'),
+                'alamat_kantor' => SettingAplikasi::getVal('alamat_kantor', 'Posko Dispatch Layanan Ambulans Siaga Terpadu'),
                 'default_lat' => (float) SettingAplikasi::getVal('default_lat', -7.7188),
                 'default_lng' => (float) SettingAplikasi::getVal('default_lng', 109.0159),
             ]

@@ -9,16 +9,17 @@ use Illuminate\Support\Facades\DB;
 
 class RatingService
 {
-    public function submitRating(int $pemesananId, int $userId, int $skor, ?string $ulasan = null): Rating
+    public function submitRating(int $pemesananId, ?int $userId = null, int $skor = 5, ?string $ulasan = null): Rating
     {
         return DB::transaction(function () use ($pemesananId, $userId, $skor, $ulasan) {
             $order = Pemesanan::findOrFail($pemesananId);
             $supirId = $order->supir_id;
+            $resolvedUserId = $userId ?? $order->user_id ?? auth()->id();
 
             $rating = Rating::updateOrCreate(
                 ['pemesanan_id' => $pemesananId],
                 [
-                    'user_id' => $userId,
+                    'user_id' => $resolvedUserId,
                     'supir_id' => $supirId,
                     'skor' => max(1, min(5, $skor)),
                     'ulasan' => $ulasan,
@@ -32,7 +33,7 @@ class RatingService
                 ]);
             }
 
-            AuditLogService::log('SUBMIT_RATING', 'Rating', "Masyarakat memberi rating {$skor} bintang untuk Order #{$order->kode_order}", $userId);
+            AuditLogService::log('SUBMIT_RATING', 'Rating', "Masyarakat memberi rating {$skor} bintang untuk Order #{$order->kode_order}", $resolvedUserId);
 
             return $rating;
         });

@@ -218,7 +218,7 @@
     }" class="w-full max-w-[480px] sm:max-w-[540px] mx-auto lg:my-auto">
 
         <!-- Card Container Panel Kanan -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm sm:shadow-[0_15px_40px_-10px_rgba(0,156,166,0.15)] border border-slate-100 relative overflow-hidden transition-all duration-300">
+        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm sm:shadow-[0_15px_40px_-10px_rgba(9,94,112,0.18)] border border-slate-100 relative overflow-hidden transition-all duration-300">
 
             <!-- Global Hidden Canvas for in-place photo capture -->
             <canvas id="webcam-canvas" class="hidden"></canvas>
@@ -455,8 +455,8 @@
                                 </div>
                                 <div class="relative w-full h-56 bg-black rounded-xl overflow-hidden flex items-center justify-center">
                                     <video id="webcam-video-previewAvatar" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                                    <div class="absolute w-36 h-48 rounded-[50%] border-2 border-dashed border-teal-400 pointer-events-none flex items-center justify-center bg-teal-500/5 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
-                                        <span class="text-[9px] font-black uppercase tracking-wider bg-teal-500/80 text-white px-2 py-0.5 rounded-full mt-32">
+                                    <div class="absolute w-36 h-48 rounded-[50%] border-2 border-dashed border-primary-400 pointer-events-none flex items-center justify-center bg-primary-500/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
+                                        <span class="text-[9px] font-black uppercase tracking-wider bg-primary-600/90 text-white px-2 py-0.5 rounded-full mt-32">
                                             Wajah Di Sini
                                         </span>
                                     </div>
@@ -502,7 +502,7 @@
                         <template x-if="activeCamera !== 'previewAvatar' && previewAvatar">
                             <div class="p-4 rounded-2xl border border-teal-200 bg-teal-50/40 flex items-center justify-between">
                                 <div class="flex items-center gap-3.5">
-                                    <img :src="previewAvatar" class="w-14 h-14 object-cover rounded-full border-2 border-teal-400 shadow-sm">
+                                    <img :src="previewAvatar" class="w-14 h-14 object-cover rounded-full border-2 border-primary-400 shadow-sm">
                                     <div>
                                         <p class="text-sm font-black text-teal-900 flex items-center gap-1">
                                             <span class="text-emerald-600 font-black">✓</span> Pas Foto Berhasil Dipilih
@@ -557,8 +557,8 @@
                                     </div>
                                     <div class="relative w-full h-56 bg-black rounded-xl overflow-hidden flex items-center justify-center">
                                         <video id="webcam-video-previewKtp" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-teal-400 pointer-events-none flex flex-col justify-between p-2.5 bg-teal-500/5 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
-                                            <span class="text-[9px] font-black uppercase tracking-wider bg-teal-500/80 text-white px-2 py-0.5 rounded-md w-max">
+                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-primary-400 pointer-events-none flex flex-col justify-between p-2.5 bg-primary-500/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
+                                            <span class="text-[9px] font-black uppercase tracking-wider bg-primary-600/90 text-white px-2 py-0.5 rounded-md w-max">
                                                 e-KTP Pas di Kotak
                                             </span>
                                             <div class="flex justify-between">
@@ -685,8 +685,8 @@
                                     </div>
                                     <div class="relative w-full h-56 bg-black rounded-xl overflow-hidden flex items-center justify-center">
                                         <video id="webcam-video-previewSim" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-teal-400 pointer-events-none flex flex-col justify-between p-2.5 bg-teal-500/5 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
-                                            <span class="text-[9px] font-black uppercase tracking-wider bg-teal-500/80 text-white px-2 py-0.5 rounded-md w-max">
+                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-primary-400 pointer-events-none flex flex-col justify-between p-2.5 bg-primary-500/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
+                                            <span class="text-[9px] font-black uppercase tracking-wider bg-primary-600/90 text-white px-2 py-0.5 rounded-md w-max">
                                                 SIM Pas di Kotak
                                             </span>
                                             <div class="flex justify-between">
@@ -807,8 +807,8 @@
                                     </div>
                                     <div class="relative w-full h-56 bg-black rounded-xl overflow-hidden flex items-center justify-center">
                                         <video id="webcam-video-previewStnk" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-teal-400 pointer-events-none flex flex-col justify-between p-2.5 bg-teal-500/5 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
-                                            <span class="text-[9px] font-black uppercase tracking-wider bg-teal-500/80 text-white px-2 py-0.5 rounded-md w-max">
+                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-primary-400 pointer-events-none flex flex-col justify-between p-2.5 bg-primary-500/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
+                                            <span class="text-[9px] font-black uppercase tracking-wider bg-primary-600/90 text-white px-2 py-0.5 rounded-md w-max">
                                                 STNK Pas di Kotak
                                             </span>
                                             <div class="flex justify-between">
@@ -941,8 +941,8 @@
                                     </div>
                                     <div class="relative w-full h-56 bg-black rounded-xl overflow-hidden flex items-center justify-center">
                                         <video id="webcam-video-previewSkck" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-teal-400 pointer-events-none flex flex-col justify-between p-2.5 bg-teal-500/5 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
-                                            <span class="text-[9px] font-black uppercase tracking-wider bg-teal-500/80 text-white px-2 py-0.5 rounded-md w-max">
+                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-primary-400 pointer-events-none flex flex-col justify-between p-2.5 bg-primary-500/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
+                                            <span class="text-[9px] font-black uppercase tracking-wider bg-primary-600/90 text-white px-2 py-0.5 rounded-md w-max">
                                                 Surat SKCK Pas di Kotak
                                             </span>
                                             <div class="flex justify-between">

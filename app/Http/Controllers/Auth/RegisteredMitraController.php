@@ -62,6 +62,8 @@ class RegisteredMitraController extends Controller
         $cleanPhone = preg_replace('/^(\+?62|0)+/', '', $request->phone);
         $formattedPhone = '0' . $cleanPhone;
 
+        $otpEnabled = (bool) config('auth.otp_enabled', true);
+
         // User (sebagai penanggung jawab / akun pengelola lembaga)
         $user = User::create([
             'name' => $request->name,
@@ -70,7 +72,7 @@ class RegisteredMitraController extends Controller
             'password' => Hash::make($request->password),
             'role_id' => $mitraRole?->id,
             'is_active' => false, // Mitra armada harus diverifikasi oleh admin
-            'email_verified_at' => null,
+            'email_verified_at' => $otpEnabled ? null : now(),
         ]);
 
         // Upload Dokumen Pendukung Mitra Lembaga
@@ -97,6 +99,15 @@ class RegisteredMitraController extends Controller
 
         event(new Registered($user));
 
+        // Kirim notifikasi sistem & email ke Administrator
+        \App\Services\AdminNotificationService::notifyNewMitraRegistered($user, [
+            'nama_lembaga' => $request->nama_lembaga,
+        ]);
+
+        if (! $otpEnabled) {
+            return redirect()->route('login')->with('status', 'Pendaftaran mitra armada berhasil! Data lembaga Anda telah dikirim ke Admin untuk proses verifikasi aktivasi akun.');
+        }
+
         // Generate 6-digit OTP code and send via email
         $otpData = OtpVerification::generateForUser($user, 5);
 
@@ -108,11 +119,6 @@ class RegisteredMitraController extends Controller
 
         // Save email in session for OTP page
         session(['verification_email' => $user->email]);
-
-        // Kirim notifikasi sistem & email ke Administrator
-        \App\Services\AdminNotificationService::notifyNewMitraRegistered($user, [
-            'nama_lembaga' => $request->nama_lembaga,
-        ]);
 
         return redirect()->route('verification.otp.show')->with('status', 'Pendaftaran mitra armada berhasil! Silakan periksa email Anda dan masukkan kode OTP 6-digit untuk verifikasi. Notifikasi telah dikirim ke Admin untuk proses verifikasi.');
     }

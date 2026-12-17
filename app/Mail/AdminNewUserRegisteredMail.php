@@ -48,7 +48,7 @@ class AdminNewUserRegisteredMail extends Mailable
                 'user' => $this->newUser,
                 'accountType' => $this->accountType,
                 'extraInfo' => $this->extraInfo,
-                'verificationUrl' => route('admin.users.index'),
+                'verificationUrl' => route('filament.admin.resources.pengguna.index'),
             ],
         );
     }

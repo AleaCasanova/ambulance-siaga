@@ -21,16 +21,17 @@ class ComprehensiveSystemTest extends TestCase
         $admin = User::whereHas('role', fn ($q) => $q->where('name', 'admin'))->firstOrFail();
 
         $routes = [
-            'admin.dashboard',
-            'admin.users.index',
-            'admin.ambulans.index',
-            'admin.jadwal.index',
-            'admin.rumahsakit.index',
-            'admin.laporan.index',
-            'admin.donasi.index',
-            'admin.orders.index',
-            'admin.logs.index',
-            'admin.settings.index',
+            'filament.admin.pages.dashboard',
+            'filament.admin.pages.radar-monitoring',
+            'filament.admin.resources.pengguna.index',
+            'filament.admin.resources.armada-ambulans.index',
+            'filament.admin.resources.jadwal-supir.index',
+            'filament.admin.resources.rumah-sakit.index',
+            'filament.admin.pages.laporan-operasional',
+            'filament.admin.resources.donasi-operasional.index',
+            'filament.admin.resources.pesanan-darurat.index',
+            'filament.admin.resources.log-aktivitas.index',
+            'filament.admin.pages.pengaturan-aplikasi',
         ];
 
         foreach ($routes as $route) {
@@ -48,9 +49,9 @@ class ComprehensiveSystemTest extends TestCase
         $operator = User::whereHas('role', fn ($q) => $q->where('name', 'operator'))->firstOrFail();
 
         $routes = [
-            'operator.dashboard',
-            'operator.orders',
-            'operator.monitoring',
+            'filament.operator.pages.dashboard',
+            'filament.operator.resources.pesanan-darurat.index',
+            'filament.operator.pages.radar-monitoring',
         ];
 
         foreach ($routes as $route) {
@@ -91,10 +92,10 @@ class ComprehensiveSystemTest extends TestCase
         $mitra = User::whereHas('role', fn ($q) => $q->where('name', 'mitra'))->firstOrFail();
 
         $routes = [
-            'mitra.dashboard',
-            'mitra.ambulans.index',
-            'mitra.supir.index',
-            'mitra.orders.index',
+            'filament.mitra.pages.dashboard',
+            'filament.mitra.resources.armada-ambulans.index',
+            'filament.mitra.resources.pengemudi-mitra.index',
+            'filament.mitra.resources.riwayat-pesanan.index',
         ];
 
         foreach ($routes as $route) {
@@ -122,5 +123,47 @@ class ComprehensiveSystemTest extends TestCase
         // Authenticated routes
         $this->actingAs($masyarakat)->get(route('masyarakat.dashboard'))->assertStatus(200);
         $this->actingAs($masyarakat)->get(route('masyarakat.order.index'))->assertStatus(200);
+    }
+
+    public function test_emergency_siren_event_dispatched_when_new_order_is_pending(): void
+    {
+        $admin = User::whereHas('role', fn ($q) => $q->where('name', 'admin'))->firstOrFail();
+        
+        $component = \Livewire\Livewire::actingAs($admin)
+            ->test(\App\Livewire\NotificationDropdown::class);
+
+        // New emergency order arrives while operator is active on screen
+        $pendingOrder = Pemesanan::create([
+            'kode_order' => 'AMB-TEST-ALERT',
+            'nama_pasien' => 'Pasien Darurat Uji',
+            'lokasi_jemput' => 'Jl. Uji Sirine No. 1',
+            'jemput_lat' => -7.7188,
+            'jemput_lng' => 109.0159,
+            'status' => 'menunggu',
+            'waktu_pesan' => now(),
+        ]);
+
+        $component->call('$refresh')
+            ->assertDispatched('emergency-alert-triggered');
+    }
+
+    public function test_kuitansi_donasi_loads_successfully(): void
+    {
+        $donasi = \App\Models\Donasi::create([
+            'nama' => 'H. Ahmad Fauzi',
+            'is_anonim' => false,
+            'email' => 'ahmad.fauzi@example.com',
+            'whatsapp' => '081234567890',
+            'pesan' => 'Mohon doa untuk kelancaran usaha dan kesehatan keluarga.',
+            'nominal' => 1500000,
+            'status' => 'success',
+        ]);
+
+        $response = $this->get(route('donasi.kuitansi', $donasi->id));
+        $response->assertStatus(200);
+        $response->assertSee('BUKTI SETOR DONASI');
+        $response->assertSee('H. Ahmad Fauzi');
+        $response->assertSee('1.500.000');
+        $response->assertSee('Satu Juta Lima Ratus Ribu Rupiah');
     }
 }

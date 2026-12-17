@@ -49,4 +49,26 @@ class Mitra extends Model
     {
         return $this->hasMany(Ambulans::class, 'mitra_id');
     }
+
+    public static function resolveForUser(?User $user): ?self
+    {
+        if (! $user) {
+            return null;
+        }
+
+        if ($user->mitra) {
+            return $user->mitra;
+        }
+
+        return static::firstOrCreate(
+            ['user_id' => $user->id],
+            [
+                'nama_mitra' => $user->name,
+                'penanggung_jawab' => $user->name,
+                'no_telp' => $user->phone ?? '081234567890',
+                'alamat' => 'Wilayah Layanan Kemitraan',
+                'is_active' => true,
+            ]
+        );
+    }
 }

@@ -29,7 +29,7 @@
         <div class="min-h-screen lg:h-screen flex flex-col lg:flex-row relative bg-white lg:bg-transparent">
             
             <!-- PANEL KIRI: AREA BRANDING (Hanya Tampil di Desktop lg:flex, Hidden di Mobile) -->
-            <div class="hidden lg:flex relative w-full lg:w-[70%] bg-gradient-to-br from-primary-600 via-[#008f97] to-primary-700 text-white flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-hidden lg:h-full">
+            <div class="hidden lg:flex relative w-full lg:w-[70%] bg-gradient-to-br from-primary-500 via-primary-600 to-primary-700 text-white flex-col justify-between p-6 sm:p-8 lg:p-10 overflow-hidden lg:h-full">
                 
                 <!-- ELEMEN DEKORATIF BACKGROUND -->
                 <div class="absolute -right-12 top-1/4 w-[450px] h-[450px] opacity-[0.08] pointer-events-none select-none text-white">
@@ -81,7 +81,7 @@
                             </div>
                             <div>
                                 <span class="text-xl sm:text-2xl font-extrabold text-white tracking-tight block leading-tight">Ambulans Siaga</span>
-                                <span class="text-[9px] sm:text-[10px] font-bold text-sky-200 uppercase tracking-widest block mt-0.5">LAYANAN DARURAT • MULTI-MITRA</span>
+                                <span class="text-[9px] sm:text-[10px] font-bold text-cyan-200 uppercase tracking-widest block mt-0.5">LAYANAN DARURAT • MULTI-MITRA</span>
                             </div>
                         </a>
                     </div>
@@ -89,7 +89,7 @@
                     <!-- Middle Content Section -->
                     <div class="mt-8 lg:mt-12 relative flex-1">
                         <!-- Badge Interaktif -->
-                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[10px] sm:text-xs font-bold text-sky-50 uppercase tracking-widest mb-4 backdrop-blur-md shadow-lg w-max">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[10px] sm:text-xs font-bold text-cyan-50 uppercase tracking-widest mb-4 backdrop-blur-md shadow-lg w-max">
                             <span class="relative flex h-2 w-2">
                                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
                                 <span class="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
@@ -101,7 +101,7 @@
                         <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-black tracking-tight leading-[1.05] mb-4">
                             <span class="block text-white font-extrabold transition-colors duration-300">Sistem Pemesanan</span>
                             <span class="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-400 to-amber-500 my-1 drop-shadow-md uppercase text-5xl sm:text-6xl lg:text-[4.5rem] leading-none" style="background-image: linear-gradient(to right, #fde047, #facc15, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">AMBULANS</span>
-                            <span class="inline-block bg-white px-5 py-2 rounded-xl mt-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] uppercase tracking-wider text-2xl sm:text-3xl font-extrabold" style="color: #009CA6;">TANPA TARIF</span>
+                            <span class="inline-block bg-white px-5 py-2 rounded-xl mt-2 shadow-[0_10px_25px_rgba(0,0,0,0.3)] uppercase tracking-wider text-2xl sm:text-3xl font-extrabold" style="color: #077A97;">TANPA TARIF</span>
                         </h1>
 
                         <!-- Gambar Ambulance Blended (Cinematic effect) -->
@@ -112,7 +112,7 @@
 
                     <!-- Bottom Info Platform -->
                     <div class="relative z-20 mt-8 xl:mt-auto w-full max-w-xl pb-4 pr-4">
-                        <p class="text-sm sm:text-base lg:text-lg text-sky-50 leading-relaxed font-medium drop-shadow-md">
+                        <p class="text-sm sm:text-base lg:text-lg text-cyan-50 leading-relaxed font-medium drop-shadow-md">
                             Platform terpadu yang membantu masyarakat mendapatkan layanan ambulans secara <strong class="text-white font-black tracking-wide">cepat, tepat, dan tanpa biaya</strong>. Kami menghubungkan Anda dengan berbagai mitra agar bantuan tiba seketika.
                         </p>
                     </div>

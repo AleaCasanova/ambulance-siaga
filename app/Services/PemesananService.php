@@ -44,11 +44,16 @@ class PemesananService
             $order = Pemesanan::create([
                 'kode_order' => $kodeOrder,
                 'user_id' => $userId,
+                'pasien_id' => $data['pasien_id'] ?? null,
+                'tipe_pasien' => $data['tipe_pasien'] ?? 'baru',
                 'nama_pasien' => $data['nama_pasien'],
                 'nik_pasien' => $data['nik_pasien'] ?? ($masyarakat?->nik ?: '-'),
                 'usia_pasien' => $usiaPasien,
                 'no_hp_kontak' => $data['no_hp_kontak'] ?? ($user?->phone ?: '-'),
                 'jumlah_pendamping' => $data['jumlah_pendamping'] ?? 1,
+                'nama_pendamping' => $data['nama_pendamping'] ?? ($user?->name ?: null),
+                'hubungan_pendamping' => $data['hubungan_pendamping'] ?? null,
+                'no_hp_pendamping' => $data['no_hp_pendamping'] ?? ($user?->phone ?: null),
                 'keperluan_penggunaan' => $data['keperluan_penggunaan'] ?? 'IGD Darurat',
                 'diagnosa_medis' => $data['diagnosa_medis'] ?? '-',
                 'kondisi_pasien' => $data['kondisi_pasien'] ?? null,
@@ -67,6 +72,8 @@ class PemesananService
                 'photo_country' => $data['photo_country'] ?? null,
                 'photo_taken_at' => $data['photo_taken_at'] ?? null,
                 'photo_accuracy' => $data['photo_accuracy'] ?? null,
+                'foto_ktp' => $data['foto_ktp'] ?? null,
+                'foto_kk' => $data['foto_kk'] ?? null,
                 'rumah_sakit_id' => $data['rumah_sakit_id'] ?? null,
                 'tujuan_lokasi' => $data['tujuan_lokasi'] ?? 'Ditentukan Dispatcher (RS Rujukan Terdekat)',
                 'tujuan_lat' => $data['tujuan_lat'] ?? null,
@@ -93,7 +100,9 @@ class PemesananService
                     'title' => 'Order Ambulans Darurat Baru',
                     'message' => "Order #{$kodeOrder} atas nama {$data['nama_pasien']} menunggu penugasan armada.",
                     'type' => 'danger',
-                    'url' => route('operator.orders.index'),
+                    'url' => $operator->isAdmin()
+                        ? route('filament.admin.resources.pesanan-darurat.index')
+                        : route('filament.operator.resources.pesanan-darurat.index'),
                 ]);
             }
 

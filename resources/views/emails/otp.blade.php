@@ -19,7 +19,7 @@
                                 <tr>
                                     <td align="center">
                                         <!-- Ambulans Siaga Logo Badge -->
-                                        <div style="display: inline-block; background-color: #009CA6; color: #ffffff; font-weight: 900; font-size: 18px; padding: 10px 20px; border-radius: 10px; letter-spacing: 1px; text-transform: uppercase;">
+                                        <div style="display: inline-block; background-color: #077A97; color: #ffffff; font-weight: 900; font-size: 18px; padding: 10px 20px; border-radius: 10px; letter-spacing: 1px; text-transform: uppercase;">
                                             🚑 AMBULANS SIAGA
                                         </div>
                                     </td>
@@ -48,8 +48,8 @@
                             <!-- OTP Box -->
                             <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin: 25px 0;">
                                 <tr>
-                                    <td align="center" style="background-color: #f0fdfa; border: 2px dashed #009CA6; border-radius: 12px; padding: 20px;">
-                                        <span style="font-size: 12px; text-transform: uppercase; font-weight: 700; color: #009CA6; letter-spacing: 1.5px; display: block; margin-bottom: 8px;">
+                                    <td align="center" style="background-color: #edf8fa; border: 2px dashed #077A97; border-radius: 12px; padding: 20px;">
+                                        <span style="font-size: 12px; text-transform: uppercase; font-weight: 700; color: #077A97; letter-spacing: 1.5px; display: block; margin-bottom: 8px;">
                                             Kode Verifikasi Anda
                                         </span>
                                         <div style="font-family: 'Courier New', Courier, monospace; font-size: 36px; font-weight: 900; color: #0F2747; letter-spacing: 10px; margin-left: 10px;">

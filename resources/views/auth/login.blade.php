@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="w-full max-w-md sm:max-w-[500px] lg:max-w-[520px] mx-auto">
         <!-- Container Card (Borderless & Clean on Mobile, Floating Card on Desktop) -->
-        <div class="bg-transparent sm:bg-white rounded-none sm:rounded-3xl p-0 sm:p-6 lg:p-7 shadow-none sm:shadow-[0_15px_40px_-10px_rgba(0,156,166,0.15)] border-0 sm:border sm:border-slate-100 transition-all">
+        <div class="bg-transparent sm:bg-white rounded-none sm:rounded-3xl p-0 sm:p-6 lg:p-7 shadow-none sm:shadow-[0_15px_40px_-10px_rgba(9,94,112,0.18)] border-0 sm:border sm:border-slate-100 transition-all">
             
             <!-- Mobile Top Bar Navigation (Pinterest Style) -->
             <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100 sm:hidden">

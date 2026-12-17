@@ -202,7 +202,7 @@
     }" class="w-full max-w-[480px] sm:max-w-[540px] mx-auto lg:my-auto">
 
         <!-- Card Container Panel Kanan -->
-        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm sm:shadow-[0_15px_40px_-10px_rgba(0,156,166,0.15)] border border-slate-100 relative overflow-hidden transition-all duration-300">
+        <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-sm sm:shadow-[0_15px_40px_-10px_rgba(9,94,112,0.18)] border border-slate-100 relative overflow-hidden transition-all duration-300">
 
             <!-- Global Hidden Canvas for in-place photo capture -->
             <canvas id="webcam-canvas-mitra" class="hidden"></canvas>
@@ -382,7 +382,7 @@
                             <input type="text" 
                                    name="alamat"
                                    x-model="alamat"
-                                   placeholder="contoh: Jl. Merdeka No. 45, Cilacap"
+                                   placeholder="contoh: Jl. Merdeka No. 45, Posko Terpadu"
                                    class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 text-xs font-bold text-[#0F2747] placeholder:text-slate-400 focus:bg-white focus:border-primary-600 outline-none transition-all">
                         </div>
 
@@ -475,8 +475,8 @@
                                     </div>
                                     <div class="relative w-full h-56 bg-black rounded-xl overflow-hidden flex items-center justify-center">
                                         <video id="webcam-video-previewKtpPj" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-teal-400 pointer-events-none flex flex-col justify-between p-2.5 bg-teal-500/5 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
-                                            <span class="text-[9px] font-black uppercase tracking-wider bg-teal-500/80 text-white px-2 py-0.5 rounded-md w-max">
+                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-primary-400 pointer-events-none flex flex-col justify-between p-2.5 bg-primary-500/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
+                                            <span class="text-[9px] font-black uppercase tracking-wider bg-primary-600/90 text-white px-2 py-0.5 rounded-md w-max">
                                                 e-KTP Pas di Kotak
                                             </span>
                                             <div class="flex justify-between">
@@ -596,8 +596,8 @@
                                     </div>
                                     <div class="relative w-full h-56 bg-black rounded-xl overflow-hidden flex items-center justify-center">
                                         <video id="webcam-video-previewLegalitas" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-teal-400 pointer-events-none flex flex-col justify-between p-2.5 bg-teal-500/5 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
-                                            <span class="text-[9px] font-black uppercase tracking-wider bg-teal-500/80 text-white px-2 py-0.5 rounded-md w-max">
+                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-primary-400 pointer-events-none flex flex-col justify-between p-2.5 bg-primary-500/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
+                                            <span class="text-[9px] font-black uppercase tracking-wider bg-primary-600/90 text-white px-2 py-0.5 rounded-md w-max">
                                                 Dokumen Pas di Kotak
                                             </span>
                                             <div class="flex justify-between">
@@ -731,8 +731,8 @@
                                     </div>
                                     <div class="relative w-full h-56 bg-black rounded-xl overflow-hidden flex items-center justify-center">
                                         <video id="webcam-video-previewAmbulans" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-teal-400 pointer-events-none flex flex-col justify-between p-2.5 bg-teal-500/5 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
-                                            <span class="text-[9px] font-black uppercase tracking-wider bg-teal-500/80 text-white px-2 py-0.5 rounded-md w-max">
+                                        <div class="absolute inset-3 rounded-xl border-2 border-dashed border-primary-400 pointer-events-none flex flex-col justify-between p-2.5 bg-primary-500/10 shadow-[0_0_0_9999px_rgba(0,0,0,0.4)]">
+                                            <span class="text-[9px] font-black uppercase tracking-wider bg-primary-600/90 text-white px-2 py-0.5 rounded-md w-max">
                                                 Ambulans Pas di Kotak
                                             </span>
                                             <div class="flex justify-between">

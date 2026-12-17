@@ -69,16 +69,71 @@ class OrderShow extends Component
         ]);
     }
 
+    /**
+     * Laporkan kendala lapangan & tunda alarm watchdog selama 5 menit.
+     */
+    public function snoozeWatchdogAlert(TrackingService $service, string $reason = 'Kendala lalu lintas / macet')
+    {
+        $order = Pemesanan::findOrFail($this->orderId);
+        $user = auth()->user();
+        $supir = $user?->supir;
+
+        if ($user && $user->role?->name === 'supir' && $order->supir_id !== $supir?->id) {
+            return;
+        }
+
+        $cleanReason = trim(strip_tags($reason)) ?: 'Kendala lalu lintas / macet';
+        $service->snoozeDriverMovementAlert($order->id, $cleanReason, auth()->id());
+
+        $this->dispatch('watchdog-snoozed', ['minutes' => 5]);
+        session()->flash('info', "Kendala dilaporkan ke Operator ({$cleanReason}). Pengingat alarm ditunda 5 menit.");
+    }
+
     public function updateStatus(PemesananService $service, $newStatus)
     {
-        $keterangan = '';
-        if ($newStatus === 'menuju_lokasi') {
-            $keterangan = 'Ambulans mulai bergerak dari pangkalan menuju titik jemput pasien.';
-        } elseif ($newStatus === 'membawa_pasien') {
-            $keterangan = 'Pasien telah dijemput dan sedang dalam perjalanan evakuasi ke Rumah Sakit.';
-        } elseif ($newStatus === 'selesai') {
-            $keterangan = 'Evakuasi selesai. Pasien telah tiba dengan aman di Rumah Sakit rujukan.';
+        $order = Pemesanan::findOrFail($this->orderId);
+        $user = auth()->user();
+        $supir = $user?->supir;
+
+        // Supir hanya dapat memperbarui pesanan miliknya sendiri
+        if ($user && $user->role?->name === 'supir' && $order->supir_id !== $supir?->id) {
+            session()->flash('error', 'Anda tidak memiliki hak akses untuk memperbarui tugas supir lain.');
+            return;
         }
+
+        // Definisi alur tahapan berurutan (State Machine Transition Map)
+        $allowedTransitions = [
+            'menunggu_konfirmasi_supir' => ['diproses'],
+            'diproses'                  => ['menuju_lokasi'],
+            'menuju_lokasi'             => ['membawa_pasien'],
+            'membawa_pasien'            => ['selesai'],
+        ];
+
+        // Validasi alur berurutan: supir tidak dapat melompati tahapan penjemputan
+        $allowedNext = $allowedTransitions[$order->status] ?? [];
+
+        if (!in_array($newStatus, $allowedNext)) {
+            $labels = [
+                'menunggu_konfirmasi_supir' => 'Menunggu Konfirmasi',
+                'diproses'                  => 'Tugas Diterima / Bersiap',
+                'menuju_lokasi'             => 'Menuju Titik Jemput',
+                'membawa_pasien'            => 'Evakuasi Menuju RS',
+                'selesai'                   => 'Selesai di RS',
+            ];
+            $fromLabel = $labels[$order->status] ?? strtoupper(str_replace('_', ' ', $order->status));
+            $targetLabel = $labels[$newStatus] ?? strtoupper(str_replace('_', ' ', $newStatus));
+
+            session()->flash('warning', "Tahapan tugas tidak dapat dilompati! Anda saat ini berada di tahap '{$fromLabel}'. Harap selesaikan tahapan operasional secara bertahap sebelum melanjutkan ke '{$targetLabel}'.");
+            return;
+        }
+
+        $keterangan = match ($newStatus) {
+            'diproses'        => 'Supir mengonfirmasi dan menerima tugas evakuasi.',
+            'menuju_lokasi'   => 'Ambulans mulai meluncur dari pangkalan menuju titik penjemputan pasien.',
+            'membawa_pasien'  => 'Pasien telah dijemput dan sedang dalam perjalanan evakuasi medis menuju Rumah Sakit.',
+            'selesai'         => 'Evakuasi selesai. Pasien telah tiba dengan selamat dan diserahterimakan ke IGD Rumah Sakit.',
+            default           => null,
+        };
 
         $service->updateStatus($this->orderId, $newStatus, $keterangan, auth()->id());
         session()->flash('success', "Status tugas diperbarui ke: " . strtoupper(str_replace('_', ' ', $newStatus)));
@@ -108,6 +163,46 @@ class OrderShow extends Component
             'lng' => $currentLng,
             'status' => $newStatus,
         ]);
+    }
+
+    /**
+     * Menolak penugasan jika masih berstatus menunggu_konfirmasi_supir
+     */
+    public function rejectTask()
+    {
+        $order = Pemesanan::findOrFail($this->orderId);
+        $user = auth()->user();
+        $supir = $user?->supir;
+
+        if ($user && $user->role?->name === 'supir' && $order->supir_id !== $supir?->id) {
+            session()->flash('error', 'Anda tidak berwenang menolak tugas supir lain.');
+            return;
+        }
+
+        if ($order->status === 'menunggu_konfirmasi_supir') {
+            $amb = $order->ambulans;
+            $order->update([
+                'supir_id' => null,
+                'ambulans_id' => null,
+                'status' => 'menunggu',
+                'waktu_respon' => null,
+            ]);
+
+            if ($amb) {
+                $amb->update(['status' => 'Tersedia']);
+            }
+
+            \App\Models\StatusPerjalanan::create([
+                'pemesanan_id' => $order->id,
+                'status' => 'menunggu',
+                'keterangan' => 'Supir menolak penugasan dari detail tugas. Pesanan kembali antre.',
+                'created_by' => auth()->id(),
+            ]);
+
+            \App\Services\AuditLogService::log('REJECT_ORDER', 'Pemesanan', "Supir menolak tugas #{$order->kode_order}", auth()->id());
+            session()->flash('warning', 'Penugasan telah ditolak. Pesanan dikembalikan ke antrean dispatch.');
+            return $this->redirectRoute('supir.tugas.index');
+        }
     }
 
     /**
@@ -144,7 +239,7 @@ class OrderShow extends Component
         }
     }
 
-    public function render()
+    public function render(TrackingService $trackingService)
     {
         $order = Pemesanan::with([
             'user',
@@ -154,6 +249,8 @@ class OrderShow extends Component
             'statusPerjalanan.creator',
             'latestTracking'
         ])->findOrFail($this->orderId);
+
+        $watchdogAlert = $trackingService->evaluateDriverMovementAlert($order);
 
         $poskoLat = -7.7050;
         $poskoLng = 108.9950;
@@ -176,10 +273,13 @@ class OrderShow extends Component
             }
         }
 
+        $this->dispatch('watchdog-evaluated', $watchdogAlert);
+
         return view('livewire.supir.order-show', [
-            'order'      => $order,
-            'currentLat' => $currentLat,
-            'currentLng' => $currentLng,
+            'order'         => $order,
+            'currentLat'    => $currentLat,
+            'currentLng'    => $currentLng,
+            'watchdogAlert' => $watchdogAlert,
         ]);
     }
 }

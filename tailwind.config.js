@@ -17,16 +17,17 @@ export default {
             },
             colors: {
                 primary: {
-                    50: '#f0fdfa',
-                    100: '#ccfbf1',
-                    200: '#99f6e4',
-                    300: '#5eead4',
-                    400: '#2dd4bf',
-                    500: '#00b5c0', // Slightly lighter for hover
-                    600: '#009CA6', // Brand Core Color
-                    700: '#007b83', // Brand Gradient Dark
-                    800: '#00626a',
-                    900: '#005057',
+                    50: '#EDF6F8',
+                    100: '#D4EAEF',
+                    200: '#A9D4DF',
+                    300: '#78B7C6',
+                    400: '#3D9AB1',
+                    500: '#0A8AA9',
+                    600: '#077A97',
+                    700: '#095E70',
+                    800: '#074B5A',
+                    900: '#053A46',
+                    950: '#03252E',
                 }
             },
             keyframes: {

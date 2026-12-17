@@ -3,23 +3,23 @@
 }" class="min-h-screen bg-slate-50/50 font-sans text-slate-800 selection:bg-primary-600 selection:text-white">
 
     <!-- Dedicated Hero Section: Mitra Pengemudi (Pahlawan Kemudi Ambulans) -->
-    <section class="relative pt-20 overflow-hidden bg-[#002b2f]">
+    <section class="relative pt-20 overflow-hidden bg-[#077A97]">
         <!-- Background Image (Armada Ambulans Siaga Pengemudi) -->
         <div class="absolute inset-0 z-0 bg-cover bg-center"
              style="background-image: url('{{ asset('images/dokumgsc (6).jpg') }}');">
-            <!-- Overlay Transparan untuk Mempertajam Teks (Terang & Jernih) -->
-            <div class="absolute inset-0 bg-black/20"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent"></div>
+            <!-- Overlay Gelap Hitam untuk Mempertajam Teks (Konsisten dengan Hero Menu Lainnya) -->
+            <div class="absolute inset-0 bg-black/25"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></div>
         </div>
 
         <!-- Hero Content -->
         <div class="max-w-7xl mx-auto px-6 lg:px-12 min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] flex items-center relative z-20 py-14 sm:py-16">
             <div class="max-w-3xl text-left text-white pr-4 lg:pr-12">
-                <!-- Badge -->
-                <div class="mb-4 sm:mb-5">
-                    <span class="inline-flex items-center gap-2 bg-black/45 backdrop-blur-md text-white border border-white/20 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-md">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>REKRUTMEN PENGEMUDI AMBULANS SIAGA 24 JAM</span>
+                <!-- Editorial Eyebrow -->
+                <div class="inline-flex items-center gap-3 mb-4 sm:mb-5">
+                    <span class="w-8 h-[2px] bg-amber-400 shrink-0"></span>
+                    <span class="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-white/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                        Rekrutmen Pengemudi Ambulans Siaga 24 Jam
                     </span>
                 </div>
 
@@ -30,147 +30,180 @@
 
                 <!-- Subtitle -->
                 <p class="text-xs sm:text-base lg:text-lg text-slate-100 mb-8 max-w-2xl leading-relaxed font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                    Bergabung menjadi pahlawan kemanusiaan dalam jaringan layanan ambulans yang membantu masyarakat mendapatkan pertolongan medis darurat dengan lebih cepat, aman, dan terkoordinasi langsung dengan rumah sakit.
+                    Bergabung menjadi relawan kemanusiaan dalam jaringan layanan ambulans terpadu untuk menolong masyarakat dengan cepat, aman, dan terkoordinasi langsung dengan rumah sakit rujukan.
                 </p>
 
-                <!-- Action Buttons -->
+                <!-- Action Buttons: Clean, bold, without redundant icons -->
                 <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                     <a href="{{ route('register.supir') }}" 
-                       class="inline-flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-white hover:text-primary-600 px-6 sm:px-8 py-3 sm:py-3.5 rounded-lg font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-[0_4px_15px_rgba(0,0,0,0.4)] hover:shadow-xl active:scale-95 bg-black/25 backdrop-blur-xs">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>Daftar Sebagai Pengemudi</span>
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                       class="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white hover:text-primary-700 px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md active:scale-95 bg-black/25 backdrop-blur-xs">
+                        Daftar Sebagai Pengemudi
                     </a>
 
                     <a href="{{ route('login') }}" 
-                       class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-[0_4px_15px_rgba(0,156,166,0.4)] hover:shadow-lg active:scale-95">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
-                        <span>Masuk Web Portal</span>
+                       class="inline-flex items-center justify-center bg-primary-600 hover:bg-primary-700 text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md active:scale-95">
+                        Masuk Web Portal
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Section 2: Keunggulan Pengemudi (Curved Primary Banner) -->
-    <section class="py-12 md:py-16 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto">
-            <!-- Curved Primary Teal Container -->
-            <div class="relative bg-gradient-to-br from-primary-700 via-[#009CA6] to-[#0F2747] rounded-[2.5rem] sm:rounded-[3.5rem] p-8 sm:p-12 md:p-16 text-white shadow-2xl overflow-hidden">
-                
-                <!-- Background Pattern Curves -->
-                <div class="absolute -right-20 -top-20 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-black/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- Section 2: Keunggulan Pengemudi (Statement Card ala Beranda) -->
+    <section class="bg-white pt-10 pb-14 sm:pt-14 sm:pb-20 px-4 sm:px-6 lg:px-12">
+        <!-- Header 2-Sisi + Category Switcher Sejajar Lebar Card -->
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10 pb-6 border-b border-slate-200/80">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-primary-700">Jaringan Kemitraan</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                    Bergabung Bersama Ambulans Siaga
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                    Tentukan peran terbaik Anda, baik sebagai pengemudi perorangan maupun mitra penyedia armada.
+                </p>
+            </div>
 
-                <div class="relative z-10">
-                    <!-- Title -->
-                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-center text-white tracking-tight mb-10 md:mb-14">
+            <div class="inline-flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200 shadow-xs self-start md:self-auto shrink-0">
+                <a href="{{ route('mitra.pengemudi') }}" 
+                   class="px-5 py-2.5 rounded-lg text-xs sm:text-sm bg-primary-600 text-white font-bold shadow-xs transition-all">
+                    Perorangan (Pengemudi)
+                </a>
+                <a href="{{ route('mitra.armada') }}" 
+                   class="px-5 py-2.5 rounded-lg text-xs sm:text-sm text-slate-600 hover:text-primary-700 font-semibold transition-all">
+                    Perusahaan / Lembaga
+                </a>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto relative overflow-hidden rounded-statement px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-16 text-white"
+             style="background: linear-gradient(135deg, #077A97 0%, #077A97 70%, #095E70 100%);">
+            
+            <!-- Diagonal Architectural Pattern Overlay -->
+            <div class="absolute inset-0 pointer-events-none"
+                 style="background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.045) 0px, rgba(255,255,255,0.045) 1px, transparent 1px, transparent 16px);"></div>
+
+            <!-- Left & Right White Edge Notches (Identitas Visual Statement Card) -->
+            <div class="hidden lg:block absolute top-1/2 -translate-y-1/2 -left-3.5 w-7 h-24 bg-white rounded-full pointer-events-none z-10"></div>
+            <div class="hidden lg:block absolute top-1/2 -translate-y-1/2 -right-3.5 w-7 h-24 bg-white rounded-full pointer-events-none z-10"></div>
+
+            <div class="relative z-10">
+                <!-- Centered Header -->
+                <div class="text-center max-w-2xl mx-auto">
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
                         Keuntungan Bergabung Menjadi Pengemudi Siaga
                     </h2>
+                    <p class="text-xs sm:text-sm text-cyan-50/85 mt-2.5 leading-relaxed">
+                        Dedikasi waktu dan keahlian Anda didukung oleh infrastruktur koordinasi darurat modern
+                    </p>
+                    <div class="w-14 h-1 bg-amber-400 mx-auto mt-4"></div>
+                </div>
 
-                    <!-- 3 Feature White Cards -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-10">
-                        
-                        <!-- Card 1: Waktu Fleksibel -->
-                        <div class="bg-white rounded-3xl p-6 sm:p-8 text-slate-800 shadow-xl border border-white/40 flex flex-col items-start hover:-translate-y-1.5 transition-all duration-300">
-                            <h3 class="text-xl font-black text-[#0F2747] mb-2.5">Waktu Fleksibel</h3>
-                            <p class="text-slate-600 text-sm font-medium leading-relaxed">
+                <!-- 3 Feature White Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-10 mb-8">
+                    
+                    <!-- Card 1: Waktu Fleksibel -->
+                    <div class="bg-white rounded-xl p-6 sm:p-7 text-slate-800 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition-shadow">
+                        <div>
+                            <div class="w-10 h-10 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Waktu Fleksibel</h3>
+                            <p class="text-slate-600 text-xs sm:text-sm font-normal leading-relaxed">
                                 Anda dapat menerima penugasan darurat kapan pun Anda memiliki waktu luang dan mengaktifkan status "Siaga Online".
                             </p>
                         </div>
-
-                        <!-- Card 2: Sistem Penugasan Pintar -->
-                        <div class="bg-white rounded-3xl p-6 sm:p-8 text-slate-800 shadow-xl border border-white/40 flex flex-col items-start hover:-translate-y-1.5 transition-all duration-300">
-                            <h3 class="text-xl font-black text-[#0F2747] mb-2.5">Sistem Pintar</h3>
-                            <p class="text-slate-600 text-sm font-medium leading-relaxed">
-                                Tidak perlu bingung mencari jalan. Aplikasi memandu Anda menuju lokasi jemput pasien dan rumah sakit tujuan dengan akurat.
-                            </p>
-                        </div>
-
-                        <!-- Card 3: Pahlawan Kemanusiaan -->
-                        <div class="bg-white rounded-3xl p-6 sm:p-8 text-slate-800 shadow-xl border border-white/40 flex flex-col items-start hover:-translate-y-1.5 transition-all duration-300">
-                            <h3 class="text-xl font-black text-[#0F2747] mb-2.5">Aksi Kemanusiaan</h3>
-                            <p class="text-slate-600 text-sm font-medium leading-relaxed">
-                                Waktu dan tenaga yang Anda berikan berdampak langsung dalam menyelamatkan nyawa seseorang di saat paling kritis.
-                            </p>
-                        </div>
-
                     </div>
 
-                    <!-- Bottom Note -->
-                    <div class="flex items-center justify-center gap-3 max-w-3xl mx-auto text-center text-xs sm:text-sm font-medium text-white/90 bg-white/10 backdrop-blur-md px-6 py-3.5 rounded-2xl border border-white/20">
-                        <svg class="w-4 h-4 text-teal-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span>Ambulans Siaga memastikan seluruh pengemudi terverifikasi secara resmi demi menjamin keselamatan dan kenyamanan pasien selama perjalanan.</span>
+                    <!-- Card 2: Sistem Penugasan Pintar -->
+                    <div class="bg-white rounded-xl p-6 sm:p-7 text-slate-800 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition-shadow">
+                        <div>
+                            <div class="w-10 h-10 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Sistem Navigasi Pintar</h3>
+                            <p class="text-slate-600 text-xs sm:text-sm font-normal leading-relaxed">
+                                Tidak perlu bingung mencari jalan. Sistem memandu Anda menuju lokasi penjemputan pasien dan rumah sakit rujukan dengan akurat.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Aksi Kemanusiaan -->
+                    <div class="bg-white rounded-xl p-6 sm:p-7 text-slate-800 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:shadow-md transition-shadow">
+                        <div>
+                            <div class="w-10 h-10 rounded-lg bg-primary-50 text-primary-600 flex items-center justify-center mb-4">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 mb-2">Aksi Kemanusiaan</h3>
+                            <p class="text-slate-600 text-xs sm:text-sm font-normal leading-relaxed">
+                                Waktu dan keahlian berkendara Anda berdampak langsung dalam menyelamatkan nyawa sesama di saat paling kritis.
+                            </p>
+                        </div>
                     </div>
 
                 </div>
+
+                <!-- Bottom Note -->
+                <div class="flex items-center justify-center gap-3 max-w-3xl mx-auto text-center text-xs sm:text-sm font-medium text-cyan-50/90 bg-white/[0.06] px-5 py-3.5 border border-white/15">
+                    <svg class="w-4 h-4 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Ambulans Siaga memastikan seluruh pengemudi terverifikasi resmi demi menjamin keselamatan dan kenyamanan pasien selama evakuasi medis.</span>
+                </div>
+
             </div>
         </div>
     </section>
 
     <!-- Section 3: Data dan Dokumen yang Dibutuhkan (Driver / Perorangan) -->
-    <section id="data-dokumen" class="py-12 md:py-20 px-4 sm:px-6 lg:px-8">
+    <section id="data-dokumen" class="py-12 md:py-16 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto">
             
-            <!-- Section Header with Category Switcher -->
-            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 space-y-4">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-[#0F2747] tracking-tight">
-                    Data dan dokumen yang <span class="text-primary-600">dibutuhkan</span>
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-10 md:mb-14 space-y-3">
+                <div class="w-8 h-[2px] bg-primary-600 mx-auto"></div>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                    Data dan Dokumen yang <span class="text-primary-600">Dibutuhkan</span>
                 </h2>
-                <p class="text-sm sm:text-base font-semibold text-slate-600">
-                    Persyaratan pendaftaran: <span class="font-black text-primary-700 uppercase">Pengemudi Ambulans (Perorangan)</span>
+                <p class="text-xs sm:text-sm font-medium text-slate-600">
+                    Persyaratan pendaftaran: <span class="font-bold text-primary-700 uppercase">Pengemudi Ambulans (Perorangan)</span>
                 </p>
-                
-                <div class="inline-flex items-center p-1 bg-slate-100 rounded-full border border-slate-200 shadow-xs">
-                    <a href="{{ route('mitra.pengemudi') }}" 
-                       class="px-5 py-1.5 rounded-full text-xs sm:text-sm bg-primary-600 text-white font-bold shadow-sm transition-all">
-                        Perorangan (Pengemudi)
-                    </a>
-                    <a href="{{ route('mitra.armada') }}" 
-                       class="px-5 py-1.5 rounded-full text-xs sm:text-sm text-slate-600 hover:text-primary-700 font-semibold transition-all">
-                        Perusahaan / Lembaga
-                    </a>
-                </div>
             </div>
 
-            <!-- Milestone Card Container (White container with soft pattern) -->
-            <div class="relative bg-white rounded-[2.5rem] border border-slate-200/80 p-8 sm:p-12 md:p-16 shadow-xl shadow-slate-200/50 overflow-hidden">
+            <!-- Milestone Card Container -->
+            <div class="relative bg-white rounded-2xl border border-slate-200/90 p-8 sm:p-12 shadow-xs overflow-hidden">
                 
-                <!-- Background soft ambient circles -->
-                <div class="absolute -top-24 -left-24 w-72 h-72 bg-primary-50/60 rounded-full blur-2xl pointer-events-none"></div>
-                <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-teal-50/60 rounded-full blur-2xl pointer-events-none"></div>
-
                 <!-- 3 Steps Timeline Grid -->
-                <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-8">
                     
                     <!-- Connector line behind badges (desktop only) -->
-                    <div class="hidden md:block absolute top-[22px] left-[15%] right-[15%] h-0.5 bg-slate-200 -z-0"></div>
+                    <div class="hidden md:block absolute top-[20px] left-[15%] right-[15%] h-0.5 bg-slate-200 -z-0"></div>
 
-                    <!-- STEP 1: Identitas Pribadi -->
+                    <!-- STEP 1: Identitas Driver -->
                     <div class="flex flex-col items-center text-center">
-                        <div class="w-11 h-11 rounded-2xl bg-primary-600 text-white font-black text-sm flex items-center justify-center mb-5 shadow-md shadow-primary-600/20 relative z-10">
+                        <div class="w-10 h-10 rounded-xl bg-primary-600 text-white font-black text-xs sm:text-sm flex items-center justify-center mb-4 shadow-sm relative z-10">
                             01
                         </div>
 
-                        <h3 class="text-xl font-black text-[#0F2747] mb-4">
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">
                             Identitas Driver
                         </h3>
 
-                        <ul class="text-left space-y-3 text-xs sm:text-sm text-slate-600 font-medium max-w-xs">
+                        <ul class="text-left space-y-2.5 text-xs sm:text-sm text-slate-600 font-normal max-w-xs w-full bg-slate-50/80 p-4 rounded-xl border border-slate-100">
                             <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 <span>Kartu Tanda Penduduk (KTP) Asli</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 <span>Nomor HP / WhatsApp aktif</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 <span>Alamat email aktif untuk akun login</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 <span>Pas foto terbaru (tampilan rapi)</span>
                             </li>
                         </ul>
@@ -178,47 +211,47 @@
 
                     <!-- STEP 2: SIM & Kendaraan -->
                     <div class="flex flex-col items-center text-center">
-                        <div class="w-11 h-11 rounded-2xl bg-primary-600 text-white font-black text-sm flex items-center justify-center mb-5 shadow-md shadow-primary-600/20 relative z-10">
+                        <div class="w-10 h-10 rounded-xl bg-primary-600 text-white font-black text-xs sm:text-sm flex items-center justify-center mb-4 shadow-sm relative z-10">
                             02
                         </div>
 
-                        <h3 class="text-xl font-black text-[#0F2747] mb-4">
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">
                             SIM & Kendaraan
                         </h3>
 
-                        <ul class="text-left space-y-3 text-xs sm:text-sm text-slate-600 font-medium max-w-xs">
+                        <ul class="text-left space-y-2.5 text-xs sm:text-sm text-slate-600 font-normal max-w-xs w-full bg-slate-50/80 p-4 rounded-xl border border-slate-100">
                             <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 <span>SIM A / B1 yang masih aktif & sah</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 <span>Foto lembar STNK & pajak aktif</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                <span>Data plat nomor & tipe kendaraan</span>
+                                <svg class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Data plat nomor & tipe unit ambulans</span>
                             </li>
                         </ul>
                     </div>
 
                     <!-- STEP 3: Dokumen Keamanan (SKCK) -->
                     <div class="flex flex-col items-center text-center">
-                        <div class="w-11 h-11 rounded-2xl bg-primary-600 text-white font-black text-sm flex items-center justify-center mb-5 shadow-md shadow-primary-600/20 relative z-10">
+                        <div class="w-10 h-10 rounded-xl bg-primary-600 text-white font-black text-xs sm:text-sm flex items-center justify-center mb-4 shadow-sm relative z-10">
                             03
                         </div>
 
-                        <h3 class="text-xl font-black text-[#0F2747] mb-4">
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">
                             Dokumen SKCK
                         </h3>
 
-                        <ul class="text-left space-y-3 text-xs sm:text-sm text-slate-600 font-medium max-w-xs">
+                        <ul class="text-left space-y-2.5 text-xs sm:text-sm text-slate-600 font-normal max-w-xs w-full bg-slate-50/80 p-4 rounded-xl border border-slate-100">
                             <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 <span>SKCK resmi aktif dari Kepolisian (Wajib)</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <svg class="w-4 h-4 text-primary-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                 <span>Foto fisik lembar SKCK asli & masih berlaku</span>
                             </li>
                         </ul>
@@ -230,94 +263,78 @@
         </div>
     </section>
 
-    <!-- Section 4: Warning & CTA Banner Bawah -->
+    <!-- Section 4: CTA Banner Bawah -->
     <section class="py-6 md:py-10 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto space-y-8">
-            
-            <!-- Warning Box -->
-            <div class="bg-amber-50/80 border border-amber-200/80 rounded-3xl p-6 sm:p-8 flex items-start gap-4 shadow-sm">
-                <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 font-black text-base shadow-sm">
-                    !
-                </div>
-                <div class="space-y-1">
-                    <h4 class="text-base sm:text-lg font-black text-amber-950 uppercase tracking-tight">
-                        PENTING!
-                    </h4>
-                    <p class="text-xs sm:text-sm font-semibold text-amber-900/90 leading-relaxed">
-                        Pastikan seluruh data SIM dan dokumen identitas Anda masih berlaku untuk mempercepat proses persetujuan verifikasi akun Pengemudi Siaga.
-                    </p>
-                </div>
-            </div>
+        <div class="max-w-7xl mx-auto">
+            <!-- Call to Action Banner -->
+            <div class="relative rounded-2xl p-8 sm:p-12 text-white shadow-xl border border-white/20 overflow-hidden"
+                 style="background: linear-gradient(135deg, #077A97 0%, #077A97 70%, #095E70 100%);">
+                <!-- Subtle Diagonal Pattern -->
+                <div class="absolute inset-0 pointer-events-none opacity-20"
+                     style="background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 16px);"></div>
 
-            <!-- Call to Action Banner (Opsi C: 3 Langkah Cepat + Watermark Logo Emboss) -->
-            <div class="relative bg-gradient-to-br from-primary-700 via-[#009CA6] to-[#0F2747] rounded-[2.5rem] sm:rounded-[3.5rem] p-8 sm:p-12 md:p-14 text-white shadow-2xl overflow-hidden">
-                
-                <!-- Ambient Glow & Watermark Logo Emboss -->
-                <div class="absolute -right-16 -bottom-16 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
-                <div class="absolute -right-8 -top-8 w-64 h-64 bg-teal-400/10 rounded-full blur-2xl pointer-events-none"></div>
-                <img src="{{ asset('images/logo_ambulansiaga.png') }}" alt="" class="absolute -right-10 -bottom-10 w-72 h-72 object-contain opacity-5 pointer-events-none -rotate-12 select-none">
-
-                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
                     
-                    <!-- Left: Headline, Hashtag, Button -->
-                    <div class="space-y-6 text-center lg:text-left max-w-xl">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold text-teal-100">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                            <span>Pendaftaran Driver Terbuka</span>
+                    <!-- Left: Headline & Button (Simple, elegant, without icons) -->
+                    <div class="space-y-4 text-center lg:text-left max-w-xl">
+                        <div class="inline-flex items-center gap-3">
+                            <span class="w-8 h-[2px] bg-amber-400 shrink-0"></span>
+                            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Pendaftaran Pengemudi Terbuka</span>
                         </div>
-                        <h3 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-[1.2] tracking-tight">
-                            Siaga mengantarkan harapan, yuk gabung jadi Pengemudi sekarang! <br>
-                            <span class="text-teal-200">#PahlawanKemanusiaan</span>
+                        <h3 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight tracking-tight">
+                            Siaga mengantarkan harapan, yuk gabung jadi Pengemudi sekarang!
                         </h3>
+                        <p class="text-xs sm:text-sm text-cyan-50/90 font-normal">
+                            Layanan terintegrasi dan terpantau real-time 24 jam bersama Jaringan Ambulans Siaga.
+                        </p>
                         
                         <div class="pt-2">
                             <a href="{{ route('register.supir') }}" 
-                               class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-white hover:bg-slate-50 text-primary-700 font-black text-base shadow-xl hover:shadow-2xl transition-all transform active:scale-95">
-                                <span>Daftar Sebagai Pengemudi</span>
-                                <svg class="w-5 h-5 text-primary-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                               class="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-primary-700 font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md transition-all active:scale-95">
+                                Daftar Sebagai Pengemudi
                             </a>
                         </div>
                     </div>
 
                     <!-- Right: Quick 3-Step Journey Card -->
                     <div class="w-full lg:w-80 shrink-0">
-                        <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 border border-white/20 shadow-xl space-y-4">
-                            <div class="flex items-center justify-between border-b border-white/15 pb-3">
-                                <span class="text-[11px] font-black uppercase tracking-wider text-teal-200">Alur Bergabung</span>
-                                <span class="text-[10px] font-bold text-white/80 px-2 py-0.5 rounded-full bg-white/10">3 Langkah Cepat</span>
+                        <div class="bg-white/15 backdrop-blur-xs rounded-xl p-5 border border-white/25 shadow-md space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/20 pb-2.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Alur Bergabung</span>
+                                <span class="text-[10px] font-semibold text-white px-2 py-0.5 rounded-md bg-white/15">3 Langkah Cepat</span>
                             </div>
 
-                            <div class="space-y-3.5 text-left">
+                            <div class="space-y-3 text-left">
                                 <!-- Step 1 -->
                                 <div class="flex items-start gap-3">
-                                    <div class="w-7 h-7 rounded-lg bg-teal-400/20 border border-teal-300/40 text-teal-200 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    <div class="w-6 h-6 rounded-md bg-white/20 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                                         1
                                     </div>
                                     <div>
-                                        <p class="text-xs font-black text-white">Isi Formulir Online</p>
-                                        <p class="text-[11px] text-sky-100/80 font-medium">Unggah SIM, e-KTP & berkas pendukung</p>
+                                        <p class="text-xs font-bold text-white">Isi Formulir Online</p>
+                                        <p class="text-[11px] text-cyan-50/85 font-normal">Unggah SIM, e-KTP & berkas pendukung</p>
                                     </div>
                                 </div>
 
                                 <!-- Step 2 -->
                                 <div class="flex items-start gap-3">
-                                    <div class="w-7 h-7 rounded-lg bg-teal-400/20 border border-teal-300/40 text-teal-200 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    <div class="w-6 h-6 rounded-md bg-white/20 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                                         2
                                     </div>
                                     <div>
-                                        <p class="text-xs font-black text-white">Verifikasi Dokumen</p>
-                                        <p class="text-[11px] text-sky-100/80 font-medium">Validasi cepat data oleh tim Siaga</p>
+                                        <p class="text-xs font-bold text-white">Verifikasi Dokumen</p>
+                                        <p class="text-[11px] text-cyan-50/85 font-normal">Validasi cepat data oleh tim Siaga</p>
                                     </div>
                                 </div>
 
                                 <!-- Step 3 -->
                                 <div class="flex items-start gap-3">
-                                    <div class="w-7 h-7 rounded-lg bg-teal-400/20 border border-teal-300/40 text-teal-200 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    <div class="w-6 h-6 rounded-md bg-white/20 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
                                         3
                                     </div>
                                     <div>
-                                        <p class="text-xs font-black text-white">Aktif & Siap Bertugas</p>
-                                        <p class="text-[11px] text-sky-100/80 font-medium">Mulai terima penugasan darurat</p>
+                                        <p class="text-xs font-bold text-white">Aktif & Siap Bertugas</p>
+                                        <p class="text-[11px] text-cyan-50/85 font-normal">Mulai terima penugasan darurat</p>
                                     </div>
                                 </div>
                             </div>
@@ -338,7 +355,7 @@
          x-transition:leave="transition ease-in duration-200"
          x-transition:leave-start="opacity-100"
          x-transition:leave-end="opacity-0"
-         class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-sm"
+         class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-xs"
          style="display: none;">
 
         <div @click.outside="showTypeModal = false"
@@ -349,83 +366,73 @@
              x-transition:leave="transition ease-in duration-200"
              x-transition:leave-start="opacity-100 scale-100 translate-y-0"
              x-transition:leave-end="opacity-0 scale-95 translate-y-4"
-             class="relative bg-white rounded-[2.5rem] max-w-4xl w-full p-6 sm:p-10 md:p-12 shadow-2xl border border-slate-100 overflow-hidden">
+             class="relative bg-white rounded-2xl max-w-4xl w-full p-6 sm:p-10 shadow-2xl border border-slate-100 overflow-hidden">
             
             <button type="button" 
                     @click="showTypeModal = false" 
-                    class="absolute top-6 right-6 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
+                    class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer"
                     title="Tutup">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
 
-            <div class="text-center mb-8 sm:mb-10">
-                <h3 class="text-2xl sm:text-3xl md:text-4xl font-black text-[#0F2747] tracking-tight">
-                    Pilih jenis kemitraan Anda
+            <div class="text-center mb-8 space-y-1">
+                <h3 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                    Pilih Jenis Kemitraan Anda
                 </h3>
-                <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1.5">
-                    Pendaftaran gratis tidak dipungut biaya
+                <p class="text-xs sm:text-sm font-medium text-slate-500">
+                    Pendaftaran resmi tanpa pungutan biaya
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 
                 <!-- Card 1: Perorangan (Pengemudi) -->
-                <div class="bg-sky-50/70 hover:bg-sky-50 border border-sky-200/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all group shadow-sm">
-                    <div class="space-y-4">
-                        <div class="inline-block px-3 py-1 rounded-full bg-primary-600/10 text-primary-700 text-[11px] font-black uppercase">
+                <div class="bg-cyan-50/60 hover:bg-cyan-50 border border-cyan-200/80 rounded-xl p-6 sm:p-7 flex flex-col justify-between transition-all shadow-xs">
+                    <div class="space-y-3">
+                        <div class="inline-block px-3 py-1 rounded-md bg-primary-600/10 text-primary-700 text-[11px] font-bold uppercase">
                             Pengemudi Relawan
                         </div>
-                        <h4 class="text-2xl font-black text-[#0F2747]">Perorangan (Pengemudi)</h4>
-                        <p class="text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
-                            Pendaftaran hanya lima menit. Siapkan KTP, SIM A/B1, dan ikuti proses verifikasi pengemudi secara online.
+                        <h4 class="text-xl font-bold text-slate-900">Perorangan (Pengemudi)</h4>
+                        <p class="text-xs sm:text-sm font-normal text-slate-600 leading-relaxed">
+                            Pendaftaran online cepat. Siapkan KTP, SIM A/B1, dan ikuti proses verifikasi pengemudi ambulans.
                         </p>
                     </div>
 
-                    <div class="mt-8 space-y-3">
+                    <div class="mt-6 space-y-2.5">
                         <a href="{{ route('register.supir') }}" 
-                           class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-primary-600 hover:bg-primary-700 text-white font-extrabold text-sm shadow-md hover:shadow-lg shadow-primary-600/20 transition-all">
-                            <span>Daftar Pengemudi</span>
-                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                           class="w-full inline-flex items-center justify-center py-3 px-6 rounded-xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all">
+                            Daftar Pengemudi
                         </a>
                         
                         <a href="{{ route('mitra.pengemudi') }}" 
-                           class="block w-full text-center text-xs font-bold text-slate-700 hover:text-primary-700 py-1">
-                            Pelajari lebih lanjut &gt;
+                           class="block w-full text-center text-xs font-semibold text-slate-600 hover:text-primary-700 py-1">
+                            Pelajari Selengkapnya →
                         </a>
-                    </div>
-
-                    <div class="absolute bottom-2 right-2 opacity-5 pointer-events-none">
-                        <svg class="w-28 h-28" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/></svg>
                     </div>
                 </div>
 
                 <!-- Card 2: Perusahaan / Lembaga (Mitra Armada) -->
-                <div class="bg-amber-50/70 hover:bg-amber-50 border border-amber-200/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden transition-all group shadow-sm">
-                    <div class="space-y-4">
-                        <div class="inline-block px-3 py-1 rounded-full bg-amber-600/15 text-amber-900 text-[11px] font-black uppercase">
+                <div class="bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-xl p-6 sm:p-7 flex flex-col justify-between transition-all shadow-xs">
+                    <div class="space-y-3">
+                        <div class="inline-block px-3 py-1 rounded-md bg-slate-200 text-slate-700 text-[11px] font-bold uppercase">
                             Badan Hukum / Yayasan
                         </div>
-                        <h4 class="text-2xl font-black text-[#0F2747]">Perusahaan / Lembaga</h4>
-                        <p class="text-xs sm:text-sm font-medium text-slate-700 leading-relaxed">
-                            Untuk mitra berbadan hukum, RS, Klinik, Yayasan, atau Ormas. Daftarkan armada ambulans Anda untuk bergabung dalam jaringan Siaga.
+                        <h4 class="text-xl font-bold text-slate-900">Perusahaan / Lembaga</h4>
+                        <p class="text-xs sm:text-sm font-normal text-slate-600 leading-relaxed">
+                            Untuk mitra berbadan hukum, RS, Klinik, Yayasan, atau Ormas. Daftarkan armada ambulans Anda ke jaringan Siaga.
                         </p>
                     </div>
 
-                    <div class="mt-8 space-y-3">
+                    <div class="mt-6 space-y-2.5">
                         <a href="{{ route('register.mitra') }}" 
-                           class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-[#0F2747] hover:bg-[#1a3a66] text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all">
-                            <span>Daftar Mitra Armada</span>
-                            <svg class="w-4 h-4 text-slate-300 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                           class="w-full inline-flex items-center justify-center py-3 px-6 rounded-xl bg-[#077A97] hover:bg-[#077A97] text-white font-bold text-xs sm:text-sm shadow-xs transition-all">
+                            Daftar Mitra Armada
                         </a>
                         
                         <a href="{{ route('mitra.armada') }}" 
-                           class="block w-full text-center text-xs font-bold text-slate-700 hover:text-amber-900 py-1">
-                            Pelajari lebih lanjut &gt;
+                           class="block w-full text-center text-xs font-semibold text-slate-600 hover:text-primary-700 py-1">
+                            Pelajari Selengkapnya →
                         </a>
-                    </div>
-
-                    <div class="absolute bottom-2 right-2 opacity-5 pointer-events-none">
-                        <svg class="w-28 h-28" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/></svg>
                     </div>
                 </div>
 
@@ -437,4 +444,3 @@
     <!-- Footer Landing -->
     <x-landing-footer />
 </div>
-

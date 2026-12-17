@@ -3,15 +3,6 @@
 use App\Http\Controllers\LaporanExportController;
 use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\ProfileController;
-use App\Livewire\Admin\AmbulansIndex as AdminAmbulansIndex;
-use App\Livewire\Admin\Dashboard as AdminDashboard;
-use App\Livewire\Admin\DonasiIndex as AdminDonasiIndex;
-use App\Livewire\Admin\JadwalIndex as AdminJadwalIndex;
-use App\Livewire\Admin\LaporanIndex as AdminLaporanIndex;
-use App\Livewire\Admin\LogAktivitasIndex as AdminLogAktivitasIndex;
-use App\Livewire\Admin\RumahSakitIndex as AdminRumahSakitIndex;
-use App\Livewire\Admin\SettingIndex as AdminSettingIndex;
-use App\Livewire\Admin\UsersIndex as AdminUsersIndex;
 use App\Livewire\Masyarakat\Beranda;
 use App\Livewire\Masyarakat\Donasi;
 use App\Livewire\Masyarakat\InfoGsc;
@@ -21,9 +12,6 @@ use App\Livewire\Masyarakat\OrderComplete;
 use App\Livewire\Masyarakat\OrderCreate;
 use App\Livewire\Masyarakat\OrderIndex as MasyarakatOrderIndex;
 use App\Livewire\Masyarakat\OrderTracking;
-use App\Livewire\Operator\Dashboard as OperatorDashboard;
-use App\Livewire\Operator\LiveMonitoring as OperatorLiveMonitoring;
-use App\Livewire\Operator\OrderIndex as OperatorOrderIndex;
 use App\Livewire\Supir\Dashboard as SupirDashboard;
 use App\Livewire\Supir\OrderShow as SupirOrderShow;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +33,7 @@ Route::get('/tentang-kami', InfoGsc::class)->name('masyarakat.info');
 
 // Halaman Donasi Operasional
 Route::get('/donasi', Donasi::class)->name('donasi');
+Route::get('/donasi/{id}/kuitansi', [\App\Http\Controllers\KuitansiController::class, 'donasi'])->name('donasi.kuitansi');
 
 // Halaman Kemitraan
 Route::get('/mitra/pengemudi', MitraPengemudi::class)->name('mitra.pengemudi');
@@ -59,13 +48,12 @@ Route::get('/order/{id}/tracking', OrderTracking::class)->name('masyarakat.track
 Route::middleware(['auth', 'verified'])->get('/dashboard', function () {
     $user = auth()->user();
 
-    // Redirect dashboard based on role
     if ($user->hasRole('admin')) {
-        return redirect()->route('admin.dashboard');
+        return redirect()->route('filament.admin.pages.dashboard');
     } elseif ($user->hasRole('mitra')) {
-        return redirect()->route('mitra.dashboard');
+        return redirect()->route('filament.mitra.pages.dashboard');
     } elseif ($user->hasRole('operator')) {
-        return redirect()->route('operator.dashboard');
+        return redirect()->route('filament.operator.pages.dashboard');
     } elseif ($user->hasRole('supir')) {
         return redirect()->route('supir.dashboard');
     }
@@ -75,6 +63,11 @@ Route::middleware(['auth', 'verified'])->get('/dashboard', function () {
 
 // Group Protected Routes
 Route::middleware('auth')->group(function () {
+    // Bookmark redirects menuju Panel Filament
+    Route::redirect('/admin/dashboard', '/admin');
+    Route::redirect('/operator/dashboard', '/operator');
+    Route::redirect('/mitra/dashboard', '/mitra');
+
     // Profile Controller Breeze
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -87,16 +80,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/orders-list', MasyarakatOrderIndex::class)->name('orders.index');
     });
 
-    // 2. MODUL OPERATOR
-    Route::middleware('role:operator')->prefix('operator')->name('operator.')->group(function () {
-        Route::get('/dashboard', OperatorDashboard::class)->name('dashboard');
-        Route::get('/orders', OperatorOrderIndex::class)->name('orders');
-        Route::get('/orders-index', OperatorOrderIndex::class)->name('order.index');
-        Route::get('/orders-list', OperatorOrderIndex::class)->name('orders.index');
-        Route::get('/monitoring', OperatorLiveMonitoring::class)->name('monitoring');
-    });
-
-    // 3. MODUL SUPIR AMBULANS (Role: superadmin, supir)
+    // 2. MODUL SUPIR AMBULANS
     Route::middleware('role:supir')->prefix('supir')->name('supir.')->group(function () {
         Route::get('/dashboard', SupirDashboard::class)->name('dashboard');
         Route::get('/tugas', \App\Livewire\Supir\TugasIndex::class)->name('tugas.index');
@@ -106,30 +90,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/tugas/{id}', SupirOrderShow::class)->name('tugas.detail');
     });
 
-    // 4. MODUL ADMIN
+    // 3. EKSPOR LAPORAN ADMIN (Dipanggil dari Filament Admin LaporanPage)
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::get('/dashboard', AdminDashboard::class)->name('dashboard');
-        Route::get('/users', AdminUsersIndex::class)->name('users.index');
-        Route::get('/supir', AdminUsersIndex::class)->name('supir.index');
-        Route::get('/ambulans', AdminAmbulansIndex::class)->name('ambulans.index');
-        Route::get('/jadwal', AdminJadwalIndex::class)->name('jadwal.index');
-        Route::get('/rumahsakit', AdminRumahSakitIndex::class)->name('rumahsakit.index');
-        Route::get('/laporan', AdminLaporanIndex::class)->name('laporan.index');
         Route::get('/laporan/export-pdf', [LaporanExportController::class, 'exportPdf'])->name('laporan.export.pdf');
         Route::get('/laporan/export-excel', [LaporanExportController::class, 'exportExcel'])->name('laporan.export.excel');
-        Route::get('/donasi', AdminDonasiIndex::class)->name('donasi.index');
-        Route::get('/orders', OperatorOrderIndex::class)->name('orders.index');
-        Route::get('/logs', AdminLogAktivitasIndex::class)->name('logs.index');
-        Route::get('/audit', AdminLogAktivitasIndex::class)->name('audit.index');
-        Route::get('/settings', AdminSettingIndex::class)->name('settings.index');
-    });
-
-    // 5. MODUL MITRA / LEMBAGA
-    Route::middleware('role:mitra')->prefix('mitra')->name('mitra.')->group(function () {
-        Route::get('/dashboard', \App\Livewire\Mitra\Dashboard::class)->name('dashboard');
-        Route::get('/ambulans', \App\Livewire\Mitra\AmbulansIndex::class)->name('ambulans.index');
-        Route::get('/supir', \App\Livewire\Mitra\SupirIndex::class)->name('supir.index');
-        Route::get('/orders', \App\Livewire\Mitra\OrderIndex::class)->name('orders.index');
     });
 });
 

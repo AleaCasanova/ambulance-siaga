@@ -52,8 +52,8 @@ class LoginRequest extends FormRequest
 
         $user = Auth::user();
 
-        // Pengecekan status verifikasi email
-        if (!$user->hasVerifiedEmail()) {
+        // Pengecekan status verifikasi email (hanya aktif jika AUTH_OTP_ENABLED=true)
+        if (config('auth.otp_enabled', true) && !$user->hasVerifiedEmail()) {
             Auth::logout();
             session(['unverified_email' => $user->email]);
 

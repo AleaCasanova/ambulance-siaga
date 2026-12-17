@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Models\Contracts\HasAvatar;
+use Filament\Panel;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -9,7 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable implements MustVerifyEmail
+class User extends Authenticatable implements MustVerifyEmail, FilamentUser, HasAvatar
 {
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
@@ -62,6 +65,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function pemesanan()
     {
         return $this->hasMany(Pemesanan::class, 'user_id');
+    }
+
+    public function pasiens()
+    {
+        return $this->hasMany(Pasien::class, 'user_id');
     }
 
     public function notifikasi()
@@ -139,6 +147,25 @@ class User extends Authenticatable implements MustVerifyEmail
             return asset('storage/' . $this->avatar);
         }
 
-        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&color=0284C7&background=E0F2FE&bold=true';
+        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&color=095e70&background=edf8fa&bold=true';
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        if ($this->is_active === false) {
+            return false;
+        }
+
+        return match ($panel->getId()) {
+            'admin' => $this->isAdmin(),
+            'operator' => $this->isOperator(),
+            'mitra' => $this->isMitra(),
+            default => false,
+        };
+    }
+
+    public function getFilamentAvatarUrl(): ?string
+    {
+        return $this->avatar_url;
     }
 }

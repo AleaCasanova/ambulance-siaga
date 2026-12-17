@@ -114,4 +114,16 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Registration Email OTP Verification Toggle
+    |--------------------------------------------------------------------------
+    |
+    | Set AUTH_OTP_ENABLED=false in .env to bypass email OTP during local
+    | development/testing, and set to true when deploying to production.
+    |
+    */
+
+    'otp_enabled' => env('AUTH_OTP_ENABLED', true),
+
 ];

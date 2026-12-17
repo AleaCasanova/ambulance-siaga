@@ -60,8 +60,8 @@ input::-ms-clear {
 
     select:focus {
         background-color: #ffffff;
-        border-color: #0284C7;
-        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        border-color: #077A97;
+        box-shadow: 0 0 0 3px rgba(7, 122, 151, 0.18);
         outline: none;
     }
 
@@ -78,8 +78,8 @@ input::-ms-clear {
     select option:hover,
     select option:focus,
     select option:checked {
-        background-color: #F0F9FF !important;
-        color: #0284C7 !important;
+        background-color: #EDF6F8 !important;
+        color: #077A97 !important;
     }
 }
 

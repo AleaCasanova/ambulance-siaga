@@ -33,6 +33,33 @@
             border-radius: 5px !important;
         }
 
+        /* Pastikan elemen struktural full-width & hero background tetap siku/persegi (0px) agar tidak ada celah di sudut atas */
+        html,
+        body,
+        body.sharp-theme,
+        header,
+        .sharp-theme header,
+        footer,
+        .sharp-theme footer,
+        section,
+        .sharp-theme section,
+        main,
+        .sharp-theme > main,
+        .sharp-theme [class*="min-h-screen"],
+        section:first-of-type,
+        .sharp-theme section:first-of-type,
+        section:first-of-type > div,
+        .sharp-theme section:first-of-type > div,
+        .sharp-theme [class*="bg-[#077A97]"],
+        .sharp-theme section:first-of-type [class*="bg-cover"] {
+            border-radius: 0px !important;
+        }
+
+        /* Kartu statement besar opt-in (Statement FAQ Card & Banner CTA Footer) */
+        .sharp-theme .rounded-statement {
+            border-radius: 18px !important;
+        }
+
         /* Pastikan tombol teks panjang / CTA (bukan icon bulat atau tab pill) tetap menggunakan sudut halus 5px */
         .sharp-theme a[class*="px-"]:not([class*=" w-"]):not([class^="w-"]):not([class*=" h-"]):not([class^="h-"]):not([class*="rounded-full"]),
         .sharp-theme button[class*="px-"]:not([class*=" w-"]):not([class^="w-"]):not([class*=" h-"]):not([class^="h-"]):not([class*="rounded-full"]),

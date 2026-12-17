@@ -1,12 +1,12 @@
 <div class="fixed {{ auth()->check() ? 'bottom-20 lg:bottom-5' : 'bottom-4 sm:bottom-5' }} right-3 sm:right-5 z-50 animate-bounce-slow group">
     
     <!-- Outer glow / shadow effect behind the card -->
-    <div class="absolute -inset-1 bg-gradient-to-r from-primary-600 to-sky-400 rounded-2xl blur-xs opacity-20 group-hover:opacity-35 transition duration-500"></div>
+    <div class="absolute -inset-1 bg-gradient-to-r from-primary-600 to-primary-500 rounded-2xl blur-xs opacity-20 group-hover:opacity-35 transition duration-500"></div>
     
     <div class="relative rounded-2xl p-2 sm:p-2.5 lg:p-3 shadow-xl border border-white/90 flex items-center gap-2 sm:gap-2.5 lg:gap-3 hover:scale-105 hover:-translate-y-1 transition-all duration-300 w-[190px] sm:w-[220px] lg:w-[240px] overflow-hidden bg-cover bg-center" style="background-image: url('{{ asset('images/donation (1).jpg') }}');">
         
         <!-- Gradient Overlay -->
-        <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-sky-100/70"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-primary-100/70"></div>
         <div class="absolute inset-0 bg-gradient-to-t from-white/60 via-transparent to-white/40 pointer-events-none"></div>
 
         <!-- Thumbnail Image -->
@@ -45,11 +45,11 @@
     @keyframes img-pulse {
         0%, 100% {
             transform: scale(1);
-            box-shadow: 0 2px 6px rgba(0, 156, 166, 0.15);
+            box-shadow: 0 2px 6px rgba(9, 94, 112, 0.2);
         }
         50% {
             transform: scale(1.08);
-            box-shadow: 0 4px 10px rgba(0, 156, 166, 0.3);
+            box-shadow: 0 4px 10px rgba(9, 94, 112, 0.35);
         }
     }
     .animate-img-pulse {

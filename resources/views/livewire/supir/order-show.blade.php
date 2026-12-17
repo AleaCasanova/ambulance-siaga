@@ -1,4 +1,10 @@
-<div wire:poll.5s class="space-y-6 mb-8 -mt-4 sm:-mt-6">
+<div wire:poll.5s class="space-y-6 mb-8 -mt-4 sm:-mt-6"
+     x-data="driverWatchdog(@js($watchdogAlert), '{{ $order->status }}')"
+     x-init="init()"
+     @watchdog-evaluated.window="onBackendUpdate($event.detail)"
+     @watchdog-snoozed.window="onSnoozed($event.detail)"
+     @watchdog-gps-sample.window="onGpsSample($event.detail)"
+     @watchdog-demo-trigger.window="triggerDemo()">
 
     <!-- 1. Header Operasional Misi (Clean, No AI Gradient) -->
     <div class="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -6,11 +12,13 @@
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider
                     @if($order->status === 'selesai') bg-emerald-50 text-emerald-700 border border-emerald-200
+                    @elseif($order->status === 'menunggu_konfirmasi_supir') bg-amber-50 text-amber-800 border border-amber-200
                     @elseif(in_array($order->status, ['menuju_lokasi', 'membawa_pasien', 'diproses'])) bg-sky-50 text-sky-700 border border-sky-200
                     @else bg-slate-100 text-slate-700 border border-slate-200 @endif">
-                    <span class="w-2 h-2 rounded-full @if($order->status !== 'selesai') bg-sky-600 animate-ping @else bg-emerald-600 @endif"></span>
+                    <span class="w-2 h-2 rounded-full @if($order->status === 'selesai') bg-emerald-600 @elseif($order->status === 'menunggu_konfirmasi_supir') bg-amber-500 animate-ping @else bg-sky-600 animate-ping @endif"></span>
                     <span>
-                        @if($order->status === 'diproses') TUGAS DITERIMA
+                        @if($order->status === 'menunggu_konfirmasi_supir') MENUNGGU KONFIRMASI
+                        @elseif($order->status === 'diproses') TUGAS DITERIMA
                         @elseif($order->status === 'menuju_lokasi') MENUJU PENJEMPUTAN
                         @elseif($order->status === 'membawa_pasien') MENUJU RUMAH SAKIT
                         @elseif($order->status === 'selesai') TUGAS SELESAI
@@ -47,10 +55,42 @@
         </div>
     </div>
 
-    <!-- 2. State Machine Action Console (1 Primary Action Berdasarkan Tahapan Misi) -->
+    <!-- Flash Notification Alerts -->
+    @if(session()->has('success'))
+        <div x-data="{ show: true }" x-show="show" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>{{ session('success') }}</span>
+            </div>
+            <button @click="show = false" class="text-emerald-700 font-bold text-sm hover:text-emerald-900">&times;</button>
+        </div>
+    @endif
+
+    @if(session()->has('warning'))
+        <div x-data="{ show: true }" x-show="show" class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <span>{{ session('warning') }}</span>
+            </div>
+            <button @click="show = false" class="text-amber-700 font-bold text-sm hover:text-amber-900">&times;</button>
+        </div>
+    @endif
+
+    @if(session()->has('error'))
+        <div x-data="{ show: true }" x-show="show" class="p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs font-semibold flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-4 h-4 text-red-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>{{ session('error') }}</span>
+            </div>
+            <button @click="show = false" class="text-red-700 font-bold text-sm hover:text-red-900">&times;</button>
+        </div>
+    @endif
+
+    <!-- 2. State Machine Action Console (1 Primary Action Berdasarkan Tahapan Misi Secara Berurutan) -->
     <div class="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-xs space-y-6">
         @php
             $currentStep = match($order->status) {
+                'menunggu_konfirmasi_supir' => 0,
                 'diproses' => 1,
                 'menuju_lokasi' => 2,
                 'membawa_pasien' => 3,
@@ -61,13 +101,24 @@
 
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-5 border-b border-slate-100">
             <div>
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cyan-50 text-cyan-800 border border-cyan-200/70 mb-2">
-                    <span class="w-2 h-2 rounded-full bg-cyan-500 animate-pulse"></span>
-                    <span>Tahap Operasional Sekarang • Langkah {{ $currentStep }} dari 4</span>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider
+                    @if($order->status === 'menunggu_konfirmasi_supir') bg-amber-50 text-amber-800 border border-amber-200/70
+                    @elseif($order->status === 'selesai') bg-emerald-50 text-emerald-800 border border-emerald-200/70
+                    @else bg-cyan-50 text-cyan-800 border border-cyan-200/70 @endif mb-2">
+                    <span class="w-2 h-2 rounded-full @if($order->status === 'menunggu_konfirmasi_supir') bg-amber-500 animate-pulse @elseif($order->status === 'selesai') bg-emerald-500 @else bg-primary-500 animate-pulse @endif"></span>
+                    <span>
+                        @if($order->status === 'menunggu_konfirmasi_supir')
+                            Menunggu Konfirmasi Penugasan Anda
+                        @else
+                            Tahap Operasional Sekarang • Langkah {{ $currentStep }} dari 4
+                        @endif
+                    </span>
                 </div>
                 <h2 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
-                    @if($order->status === 'diproses')
-                        Tugas Diterima — Siap Meluncur ke Lokasi Jemput
+                    @if($order->status === 'menunggu_konfirmasi_supir')
+                        Penugasan Masuk — Konfirmasi Kesediaan Misi
+                    @elseif($order->status === 'diproses')
+                        Tugas Diterima — Siap Meluncur ke Titik Jemput
                     @elseif($order->status === 'menuju_lokasi')
                         Ambulans Sedang Bergerak Menuju Titik Jemput
                     @elseif($order->status === 'membawa_pasien')
@@ -78,7 +129,7 @@
                 </h2>
             </div>
 
-            <!-- Primary Action Button Berdasarkan State -->
+            <!-- Primary Action Button Berdasarkan State (Hanya Tampil Berurutan Bertahap) -->
             <div class="flex flex-wrap items-center gap-3">
                 @php
                     $targetNavLat = ($order->status === 'membawa_pasien') ? ($order->tujuan_lat ?: ($order->rumahSakit?->lat ?? '')) : $order->jemput_lat;
@@ -86,45 +137,76 @@
                     $targetNavLabel = ($order->status === 'membawa_pasien') ? 'Navigasi RS Tujuan' : 'Navigasi Titik Jemput';
                 @endphp
 
-                @if($targetNavLat && $targetNavLng && $order->status !== 'selesai')
+                @if($targetNavLat && $targetNavLng && !in_array($order->status, ['menunggu_konfirmasi_supir', 'selesai']))
                     <a href="https://www.google.com/maps/dir/?api=1&destination={{ $targetNavLat }},{{ $targetNavLng }}"
                        target="_blank"
-                       class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-700 hover:text-cyan-700 font-bold text-xs shadow-2xs transition-all">
-                        <svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                       class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-700 hover:text-primary-700 font-bold text-xs shadow-2xs transition-all">
+                        <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         <span>{{ $targetNavLabel }} (Google Maps)</span>
                     </a>
                 @endif
 
-                @if($order->status === 'diproses')
+                @if($order->status === 'menunggu_konfirmasi_supir')
+                    <button type="button"
+                            wire:click="rejectTask"
+                            wire:confirm="Yakin ingin menolak penugasan evakuasi medis ini? Pesanan akan dikembalikan ke antrean dispatcher."
+                            class="inline-flex items-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        <span>Tolak Penugasan</span>
+                    </button>
+                    <button type="button"
+                            wire:click="updateStatus('diproses')"
+                            class="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                        <span>✓ Terima & Konfirmasi Tugas</span>
+                    </button>
+                @elseif($order->status === 'diproses')
                     <button type="button"
                             wire:click="updateStatus('menuju_lokasi')"
-                            class="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 active:scale-[0.98] text-white font-extrabold text-xs shadow-md shadow-cyan-600/20 transition-all">
+                            class="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-xl bg-primary-600 hover:bg-primary-700 active:scale-[0.98] text-white font-extrabold text-xs shadow-md shadow-primary-600/20 transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                        <span>Mulai Menuju Penjemputan</span>
+                        <span>Tahap 1: Mulai Bergerak ke Titik Jemput &rarr;</span>
                     </button>
                 @elseif($order->status === 'menuju_lokasi')
                     <button type="button"
                             wire:click="updateStatus('membawa_pasien')"
-                            class="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 active:scale-[0.98] text-white font-extrabold text-xs shadow-md shadow-cyan-600/20 transition-all">
+                            class="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-xl bg-primary-600 hover:bg-primary-700 active:scale-[0.98] text-white font-extrabold text-xs shadow-md shadow-primary-600/20 transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        <span>Konfirmasi Tiba & Angkut Pasien ke RS</span>
+                        <span>Tahap 2: Pasien Sudah Naik (Bawa ke RS) &rarr;</span>
                     </button>
                 @elseif($order->status === 'membawa_pasien')
                     <button type="button"
                             wire:click="updateStatus('selesai')"
-                            wire:confirm="Konfirmasi pasien telah tiba dengan aman di Rumah Sakit dan tugas evakuasi selesai?"
-                            class="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 active:scale-[0.98] text-white font-extrabold text-xs shadow-md shadow-cyan-600/20 transition-all">
+                            wire:confirm="Konfirmasi pasien telah tiba dengan selamat di Rumah Sakit dan tugas evakuasi medis selesai?"
+                            class="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        <span>Selesaikan Tugas di Rumah Sakit</span>
+                        <span>Tahap 3: Tiba di RS & Selesaikan Evakuasi</span>
                     </button>
                 @elseif($order->status === 'selesai')
-                    <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-50 text-cyan-800 text-xs font-bold border border-cyan-200 shadow-2xs">
-                        <svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                        <span>Misi Evakuasi Selesai</span>
-                    </span>
+                    <div class="flex items-center gap-2">
+                        <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200 shadow-2xs">
+                            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            <span>Misi Evakuasi Selesai</span>
+                        </span>
+                        <a href="{{ route('supir.tugas.index') }}"
+                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all">
+                            <span>Kembali ke Tugas &rarr;</span>
+                        </a>
+                    </div>
                 @endif
             </div>
         </div>
+
+        @if($order->status === 'menunggu_konfirmasi_supir')
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-lg">⚠️</span>
+                    <span class="font-semibold leading-relaxed">
+                        Penugasan baru telah dikirimkan oleh Operator Dispatcher. Harap klik <strong>&ldquo;Terima & Konfirmasi Tugas&rdquo;</strong> untuk memulai tahapan evakuasi, atau <strong>&ldquo;Tolak Penugasan&rdquo;</strong> jika armada/kondisi tidak memungkinkan.
+                    </span>
+                </div>
+            </div>
+        @endif
 
         <!-- Stepper Progress Bar (Clean, Balanced & Modern Track) -->
         @php
@@ -166,7 +248,7 @@
                         <!-- Connector Line to Next Step -->
                         @if($idx < count($stepList) - 1)
                             <div class="absolute top-3.5 sm:top-4 left-1/2 w-full h-[2px] -translate-y-1/2 bg-slate-200 z-0 overflow-hidden">
-                                <div class="h-full bg-cyan-600 transition-all duration-500 {{ $isLineActive ? 'w-full' : 'w-0' }}"></div>
+                                <div class="h-full bg-primary-600 transition-all duration-500 {{ $isLineActive ? 'w-full' : 'w-0' }}"></div>
                             </div>
                         @endif
 
@@ -174,7 +256,7 @@
                         <div class="relative z-10 flex items-center justify-center mb-2.5">
                             @if($isCompleted)
                                 <!-- Completed: Solid cyan circle with checkmark -->
-                                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-cyan-600 text-white flex items-center justify-center shadow-xs ring-4 ring-white transition-all">
+                                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-600 text-white flex items-center justify-center shadow-xs ring-4 ring-white transition-all">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M5 13l4 4L19 7"/>
                                     </svg>
@@ -182,8 +264,8 @@
                             @elseif($isActive)
                                 <!-- Active: Pulsing cyan badge with step number -->
                                 <div class="relative flex items-center justify-center">
-                                    <span class="absolute w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-cyan-500/25 animate-ping"></span>
-                                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-cyan-600 text-white flex items-center justify-center shadow-md shadow-cyan-600/30 ring-4 ring-cyan-100 font-extrabold text-xs transition-all">
+                                    <span class="absolute w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-primary-500/25 animate-ping"></span>
+                                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary-600 text-white flex items-center justify-center shadow-md shadow-primary-600/30 ring-4 ring-primary-100 font-extrabold text-xs transition-all">
                                         {{ $step['num'] }}
                                     </div>
                                 </div>
@@ -204,7 +286,7 @@
                                 {{ $step['title'] }}
                             </h4>
                             <p class="text-[10px] sm:text-[11px] mt-1 leading-snug hidden sm:block
-                                @if($isActive) text-cyan-700 font-semibold
+                                @if($isActive) text-primary-700 font-semibold
                                 @elseif($isCompleted) text-slate-500
                                 @else text-slate-400 @endif">
                                 {{ $step['desc'] }}
@@ -265,7 +347,7 @@
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                             <span class="uppercase text-[10px]">Tujuan Rumah Sakit / IGD</span>
                         </div>
-                        <p class="font-bold text-slate-900 text-sm pl-5">{{ $order->tujuan_lokasi ?? $order->rumahSakit?->nama ?? 'RSUD Cilacap' }}</p>
+                        <p class="font-bold text-slate-900 text-sm pl-5">{{ $order->tujuan_lokasi ?? $order->rumahSakit?->nama ?? 'RS Rujukan Terdekat' }}</p>
                     </div>
                 </div>
 
@@ -383,16 +465,27 @@
 
                 <div class="space-y-2 text-xs">
                     <div class="flex justify-between py-1 border-b border-slate-50">
-                        <span class="text-slate-500">Nama Pelapor:</span>
-                        <span class="font-bold text-slate-800">{{ $order->user?->name ?? $order->nama_pasien }}</span>
+                        <span class="text-slate-500">Nama Pelapor / Pendamping:</span>
+                        <span class="font-bold text-slate-800 text-right">
+                            {{ $order->nama_pendamping ?: ($order->user?->name ?? $order->nama_pasien) }}
+                            @if($order->hubungan_pendamping)
+                                <span class="text-slate-500 font-normal">({{ $order->hubungan_pendamping }})</span>
+                            @endif
+                        </span>
                     </div>
                     <div class="flex justify-between py-1 border-b border-slate-50">
-                        <span class="text-slate-500">No. WhatsApp Pelapor:</span>
-                        <span class="font-bold text-emerald-600">{{ $order->no_hp_kontak ?: '-' }}</span>
+                        <span class="text-slate-500">No. WhatsApp Kontak:</span>
+                        <span class="font-bold text-emerald-600">{{ $order->no_hp_pendamping ?: ($order->no_hp_kontak ?: '-') }}</span>
                     </div>
                     <div class="flex justify-between py-1 border-b border-slate-50">
-                        <span class="text-slate-500">NIK Pasien:</span>
-                        <span class="font-mono text-slate-700">{{ $order->nik_pasien ?: '-' }}</span>
+                        <span class="text-slate-500">NIK &amp; Jumlah Pendamping:</span>
+                        <span class="font-mono text-slate-700">{{ $order->nik_pasien ?: '-' }} &bull; {{ $order->jumlah_pendamping ?: 1 }} Org</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-slate-50">
+                        <span class="text-slate-500">Kelengkapan Dokumen:</span>
+                        <span class="font-bold {{ ($order->foto_ktp && $order->foto_kk) ? 'text-emerald-700' : 'text-amber-600' }}">
+                            {{ $order->foto_ktp ? 'KTP ✓' : 'KTP -' }} &bull; {{ $order->foto_kk ? 'KK ✓' : 'KK -' }}
+                        </span>
                     </div>
                     @if($order->diagnosa_medis)
                         <div class="py-1">
@@ -465,7 +558,7 @@
                 <div class="mt-3 p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-100 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 text-[11px] sm:text-xs">
                     <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
                         <div class="flex items-center gap-1.5 font-bold text-slate-700">
-                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#0891B2] inline-block flex-shrink-0"></span>
+                            <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#077A97] inline-block flex-shrink-0"></span>
                             <span>Ambulans Siaga</span>
                         </div>
                         <div class="flex items-center gap-1.5 font-bold text-slate-700" x-show="!['membawa_pasien', 'selesai'].includes(orderStatus)">
@@ -482,57 +575,92 @@
                     </div>
                 </div>
 
-                <!-- GPS Controller Footer -->
+                <!-- GPS Telemetry & Controller Footer -->
                 @if(in_array($order->status, ['menuju_lokasi', 'membawa_pasien', 'diproses']))
-                    <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3"
+                    <div class="mt-4 pt-3 border-t border-slate-100 space-y-3"
                          x-data="gpsTracker(@this)"
                          x-init="init()">
                         
-                        <div class="flex items-center flex-wrap gap-2">
-                            <!-- Tombol Auto-Drive Simulasi Otomatis -->
-                            <button type="button"
-                                    @click="toggleAutoDrive()"
-                                    :class="autoDriving ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-amber-500/25 ring-2 ring-amber-300' : 'bg-primary-600 hover:bg-primary-700 text-white shadow-primary-600/25'"
-                                    class="px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md flex items-center gap-2 cursor-pointer active:scale-95">
-                                <template x-if="!autoDriving">
-                                    <span class="flex items-center gap-1.5">
-                                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                        <span>▶ Mulai Simulasi Otomatis</span>
+                        <!-- Bar Utama: GPS Satelit Nyata (Driver Hardware) -->
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div class="flex items-center flex-wrap gap-2.5">
+                                <!-- Tombol Utama GPS Fisik Satelit -->
+                                <button type="button"
+                                        x-show="gpsSupported"
+                                        @click="toggleGps()"
+                                        :class="gpsActive ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/25 ring-2 ring-emerald-300' : 'bg-slate-900 hover:bg-slate-800 text-white'"
+                                        class="px-4 py-2.5 rounded-xl text-xs font-extrabold shadow-md transition-all flex items-center gap-2 cursor-pointer active:scale-95">
+                                    <span class="relative flex h-2.5 w-2.5">
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full" :class="gpsActive ? 'bg-white opacity-75' : 'bg-slate-400'"></span>
+                                        <span class="relative inline-flex rounded-full h-2.5 w-2.5" :class="gpsActive ? 'bg-white' : 'bg-slate-300'"></span>
                                     </span>
-                                </template>
-                                <template x-if="autoDriving">
-                                    <span class="flex items-center gap-1.5">
-                                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
-                                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                                        <span>⏸ Jeda Simulasi</span>
-                                    </span>
-                                </template>
-                            </button>
+                                    <span x-text="gpsActive ? '🛰️ Siaran GPS Satelit: AKTIF' : '🛰️ Aktifkan Siaran GPS HP'"></span>
+                                </button>
 
-                            <!-- Tombol Manual 1 Step -->
-                            <button type="button"
-                                    wire:click="simulateGpsStep"
-                                    class="px-3 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition-all shadow-xs active:scale-95 cursor-pointer">
-                                Maju 1 Step
-                            </button>
+                                <span x-show="gpsActive" class="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 flex items-center gap-1.5">
+                                    <span>📍</span>
+                                    <span x-text="lastCoords || 'Mencari sinyal satelit...'"></span>
+                                </span>
 
-                            <!-- Tombol GPS Fisik -->
+                                <span x-show="!gpsActive" class="text-[11px] text-slate-500 font-medium">
+                                    Klik tombol untuk menyiarkan posisi ambulans secara langsung ke pasien.
+                                </span>
+                            </div>
+
+                            <!-- Tombol Buka/Tutup Alat Demo & Pengujian Internal -->
                             <button type="button"
-                                    x-show="gpsSupported"
-                                    @click="toggleGps()"
-                                    :class="gpsActive ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'"
-                                    class="px-3 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer">
-                                <span class="w-2 h-2 rounded-full" :class="gpsActive ? 'bg-white animate-ping' : 'bg-slate-400'"></span>
-                                <span x-text="gpsActive ? 'GPS Fisik: ON' : 'GPS Fisik HP/Laptop'"></span>
+                                    @click="showDemoTools = !showDemoTools"
+                                    class="text-[11px] font-bold px-3 py-1.5 rounded-lg border transition-colors flex items-center gap-1.5 cursor-pointer"
+                                    :class="showDemoTools ? 'bg-amber-50 text-amber-800 border-amber-300' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 border-slate-200'">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                <span x-text="showDemoTools ? 'Tutup Alat Demo' : 'Mode Demo & Pengujian'"></span>
                             </button>
                         </div>
 
-                        <div class="flex items-center gap-2">
-                            <span x-show="autoDriving" class="text-[11px] font-bold text-primary-600 flex items-center gap-1">
-                                <span class="w-2 h-2 rounded-full bg-primary-500 animate-pulse"></span>
-                                <span>Ambulans melaju otomatis...</span>
-                            </span>
-                            <span x-show="gpsActive" class="text-[11px] text-emerald-700 font-medium" x-text="'Koordinat: ' + (lastCoords || 'Menghubungkan...')"></span>
+                        <!-- Panel Collapsible Alat Pengujian / Demo (Tersembunyi secara default) -->
+                        <div x-show="showDemoTools" x-transition class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+                            <div class="flex items-center flex-wrap gap-2">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-800 uppercase tracking-wider">
+                                    Simulasi Demo
+                                </span>
+                                <!-- Tombol Auto-Drive Simulasi Otomatis -->
+                                <button type="button"
+                                        @click="toggleAutoDrive()"
+                                        :class="autoDriving ? 'bg-amber-500 hover:bg-amber-600 text-white shadow-amber-500/25 ring-2 ring-amber-300' : 'bg-primary-600 hover:bg-primary-700 text-white shadow-primary-600/25'"
+                                        class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer active:scale-95">
+                                    <template x-if="!autoDriving">
+                                        <span class="flex items-center gap-1">
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                            <span>Mulai Simulasi Otomatis</span>
+                                        </span>
+                                    </template>
+                                    <template x-if="autoDriving">
+                                        <span class="flex items-center gap-1">
+                                            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                                            <span>Jeda Simulasi</span>
+                                        </span>
+                                    </template>
+                                </button>
+
+                                <!-- Tombol Manual 1 Step -->
+                                <button type="button"
+                                        wire:click="simulateGpsStep"
+                                        class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-semibold transition-all shadow-2xs active:scale-95 cursor-pointer">
+                                    Maju 1 Langkah
+                                </button>
+
+                                <!-- Tombol Uji Alarm Watchdog (Demo Atasan) -->
+                                <button type="button"
+                                        @click="$dispatch('watchdog-demo-trigger')"
+                                        class="px-3 py-1.5 rounded-[5px] bg-white hover:bg-red-50 text-red-700 border border-red-200 text-xs font-bold transition-colors cursor-pointer">
+                                    Uji Alarm Diam
+                                </button>
+                            </div>
+
+                            <p class="text-[11px] text-slate-500 italic">
+                                *Gunakan mode simulasi untuk presentasi / uji coba tanpa pergerakan ambulans nyata di jalan.
+                            </p>
                         </div>
                     </div>
                 @endif
@@ -655,6 +783,53 @@
                     this.fitAllMarkers();
                 },
 
+                _slideRafId: null,
+
+                slideToPosition(targetLat, targetLng, duration = 1800) {
+                    if (!this.ambMarker) return;
+                    const startLatLng = this.ambMarker.getLatLng();
+                    const startLat = startLatLng.lat;
+                    const startLng = startLatLng.lng;
+
+                    const deltaDist = Math.hypot(targetLat - startLat, targetLng - startLng);
+                    if (deltaDist < 0.000005) {
+                        return;
+                    }
+
+                    if (this._slideRafId) {
+                        cancelAnimationFrame(this._slideRafId);
+                        this._slideRafId = null;
+                    }
+
+                    const startTime = performance.now();
+
+                    const step = (currentTime) => {
+                        const elapsed = currentTime - startTime;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const ease = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+                        const curLat = startLat + (targetLat - startLat) * ease;
+                        const curLng = startLng + (targetLng - startLng) * ease;
+
+                        this.ambMarker.setLatLng([curLat, curLng]);
+                        if (this.ambMarker.engine3D) {
+                            this.ambMarker.engine3D.updatePosition(curLat, curLng);
+                        }
+
+                        if (progress < 1) {
+                            this._slideRafId = requestAnimationFrame(step);
+                        } else {
+                            this.ambMarker.setLatLng([targetLat, targetLng]);
+                            if (this.ambMarker.engine3D) {
+                                this.ambMarker.engine3D.updatePosition(targetLat, targetLng);
+                            }
+                            this._slideRafId = null;
+                        }
+                    };
+
+                    this._slideRafId = requestAnimationFrame(step);
+                },
+
                 updateAmbulancePos(newLat, newLng, updatedStatus) {
                     let statusChanged = false;
                     if (updatedStatus && updatedStatus !== this.orderStatus) {
@@ -666,10 +841,7 @@
                         this.ambLat = newLat;
                         this.ambLng = newLng;
                         if (this.ambMarker) {
-                            this.ambMarker.setLatLng([newLat, newLng]);
-                            if (this.ambMarker.engine3D) {
-                                this.ambMarker.engine3D.updatePosition(newLat, newLng);
-                            }
+                            this.slideToPosition(newLat, newLng, 1800);
                         }
                     }
 
@@ -769,7 +941,7 @@
                             await this.fetchOsrmRoute(
                                 this.ambMarker.getLatLng(),
                                 this.rsMarker.getLatLng(),
-                                '#0891B2', 5.5, 0.95, currentReq
+                                '#077A97', 5.5, 0.95, currentReq
                             );
                         }
                         return;
@@ -800,7 +972,7 @@
                         await this.fetchOsrmRoute(
                             this.ambMarker.getLatLng(),
                             this.jemputMarker.getLatLng(),
-                            '#0891B2', 5.5, 0.95, currentReq
+                            '#077A97', 5.5, 0.95, currentReq
                         );
                     }
                 },
@@ -823,6 +995,7 @@
         function gpsTracker(livewireComponent) {
             return {
                 gpsActive: false,
+                showDemoTools: false,
                 autoDriving: false,
                 autoDriveInterval: null,
                 gpsSupported: 'geolocation' in navigator,
@@ -875,8 +1048,8 @@
 
                     const options = {
                         enableHighAccuracy: true,
-                        timeout: 15000,
-                        maximumAge: 5000
+                        timeout: 10000,
+                        maximumAge: 0 // Wajib fresh satellite fix untuk real-time navigation
                     };
 
                     this.watchId = navigator.geolocation.watchPosition(
@@ -904,25 +1077,313 @@
                     const lng = position.coords.longitude;
                     const speed = position.coords.speed ? Math.round(position.coords.speed * 3.6) : 0;
                     const heading = position.coords.heading ? Math.round(position.coords.heading) : 0;
+                    const accuracy = position.coords.accuracy ? Math.round(position.coords.accuracy) : null;
 
-                    this.lastCoords = lat.toFixed(5) + ', ' + lng.toFixed(5);
+                    this.lastCoords = lat.toFixed(5) + ', ' + lng.toFixed(5) + (accuracy ? ' (±' + accuracy + 'm)' : '');
 
                     livewireComponent.call('updateGpsLocation', lat, lng, speed, heading);
+                    window.dispatchEvent(new CustomEvent('watchdog-gps-sample', {
+                        detail: { lat, lng, speed }
+                    }));
 
-                    if (window.supirMapInstance && window.supirMapInstance.ambMarker) {
-                        window.supirMapInstance.ambMarker.setLatLng([lat, lng]);
-                        window.supirMapInstance.map.panTo([lat, lng]);
+                    if (window.supirMapInstance) {
+                        window.supirMapInstance.updateAmbulancePos(lat, lng);
+                        if (window.supirMapInstance.map) {
+                            window.supirMapInstance.map.panTo([lat, lng]);
+                        }
                     }
                 },
 
                 onPositionError(error) {
                     console.warn('[GPS Error]', error.message);
                     if (error.code === error.PERMISSION_DENIED) {
-                        alert('Izin lokasi ditolak. Aktifkan izin lokasi di pengaturan browser Anda.');
+                        alert('Izin lokasi ditolak. Aktifkan izin lokasi (GPS) di pengaturan browser smartphone Anda.');
                         this.stopGps();
                     }
                 }
             };
         }
+
+        function driverWatchdog(initialAlert, initialStatus) {
+            return {
+                orderStatus: initialStatus,
+                alertOpen: false,
+                soundMuted: false,
+                showReasonBox: false,
+                snoozedUntil: 0,
+                alertData: {
+                    reason: null,
+                    title: '',
+                    message: '',
+                    idle_seconds: 0,
+                    distance_to_target_m: null,
+                },
+                anchorLat: null,
+                anchorLng: null,
+                anchorAt: Date.now(),
+                alarmTimer: null,
+                idleCheckTimer: null,
+
+                init() {
+                    if (initialAlert && initialAlert.is_alert) {
+                        this.activateAlert(initialAlert);
+                    }
+
+                    // Pantau terus per 10 detik untuk kasus driver mengaktifkan GPS HP tapi tidak bergerak
+                    this.idleCheckTimer = setInterval(() => {
+                        if (!['diproses', 'menuju_lokasi', 'membawa_pasien'].includes(this.orderStatus)) {
+                            this.stopAlarm();
+                            return;
+                        }
+                        if (Date.now() < this.snoozedUntil) return;
+
+                        if (this.anchorLat !== null && this.anchorLng !== null) {
+                            const localIdleSec = Math.floor((Date.now() - this.anchorAt) / 1000);
+                            const threshold = this.orderStatus === 'diproses' ? 120 : 180;
+                            if (localIdleSec >= threshold && !this.alertOpen) {
+                                const menit = Math.max(1, Math.floor(localIdleSec / 60));
+                                this.activateAlert({
+                                    is_alert: true,
+                                    reason: this.orderStatus === 'diproses' ? 'belum_berangkat' : 'berhenti_di_jalan',
+                                    title: this.orderStatus === 'diproses'
+                                        ? 'Segera Berangkat ke Lokasi Pasien'
+                                        : 'Armada Terdeteksi Berhenti di Titik yang Sama',
+                                    message: `Posisi armada belum bergeser selama ${menit} menit. Segera lanjutkan perjalanan atau laporkan kendala.`,
+                                    idle_seconds: localIdleSec,
+                                    distance_to_target_m: this.alertData.distance_to_target_m,
+                                });
+                            }
+                        }
+                    }, 10000);
+                },
+
+                haversineMeters(lat1, lng1, lat2, lng2) {
+                    const R = 6371000;
+                    const toRad = (d) => d * Math.PI / 180;
+                    const dLat = toRad(lat2 - lat1);
+                    const dLng = toRad(lng2 - lng1);
+                    const a = Math.sin(dLat / 2) ** 2
+                        + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+                    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+                },
+
+                onGpsSample(sample) {
+                    if (!sample || !sample.lat || !sample.lng) return;
+
+                    if (this.anchorLat === null || this.anchorLng === null) {
+                        this.anchorLat = sample.lat;
+                        this.anchorLng = sample.lng;
+                        this.anchorAt = Date.now();
+                        return;
+                    }
+
+                    const movedM = this.haversineMeters(this.anchorLat, this.anchorLng, sample.lat, sample.lng);
+                    // Jika armada bergerak >= 30 meter atau kecepatan > 5 km/jam, reset anchor & hentikan alarm otomatis
+                    if (movedM >= 30 || (sample.speed && sample.speed > 5)) {
+                        this.anchorLat = sample.lat;
+                        this.anchorLng = sample.lng;
+                        this.anchorAt = Date.now();
+                        if (this.alertOpen) {
+                            this.stopAlarm();
+                        }
+                    }
+                },
+
+                onBackendUpdate(rawPayload) {
+                    const payload = Array.isArray(rawPayload) ? (rawPayload[0] || {}) : (rawPayload || {});
+                    if (payload.status) {
+                        this.orderStatus = payload.status;
+                    }
+                    if (payload.snoozed) {
+                        this.stopAlarm();
+                        return;
+                    }
+                    if (Date.now() < this.snoozedUntil) return;
+
+                    if (payload.is_alert) {
+                        this.activateAlert(payload);
+                    } else if (payload.near_target) {
+                        this.stopAlarm();
+                    }
+                },
+
+                onSnoozed(rawPayload) {
+                    const payload = Array.isArray(rawPayload) ? (rawPayload[0] || {}) : (rawPayload || {});
+                    const minutes = payload.minutes || 5;
+                    this.snoozedUntil = Date.now() + (minutes * 60 * 1000);
+                    this.anchorAt = Date.now();
+                    this.stopAlarm();
+                },
+
+                triggerDemo() {
+                    this.snoozedUntil = 0;
+                    this.soundMuted = false;
+                    this.activateAlert({
+                        is_alert: true,
+                        reason: this.orderStatus === 'diproses' ? 'belum_berangkat' : 'berhenti_di_jalan',
+                        title: this.orderStatus === 'diproses'
+                            ? 'Segera Berangkat ke Lokasi Pasien'
+                            : 'Armada Terdeteksi Berhenti di Titik yang Sama',
+                        message: 'Simulasi Watchdog: Armada terdeteksi diam di koordinat awal. Segera menuju titik penjemputan atau laporkan kendala jalan ke Operator.',
+                        idle_seconds: 185,
+                        distance_to_target_m: 1450,
+                    });
+                },
+
+                activateAlert(data) {
+                    const wasClosed = !this.alertOpen;
+                    this.alertData = { ...this.alertData, ...data };
+                    this.alertOpen = true;
+                    this.showReasonBox = false;
+
+                    if (wasClosed) {
+                        this.playAlertTone();
+                        if (navigator.vibrate) {
+                            navigator.vibrate([350, 150, 350]);
+                        }
+                        if (this.alarmTimer) clearInterval(this.alarmTimer);
+                        this.alarmTimer = setInterval(() => {
+                            if (this.alertOpen && !this.soundMuted) {
+                                this.playAlertTone();
+                                if (navigator.vibrate) {
+                                    navigator.vibrate([300, 150, 300]);
+                                }
+                            }
+                        }, 12000);
+                    }
+                },
+
+                stopAlarm() {
+                    this.alertOpen = false;
+                    this.showReasonBox = false;
+                    if (this.alarmTimer) {
+                        clearInterval(this.alarmTimer);
+                        this.alarmTimer = null;
+                    }
+                },
+
+                acknowledgeContinue() {
+                    // Reset anchor timer 3 menit saat driver menekan Lanjutkan Perjalanan
+                    this.anchorAt = Date.now();
+                    this.snoozedUntil = Date.now() + (90 * 1000);
+                    this.stopAlarm();
+                },
+
+                playAlertTone() {
+                    if (this.soundMuted) return;
+                    try {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return;
+                        const ctx = new AudioCtx();
+                        if (ctx.state === 'suspended') {
+                            ctx.resume();
+                        }
+
+                        const now = ctx.currentTime;
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+
+                        osc.frequency.setValueAtTime(880, now);
+                        osc.frequency.setValueAtTime(660, now + 0.18);
+                        osc.frequency.setValueAtTime(880, now + 0.36);
+                        osc.frequency.setValueAtTime(660, now + 0.54);
+
+                        gain.gain.setValueAtTime(0.01, now);
+                        gain.gain.linearRampToValueAtTime(0.28, now + 0.04);
+                        gain.gain.setValueAtTime(0.28, now + 0.62);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.9);
+                    } catch (e) {
+                        console.warn('Watchdog audio notice:', e);
+                    }
+                }
+            };
+        }
     </script>
+
+    <!-- Modal Pengingat Watchdog Supir (Anti-AI-Slop Editorial Style) -->
+    <div x-show="alertOpen"
+         x-transition.opacity.duration.150ms
+         style="display: none;"
+         class="fixed inset-0 z-[120] bg-slate-950/75 flex items-center justify-center p-4">
+        <div class="bg-white rounded-[5px] border border-slate-200 border-l-4 border-l-red-600 max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="p-6 space-y-4">
+                <!-- Editorial Eyebrow -->
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-[2px] bg-red-600 shrink-0"></span>
+                        <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-red-700">
+                            Pengingat Pengemudi
+                        </span>
+                    </div>
+                    <button type="button"
+                            @click="soundMuted = !soundMuted"
+                            class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[5px] border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer"
+                            x-text="soundMuted ? 'Suara: Bisu' : 'Suara: Aktif'">
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900 tracking-tight leading-snug" x-text="alertData.title"></h3>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed" x-text="alertData.message"></p>
+                </div>
+
+                <!-- Ringkasan Metrik Singkat -->
+                <div class="grid grid-cols-2 gap-3 p-3 rounded-[5px] bg-slate-50 border border-slate-200 text-xs">
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Durasi Diam</span>
+                        <span class="font-mono font-bold text-slate-900" x-text="Math.max(1, Math.floor((alertData.idle_seconds || 0) / 60)) + ' Menit'"></span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Jarak ke Tujuan</span>
+                        <span class="font-mono font-bold text-slate-900"
+                              x-text="alertData.distance_to_target_m !== null ? (alertData.distance_to_target_m >= 1000 ? (alertData.distance_to_target_m / 1000).toFixed(1) + ' km' : alertData.distance_to_target_m + ' m') : '-'"></span>
+                    </div>
+                </div>
+
+                <!-- Pilihan Alasan Kendala Lapangan (Tunda 5 Menit & Lapor ke Operator) -->
+                <div x-show="showReasonBox" x-transition class="p-3.5 rounded-[5px] bg-slate-50 border border-slate-200 space-y-2">
+                    <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-700">Pilih Alasan Kendala (Dilaporkan ke Operator):</span>
+                    <div class="grid grid-cols-1 gap-2">
+                        @foreach(['Macet Lalu Lintas Parah', 'Isi BBM / Kendala Teknis Kendaraan', 'Koordinasi Alamat dengan Keluarga Pasien'] as $alasan)
+                            <button type="button"
+                                    wire:click="snoozeWatchdogAlert('{{ $alasan }}')"
+                                    class="w-full text-left px-3 py-2 rounded-[5px] bg-white hover:bg-[#EDF6F8] border border-slate-200 hover:border-[#077A97] text-xs font-semibold text-slate-800 transition-colors cursor-pointer">
+                                {{ $alasan }}
+                            </button>
+                        @endforeach
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Utama -->
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    @if($order->status === 'diproses')
+                        <button type="button"
+                                wire:click="updateStatus('menuju_lokasi')"
+                                @click="stopAlarm()"
+                                class="flex-1 py-2.5 px-4 rounded-[5px] bg-[#077A97] hover:bg-[#095E70] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                            Mulai Menuju Lokasi
+                        </button>
+                    @else
+                        <button type="button"
+                                @click="acknowledgeContinue()"
+                                class="flex-1 py-2.5 px-4 rounded-[5px] bg-[#077A97] hover:bg-[#095E70] text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                            Lanjutkan Perjalanan
+                        </button>
+                    @endif
+
+                    <button type="button"
+                            @click="showReasonBox = !showReasonBox"
+                            class="py-2.5 px-4 rounded-[5px] bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                        Laporkan Kendala
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

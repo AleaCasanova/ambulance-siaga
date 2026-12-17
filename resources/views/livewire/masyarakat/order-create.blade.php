@@ -1,6 +1,6 @@
 <div class="bg-slate-50 min-h-screen">
     <!-- Dedicated Hero Section: Pemesanan Ambulans Darurat -->
-    <section class="relative pt-20 overflow-hidden bg-[#002b2f]">
+    <section class="relative pt-20 overflow-hidden bg-[#077A97]">
         <!-- Background Image (Evakuasi Pasien & Respon Cepat Medis) -->
         <div class="absolute inset-0 z-0 bg-cover bg-center"
              style="background-image: url('{{ asset('images/beranda_utama_bg.jpg') }}');">
@@ -12,11 +12,11 @@
         <!-- Hero Content -->
         <div class="max-w-7xl mx-auto px-6 lg:px-12 min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] flex items-center relative z-20 py-14 sm:py-16">
             <div class="max-w-3xl text-left text-white pr-4 lg:pr-12">
-                <!-- Badge -->
-                <div class="mb-4 sm:mb-5">
-                    <span class="inline-flex items-center gap-2 bg-black/45 backdrop-blur-md text-white border border-white/20 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-md">
-                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                        <span>LAYANAN DARURAT 24 JAM • BEBAS BIAYA</span>
+                <!-- Editorial Eyebrow -->
+                <div class="inline-flex items-center gap-3 mb-4 sm:mb-5">
+                    <span class="w-8 h-[2px] bg-amber-400 shrink-0"></span>
+                    <span class="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-white/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                        Layanan Darurat 24 Jam &bull; Tanpa Tarif
                     </span>
                 </div>
 
@@ -27,20 +27,19 @@
 
                 <!-- Subtitle -->
                 <p class="text-xs sm:text-base lg:text-lg text-slate-100 mb-8 max-w-2xl leading-relaxed font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                    Layanan pemesanan ambulans gawat darurat dan evakuasi medis terintegrasi 24 jam untuk rujukan rumah sakit, pertolongan pertama, dan penjemputan pasien secara 100% gratis.
+                    Layanan pemesanan ambulans gawat darurat dan evakuasi medis terintegrasi 24 jam untuk rujukan rumah sakit, pertolongan pertama, dan penjemputan pasien secara 100% tanpa tarif.
                 </p>
 
                 <!-- Action Buttons -->
                 <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                     <a href="#form-pemesanan" 
                        class="inline-flex items-center justify-center gap-2 border-2 border-white text-white hover:bg-white hover:text-primary-600 px-6 sm:px-8 py-3 sm:py-3.5 rounded-lg font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-[0_4px_15px_rgba(0,0,0,0.4)] hover:shadow-xl active:scale-95 bg-black/25 backdrop-blur-xs">
-                        <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
                         <span>Isi Formulir Pemesanan</span>
-                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
                     </a>
 
                     <a href="tel:{{ str_replace('-', '', $telepon ?? '081234567890') }}" 
-                       class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-[0_4px_15px_rgba(0,156,166,0.4)] hover:shadow-lg active:scale-95">
+                       class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-[0_4px_15px_rgba(9,94,112,0.4)] hover:shadow-lg active:scale-95">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                         <span>Hotline: {{ $telepon ?? '0812-3456-7890' }}</span>
                     </a>
@@ -54,21 +53,41 @@
         <!-- Section Header -->
         <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/80 pb-6">
             <div>
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black bg-white text-primary-600 border border-primary-100 shadow-2xs uppercase tracking-wider mb-2">
-                    <span class="w-2 h-2 rounded-full bg-primary-500 animate-ping"></span>
-                    Formulir Kedaruratan & Peta Digital
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Formulir Pemesanan Ambulans</h2>
-                <p class="text-slate-500 text-xs sm:text-sm mt-1 max-w-xl font-medium">Lengkapi form atau klik langsung pada Peta Interaktif untuk menentukan lokasi penjemputan secara presisi.</p>
+                <div class="flex items-center gap-3 mb-2.5">
+                    <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Formulir Kedaruratan &amp; Peta Digital</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] font-black text-slate-900 leading-tight tracking-tight">Formulir Pemesanan Ambulans</h2>
+                <p class="text-slate-600 text-xs sm:text-sm mt-1.5 max-w-xl font-medium">Lengkapi data pasien atau tentukan titik penjemputan secara presisi melalui peta interaktif.</p>
             </div>
 
             <div class="flex items-center gap-2 self-start sm:self-auto">
-                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-primary-700 text-xs font-black border border-primary-100 shadow-2xs">
-                    <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                    Layanan 100% Bebas Biaya
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+                    Layanan 100% Tanpa Tarif
                 </span>
             </div>
         </div>
+
+        <!-- Pengingat Halus Pesanan Sebelumnya yang Datanya Belum Lengkap (Tidak Memblokir Darurat) -->
+        @if(isset($incompleteOrders) && $incompleteOrders->count() > 0)
+            @php $firstIncomplete = $incompleteOrders->first(); @endphp
+            <div class="mb-8 bg-white rounded-xl border border-amber-200 border-l-4 border-l-amber-500 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">
+                            Perhatian: {{ $incompleteOrders->count() }} Pesanan Belum Melengkapi Data
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Pesanan <span class="font-mono font-bold text-slate-800">#{{ $firstIncomplete->kode_order }}</span> ({{ $firstIncomplete->nama_pasien }}) belum melengkapi data pasien &amp; dokumen KTP/KK. Anda tetap dapat memesan untuk kondisi darurat, namun mohon segera melengkapi data pesanan sebelumnya.
+                    </p>
+                </div>
+                <a href="{{ route('masyarakat.order.complete', $firstIncomplete->id) }}"
+                   class="shrink-0 inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-primary-600 hover:bg-primary-700 text-white font-bold text-xs uppercase tracking-wider transition-colors">
+                    Lengkapi Sekarang
+                </a>
+            </div>
+        @endif
 
         <!-- Main Grid: Form (Left) & Leaflet Map (Right) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8"
@@ -89,11 +108,73 @@
          x-init="initMap(); $watch('$wire.rumah_sakit_id', (val) => { selectedRsId = val ? parseInt(val) : null; updateHospitalMarker(selectedRsId); })">
 
         <!-- Left Column: Form Pemesanan -->
-        <div class="lg:col-span-6 bg-white/95 backdrop-blur-md rounded-3xl border border-white/60 p-6 sm:p-8 shadow-2xl shadow-slate-200/50 relative overflow-hidden">
-            <!-- Decorative Blob -->
-            <div class="absolute -top-24 -right-24 w-48 h-48 bg-primary-600/15 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs relative overflow-hidden">
             
-            <form wire:submit="submitOrder" class="space-y-6 relative z-10">
+            <form wire:submit="submitOrder" class="space-y-5 relative z-10">
+
+                <!-- Switcher Pasien Rutin vs Pasien Baru (Tampil jika sudah login & memiliki pasien tersimpan) -->
+                @if(auth()->check() && isset($savedPasiens) && $savedPasiens->count() > 0)
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Jenis Pasien</span>
+                            <div class="inline-flex p-0.5 bg-white rounded-lg border border-slate-200">
+                                <button type="button" wire:click="setTipePasien('rutin')"
+                                        class="px-3.5 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer {{ $tipe_pasien === 'rutin' ? 'bg-primary-600 text-white' : 'text-slate-600 hover:text-primary-700' }}">
+                                    Pasien Rutin ({{ $savedPasiens->count() }})
+                                </button>
+                                <button type="button" wire:click="setTipePasien('baru')"
+                                        class="px-3.5 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer {{ $tipe_pasien === 'baru' ? 'bg-primary-600 text-white' : 'text-slate-600 hover:text-primary-700' }}">
+                                    Pasien Baru
+                                </button>
+                            </div>
+                        </div>
+
+                        @if($tipe_pasien === 'rutin')
+                            <div>
+                                <select wire:model.live="selected_pasien_id"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-primary-600 focus:ring-4 focus:ring-primary-600/10 text-xs sm:text-sm font-bold text-slate-800">
+                                    @foreach($savedPasiens as $sp)
+                                        <option value="{{ $sp->id }}">
+                                            {{ $sp->nama_pasien }} {{ $sp->nik ? '• NIK ' . $sp->nik : '' }} {{ $sp->foto_ktp ? '• KTP Tersimpan' : '' }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                <p class="text-[11px] text-slate-500 mt-1.5">
+                                    Data identitas &amp; dokumen KTP/KK pasien terpilih otomatis digunakan tanpa perlu mengisi ulang formulir.
+                                </p>
+                            </div>
+                        @endif
+                    </div>
+                @endif
+
+                <!-- Pemohon / Pendamping (Jika yang memesan bukan pasien sendiri) -->
+                <div class="p-4 rounded-xl bg-slate-50/70 border border-slate-200/70 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <div class="sm:col-span-5">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                Pemohon / Pendamping
+                            </label>
+                            <select wire:model.live="hubungan_pendamping"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-primary-600 focus:ring-4 focus:ring-primary-600/10 text-xs sm:text-sm font-semibold text-slate-800">
+                                <option value="Diri Sendiri">Diri Sendiri</option>
+                                <option value="Keluarga / Kerabat">Keluarga / Kerabat</option>
+                                <option value="Tetangga / Pengurus Wilayah">Tetangga / Pengurus Wilayah</option>
+                                <option value="Saksi Kejadian">Saksi Kejadian (Darurat)</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-7">
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">
+                                Nama &amp; Kontak Pemohon
+                            </label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" wire:model="nama_pendamping" placeholder="Nama pemohon"
+                                       class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-primary-600 text-xs sm:text-sm font-medium">
+                                <input type="text" wire:model="no_hp_pendamping" placeholder="No. WA aktif"
+                                       class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-primary-600 text-xs sm:text-sm font-medium">
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- Nama & Usia Pasien -->
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
@@ -110,8 +191,8 @@
                         <label class="block text-xs font-bold text-slate-700 mb-1.5">
                             Usia Pasien <span class="text-red-500">*</span>
                         </label>
-                        <input type="number" min="0" wire:model="usia_pasien"
-                               placeholder="Cth: 45"
+                        <input type="text" wire:model="usia_pasien"
+                               placeholder="Cth: 45 Tahun"
                                class="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-primary-600 focus:ring-4 focus:ring-primary-600/10 text-sm font-medium transition-all">
                         @error('usia_pasien') <p class="text-xs text-red-600 font-medium mt-1">{{ $message }}</p> @enderror
                     </div>
@@ -143,26 +224,36 @@
                 <div id="mobile-map-slot" wire:ignore class="block lg:hidden">
                     <!-- Map Card Container -->
                     <div id="map-card-wrapper" class="w-full">
-                        <div class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-slate-200/80 p-4 sm:p-5 shadow-lg shadow-slate-200/50 flex flex-col relative overflow-hidden">
-                            <!-- Decorative Blob -->
-                            <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-primary-600/15 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col relative overflow-hidden">
                             
-                            <div class="flex items-center justify-between gap-3 mb-3 relative z-10">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3 relative z-10">
                                 <div>
                                     <h2 class="font-bold text-slate-800 text-xs sm:text-sm md:text-base flex items-center gap-1.5 sm:gap-2">
                                         <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-primary-600"></span>
-                                        <span>Peta Penentuan Titik Jemput (Cilacap)</span>
+                                        <span>Peta Penentuan Titik Penjemputan</span>
                                     </h2>
-                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Klik di mana saja pada peta untuk menentukan koordinat.</p>
+                                    <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Klik peta atau gunakan GPS untuk menentukan koordinat.</p>
                                 </div>
-                                <button type="button" @click="resetToDefault()"
-                                        class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-slate-100 hover:bg-primary-600/10 hover:text-primary-600 text-slate-700 transition-all flex items-center gap-1 flex-shrink-0 border border-slate-200/60 shadow-2xs">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                    </svg>
-                                    <span>Pusat Cilacap</span>
-                                </button>
+                                <div class="flex items-center gap-2 flex-shrink-0">
+                                    <button type="button" @click="locateByGps()" :disabled="isLocatingGps"
+                                            class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold bg-primary-600 hover:bg-primary-700 disabled:opacity-60 disabled:cursor-wait text-white transition-all flex items-center gap-1.5 shadow-sm shadow-primary-600/20 cursor-pointer">
+                                        <svg x-show="!isLocatingGps" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0013 3.06V1h-2v2.06A8.994 8.994 0 003.06 11H1v2h2.06A8.994 8.994 0 0011 20.94V23h2v-2.06A8.994 8.994 0 0020.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/>
+                                        </svg>
+                                        <svg x-show="isLocatingGps" x-cloak class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                        <span x-text="isLocatingGps ? 'Mencari GPS...' : 'Lokasi Saya (GPS)'"></span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- GPS Error Alert -->
+                            <div x-show="gpsError" x-transition style="display: none;"
+                                 class="mb-3 px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-center justify-between gap-2 relative z-10">
+                                <span x-text="gpsError"></span>
+                                <button type="button" @click="gpsError = null" class="text-rose-500 hover:text-rose-700 font-bold cursor-pointer">&times;</button>
                             </div>
 
                             <!-- Leaflet Container: Ukuran Kotak 1:1 di Mobile, Tinggi Optimal di Desktop -->
@@ -378,18 +469,18 @@
                 </div>
 
                 <!-- Camera Verification -->
-                <div x-data="cameraVerificationComponent()" class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50/50">
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-10 h-10 rounded-full bg-primary-600/10 flex items-center justify-center text-primary-600">
+                <div x-data="cameraVerificationComponent()" class="p-5 rounded-2xl border border-slate-200/90 bg-slate-50/80">
+                    <div class="flex items-center gap-3.5 mb-3.5">
+                        <div class="w-11 h-11 rounded-xl bg-primary-50 border border-primary-200/70 flex items-center justify-center text-primary-700 shrink-0 shadow-2xs">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
                             </svg>
                         </div>
                         <div>
-                            <h3 class="font-bold text-slate-800 text-sm">Foto Kondisi Pasien / Lokasi (Wajib) <span class="text-red-500">*</span></h3>
+                            <h3 class="font-extrabold text-slate-900 text-sm">Foto Kondisi Pasien / Lokasi (Wajib) <span class="text-red-500">*</span></h3>
                             <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                                Ambil foto langsung menggunakan kamera perangkat. GPS dan alamat akan tercatat otomatis pada foto sebagai bukti validasi pesanan.
+                                Ambil foto langsung di lokasi kejadian. Koordinat GPS dan timestamp akan otomatis tercatat sebagai bukti validasi pesanan.
                             </p>
                         </div>
                     </div>
@@ -457,18 +548,18 @@
                 <div class="pt-4">
                     <button type="submit"
                             wire:loading.attr="disabled"
-                            class="w-full py-4 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#009CA6]/30 flex items-center justify-center gap-3 transition-all">
-                        <span wire:loading.remove>KIRIM PESANAN DARURAT SEKARANG</span>
+                            class="w-full py-3.5 sm:py-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] active:scale-[0.99] text-white font-extrabold text-sm sm:text-base tracking-wider uppercase shadow-md shadow-red-600/20 hover:shadow-lg hover:shadow-red-600/30 transition-all cursor-pointer flex items-center justify-center">
+                        <span wire:loading.remove>Kirim Pesanan Darurat Sekarang</span>
                         <span wire:loading class="flex items-center gap-2">
                             <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                             </svg>
-                            MENGIRIM KE OPERATOR...
+                            <span>Memproses Pesanan...</span>
                         </span>
                     </button>
                     <p class="text-center text-xs text-slate-400 mt-2.5 font-medium">
-                        Pesanan langsung masuk ke Pusat Kendali Ambulans Siaga Cilacap.
+                        Pesanan langsung masuk ke Pusat Kendali Ambulans Siaga &bull; Tanpa Tarif 100%
                     </p>
                 </div>
 
@@ -499,6 +590,8 @@
                 routeDistance: '',
                 routeEta: '',
                 routeSummary: '',
+                isLocatingGps: false,
+                gpsError: null,
 
                 calculateDistance(lat1, lon1, lat2, lon2) {
                     if (lat1 === undefined || lon1 === undefined || lat2 === undefined || lon2 === undefined || isNaN(lat1) || isNaN(lon1) || isNaN(lat2) || isNaN(lon2)) return 999999;
@@ -624,7 +717,7 @@
                                 ? window.getPatientPin3DIcon({ size: 28, draggable: true })
                                 : L.divIcon({
                                     className: 'custom-jemput-icon',
-                                    html: `<div style="background: linear-gradient(135deg, #EF4444, #DC2626); width: 34px; height: 34px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(239,68,68,0.5); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: move;">📍</div>`,
+                                    html: `<div style="background: linear-gradient(135deg, #EF4444, #DC2626); width: 34px; height: 34px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 12px rgba(239,68,68,0.5); display: flex; align-items: center; justify-content: center; cursor: move;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 7.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3" fill="white"/></svg></div>`,
                                     iconSize: [34, 34],
                                     iconAnchor: [17, 34]
                                 });
@@ -732,7 +825,7 @@
                             ? window.getHospital3DIcon({ size: 48 })
                             : L.divIcon({
                                 className: 'custom-rs-icon',
-                                html: `<div style="background: linear-gradient(135deg, #10B981, #059669); width: 36px; height: 36px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 10px rgba(16,185,129,0.4); display: flex; align-items: center; justify-content: center; font-size: 18px;">🏥</div>`,
+                                html: `<div style="background: linear-gradient(135deg, #077A97, #077A97); width: 36px; height: 36px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 10px rgba(9,94,112,0.4); display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M10 4a1 1 0 011-1h2a1 1 0 011 1v5h5a1 1 0 011 1v2a1 1 0 01-1 1h-5v5a1 1 0 01-1 1h-2a1 1 0 01-1-1v-5H5a1 1 0 01-1-1v-2a1 1 0 011-1h5V4z"/></svg></div>`,
                                 iconSize: [36, 36],
                                 iconAnchor: [18, 18]
                             });
@@ -741,7 +834,7 @@
                             title: rsNama,
                             icon: rsIcon
                         }).addTo(this.map)
-                        .bindPopup(`<b>🏥 Rumah Sakit Rujukan:</b><br>${rsNama}`)
+                        .bindPopup(`<b>Rumah Sakit Rujukan:</b><br>${rsNama}`)
                         .openPopup();
 
                         const bounds = L.latLngBounds([ [this.lat, this.lng], [rsLat, rsLng] ]);
@@ -771,7 +864,7 @@
                             ? window.getHospital3DIcon({ size: 48 })
                             : L.divIcon({
                                 className: 'custom-rs-icon',
-                                html: `<div style="background: linear-gradient(135deg, #10B981, #059669); width: 36px; height: 36px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 10px rgba(16,185,129,0.4); display: flex; align-items: center; justify-content: center; font-size: 18px;">🏥</div>`,
+                                html: `<div style="background: linear-gradient(135deg, #077A97, #077A97); width: 36px; height: 36px; border-radius: 50%; border: 3px solid white; box-shadow: 0 4px 10px rgba(9,94,112,0.4); display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M10 4a1 1 0 011-1h2a1 1 0 011 1v5h5a1 1 0 011 1v2a1 1 0 01-1 1h-5v5a1 1 0 01-1 1h-2a1 1 0 01-1-1v-5H5a1 1 0 01-1-1v-2a1 1 0 011-1h5V4z"/></svg></div>`,
                                 iconSize: [36, 36],
                                 iconAnchor: [18, 18]
                             });
@@ -780,7 +873,7 @@
                             title: rs.nama,
                             icon: rsIcon
                         }).addTo(this.map)
-                        .bindPopup(`<b>🏥 Rumah Sakit Rujukan 3D:</b><br>${rs.nama}`);
+                        .bindPopup(`<b>Rumah Sakit Rujukan:</b><br>${rs.nama}`);
                     }
 
                     if (rsLat && rsLng) {
@@ -837,7 +930,56 @@
                     }).addTo(this.map);
                 },
 
+                locateByGps() {
+                    if (!navigator.geolocation) {
+                        this.gpsError = 'Browser Anda tidak mendukung fitur GPS / Geolocation.';
+                        return;
+                    }
+
+                    this.isLocatingGps = true;
+                    this.gpsError = null;
+
+                    navigator.geolocation.getCurrentPosition(
+                        (position) => {
+                            const gpsLat = position.coords.latitude;
+                            const gpsLng = position.coords.longitude;
+
+                            this.isLocatingGps = false;
+                            this.setMarkerPosition(gpsLat, gpsLng);
+
+                            if (this.map) {
+                                this.map.setView([gpsLat, gpsLng], 16, { animate: true });
+                            }
+                            if (this.marker) {
+                                this.marker.openPopup();
+                            }
+                        },
+                        (error) => {
+                            this.isLocatingGps = false;
+                            switch (error.code) {
+                                case error.PERMISSION_DENIED:
+                                    this.gpsError = 'Izin akses lokasi ditolak. Aktifkan izin lokasi di browser Anda.';
+                                    break;
+                                case error.POSITION_UNAVAILABLE:
+                                    this.gpsError = 'Informasi lokasi tidak tersedia saat ini.';
+                                    break;
+                                case error.TIMEOUT:
+                                    this.gpsError = 'Waktu pencarian lokasi habis. Silakan coba lagi.';
+                                    break;
+                                default:
+                                    this.gpsError = 'Gagal mendapatkan lokasi GPS.';
+                            }
+                        },
+                        {
+                            enableHighAccuracy: true,
+                            timeout: 10000,
+                            maximumAge: 0
+                        }
+                    );
+                },
+
                 resetToDefault() {
+                    this.gpsError = null;
                     this.setMarkerPosition(-7.7188, 109.0159);
                 }
             }

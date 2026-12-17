@@ -35,7 +35,7 @@ class AdminNotificationService
                 'title'   => 'Pendaftaran Driver Baru',
                 'message' => "Driver '{$user->name}' ({$user->email}) mendaftar (SIM: {$sim}, Plat: {$plat}). Menunggu verifikasi admin.",
                 'type'    => 'warning',
-                'url'     => route('admin.users.index'),
+                'url'     => route('filament.admin.resources.pengguna.index'),
                 'is_read' => false,
             ]);
 
@@ -78,7 +78,7 @@ class AdminNotificationService
                 'title'   => 'Pendaftaran Mitra Baru',
                 'message' => "Mitra '{$lembaga}' (PJ: {$user->name}, {$user->email}) mendaftar. Menunggu verifikasi admin.",
                 'type'    => 'warning',
-                'url'     => route('admin.users.index'),
+                'url'     => route('filament.admin.resources.pengguna.index'),
                 'is_read' => false,
             ]);
 
@@ -121,7 +121,7 @@ class AdminNotificationService
                 'title'   => "{$roleName} Terverifikasi OTP (Siap Diaktifkan)",
                 'message' => "Akun {$roleName} '{$user->name}' ({$user->email}) telah memverifikasi kode OTP dan siap untuk diverifikasi/diaktifkan.",
                 'type'    => 'info',
-                'url'     => route('admin.users.index'),
+                'url'     => route('filament.admin.resources.pengguna.index'),
                 'is_read' => false,
             ]);
         }

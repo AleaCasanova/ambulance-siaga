@@ -322,6 +322,23 @@ class SupirController extends Controller
         }
 
         $newStatus = $request->status;
+
+        // Validasi alur tahapan berurutan (State Machine Transition Map)
+        $allowedTransitions = [
+            'menunggu_konfirmasi_supir' => ['diproses'],
+            'diproses'                  => ['menuju_lokasi'],
+            'menuju_lokasi'             => ['membawa_pasien'],
+            'membawa_pasien'            => ['selesai'],
+        ];
+
+        $allowedNext = $allowedTransitions[$order->status] ?? [];
+        if (!in_array($newStatus, $allowedNext)) {
+            return response()->json([
+                'success' => false,
+                'message' => "Tahapan penjemputan harus diselesaikan secara berurutan. Anda tidak dapat melompati tahapan dari '{$order->status}' ke '{$newStatus}'."
+            ], 422);
+        }
+
         $keterangan = $request->keterangan;
 
         if (!$keterangan) {

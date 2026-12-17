@@ -2,7 +2,7 @@
 
 
     <!-- Dedicated Hero Section: Donasi (Sedekah Operasional Kemanusiaan) -->
-    <section class="relative pt-20 overflow-hidden bg-[#002b2f]">
+    <section class="relative pt-20 overflow-hidden bg-[#077A97]">
         <!-- Background Image (Penyaluran Donasi Kemanusiaan - Unik untuk Donasi) -->
         <div class="absolute inset-0 z-0 bg-cover bg-center"
              style="background-image: url('{{ asset('images/donation (4).jpg') }}');">
@@ -14,11 +14,11 @@
         <!-- Hero Content -->
         <div class="max-w-7xl mx-auto px-6 lg:px-12 min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] flex items-center relative z-20 py-14 sm:py-16">
             <div class="max-w-3xl text-left text-white pr-4 lg:pr-12">
-                <!-- Badge -->
-                <div class="mb-4 sm:mb-5">
-                    <span class="inline-flex items-center gap-2 bg-black/45 backdrop-blur-md text-white border border-white/20 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-md">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>PROGRAM KEMANUSIAAN & DONASI OPERASIONAL 24 JAM</span>
+                <!-- Editorial Eyebrow -->
+                <div class="inline-flex items-center gap-3 mb-4 sm:mb-5">
+                    <span class="w-8 h-[2px] bg-amber-400 shrink-0"></span>
+                    <span class="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-white/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                        Program Kemanusiaan &amp; Donasi Operasional 24 Jam
                     </span>
                 </div>
 
@@ -29,7 +29,7 @@
 
                 <!-- Subtitle -->
                 <p class="text-xs sm:text-base lg:text-lg text-slate-100 mb-8 max-w-2xl leading-relaxed font-medium drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                    Ribuan pasien gawat darurat dan keluarga kurang mampu menanti uluran tangan Anda. Donasi dan sedekah Anda menjadi energi kelangsungan operasional armada Ambulans Siaga 24 Jam secara 100% gratis bagi dhuafa.
+                    Ribuan pasien gawat darurat dan keluarga kurang mampu menanti uluran tangan Anda. Donasi dan sedekah Anda menjadi energi kelangsungan operasional armada Ambulans Siaga 24 Jam secara 100% tanpa tarif bagi dhuafa.
                 </p>
 
                 <!-- Action Buttons -->
@@ -42,7 +42,7 @@
                     </a>
 
                     <a href="tel:{{ preg_replace('/[^0-9]/', '', $telepon ?? '081234567890') }}" 
-                       class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-[0_4px_15px_rgba(0,156,166,0.4)] hover:shadow-lg active:scale-95">
+                       class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 sm:px-7 py-3 sm:py-3.5 rounded-lg font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-[0_4px_15px_rgba(9,94,112,0.4)] hover:shadow-lg active:scale-95">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                         <span>Hotline: {{ $telepon ?? '0812-3456-7890' }}</span>
                     </a>
@@ -52,36 +52,39 @@
     </section>
 
     <!-- Donation Section (Form & Info) -->
-    <section id="form-donasi" class="scroll-mt-20 py-16 px-6 lg:px-12 bg-slate-50 relative">
+    <section id="form-donasi" class="scroll-mt-20 py-16 px-6 lg:px-12 bg-[#F1F6F7] relative border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16">
             
             <!-- Left: Donation Form -->
             <div class="lg:w-[55%]">
-                <div class="bg-white rounded-2xl sm:rounded-[2.5rem] shadow-[0_20px_50px_rgb(0,0,0,0.05)] border border-slate-100 p-6 sm:p-8 md:p-12 relative overflow-hidden">
-                    <div class="absolute -top-12 -right-12 w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-primary-600/15 to-primary-600/5 pointer-events-none -z-0"></div>
-                    <div class="absolute -top-6 -right-6 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-primary-600/10 pointer-events-none -z-0"></div>
+                <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 p-6 sm:p-8 md:p-10 relative overflow-hidden">
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Formulir Infaq &amp; Sedekah</span>
+                    </div>
                     
-                    <h2 class="text-xl sm:text-3xl font-black text-slate-800 mb-1.5 sm:mb-2 relative z-10">Mulai Berdonasi</h2>
-                    <p class="text-xs sm:text-base text-slate-500 mb-6 sm:mb-8 font-medium relative z-10">Pilih nominal atau masukkan nominal donasi terbaik Anda.</p>
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-1.5 sm:mb-2 tracking-tight">Mulai Berdonasi</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-6 sm:mb-8 font-medium">Pilih nominal atau masukkan nominal donasi terbaik Anda.</p>
 
                     <form wire:submit.prevent="kirimDonasi" class="relative z-10">
                         <!-- Nominal Selection -->
                         <div class="mb-6">
-                            <label class="block text-sm font-medium text-slate-700 mb-3">Donasi Terbaik Anda</label>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-3">Donasi Terbaik Anda</label>
                             <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-3">
                                 @php
                                     $pilihanNominal = [
+                                        10000 => 'Rp 10rb',
+                                        50000 => 'Rp 50rb',
                                         100000 => 'Rp 100rb',
-                                        250000 => 'Rp 250rb',
                                         500000 => 'Rp 500rb',
                                         1000000 => 'Rp 1jt'
                                     ];
                                 @endphp
                                 @foreach($pilihanNominal as $nom => $label)
-                                    <button type="button" wire:click="$set('nominal', '{{ $nom }}')" class="py-2 px-4 rounded-xl border-2 text-center transition-all relative flex flex-col items-center justify-center @if($nominal == $nom) bg-primary-50 border-primary-600 text-primary-950 shadow-sm ring-1 ring-primary-600/30 @else bg-white border-slate-100 text-slate-600 hover:border-slate-200 shadow-sm @endif" style="min-height: 4.5rem;">
-                                        <div class="font-bold text-sm">{{ $label }}</div>
+                                    <button type="button" wire:click="$set('nominal', '{{ $nom }}')" class="py-2 px-4 rounded-xl border-2 text-center transition-all relative flex flex-col items-center justify-center cursor-pointer @if($nominal == $nom) bg-primary-50 border-primary-600 text-primary-950 shadow-xs ring-1 ring-primary-600/30 @else bg-white border-slate-200/80 text-slate-600 hover:border-slate-300 shadow-2xs @endif" style="min-height: 4.5rem;">
+                                        <div class="font-black text-sm">{{ $label }}</div>
                                         @if($nom == 100000)
-                                            <div class="text-[10px] text-slate-400 font-normal">sering dipilih</div>
+                                            <div class="text-[10px] text-slate-400 font-medium mt-0.5">sering dipilih</div>
                                         @endif
                                         @if($nominal == $nom)
                                             <div class="absolute top-1.5 right-1.5 text-primary-600 bg-white rounded-full leading-none shadow-xs">
@@ -90,9 +93,9 @@
                                         @endif
                                     </button>
                                 @endforeach
-                                <button type="button" wire:click="$set('nominal', 'lainnya')" class="py-2 px-4 rounded-xl border-2 text-center transition-all relative flex flex-col items-center justify-center @if($nominal == 'lainnya') bg-primary-50 border-primary-600 text-primary-950 shadow-sm ring-1 ring-primary-600/30 @else bg-white border-slate-100 text-slate-600 hover:border-slate-200 shadow-sm @endif" style="min-height: 4.5rem;">
-                                    <div class="font-bold text-sm">Nominal</div>
-                                    <div class="text-[10px] text-slate-400 font-normal">lainnya</div>
+                                <button type="button" wire:click="$set('nominal', 'lainnya')" class="py-2 px-4 rounded-xl border-2 text-center transition-all relative flex flex-col items-center justify-center cursor-pointer @if($nominal == 'lainnya') bg-primary-50 border-primary-600 text-primary-950 shadow-xs ring-1 ring-primary-600/30 @else bg-white border-slate-200/80 text-slate-600 hover:border-slate-300 shadow-2xs @endif" style="min-height: 4.5rem;">
+                                    <div class="font-black text-sm">Nominal</div>
+                                    <div class="text-[10px] text-slate-400 font-medium mt-0.5">lainnya</div>
                                     @if($nominal == 'lainnya')
                                         <div class="absolute top-1.5 right-1.5 text-primary-600 bg-white rounded-full leading-none shadow-xs">
                                             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
@@ -111,7 +114,7 @@
                         <!-- Data Donatur -->
                         <div class="space-y-4 mb-8">
                             <div>
-                                <input type="text" wire:model="nama" placeholder="Nama Lengkap" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 transition-all disabled:opacity-50 disabled:bg-slate-100 disabled:cursor-not-allowed" @if($isAnonim) disabled @endif>
+                                <input type="text" wire:model="nama" placeholder="Nama Lengkap" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 transition-all disabled:opacity-50 disabled:bg-slate-100 disabled:cursor-not-allowed" @if($isAnonim) disabled @endif>
                             </div>
                             
                             <!-- Toggle Anonim -->
@@ -123,20 +126,19 @@
                                 </label>
                             </div>
                             <div class="mb-8">
-                                <input type="tel" wire:model="whatsapp" placeholder="No Whatsapp atau Handphone" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 transition-all">
+                                <input type="tel" wire:model="whatsapp" placeholder="No Whatsapp atau Handphone" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 transition-all">
                             </div>
                             <div class="mb-8">
-                                <input type="email" wire:model="email" placeholder="Email (optional)" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 transition-all">
+                                <input type="email" wire:model="email" placeholder="Email (opsional)" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 transition-all">
                             </div>
                             <div class="mb-8">
-                                <textarea wire:model="pesan" rows="4" placeholder="Tuliskan pesan atau doa disini (optional)" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 transition-all resize-none"></textarea>
+                                <textarea wire:model="pesan" rows="4" placeholder="Tuliskan pesan atau doa disini (opsional)" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-800 focus:ring-2 focus:ring-primary-500/20 focus:border-primary-600 transition-all resize-none"></textarea>
                             </div>
                         </div>
 
                         <!-- CTA Button -->
-                        <button type="submit" class="w-full bg-primary-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-primary-700 transition-all flex justify-center items-center gap-2 group mt-2 shadow-md hover:shadow-lg">
-                            Kirim Donasi @if($nominal != 'lainnya' && $nominal) - Rp {{ number_format($nominal, 0, ',', '.') }} @elseif($nominal == 'lainnya' && $nominalLainnya) - Rp {{ number_format($nominalLainnya, 0, ',', '.') }} @endif
-                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white py-4 rounded-xl font-extrabold text-sm sm:text-base tracking-wider uppercase transition-all flex justify-center items-center gap-2 group mt-2 shadow-md hover:shadow-lg shadow-primary-600/25 cursor-pointer">
+                            <span>Kirim Donasi @if($nominal != 'lainnya' && $nominal) - Rp {{ number_format($nominal, 0, ',', '.') }} @elseif($nominal == 'lainnya' && $nominalLainnya) - Rp {{ number_format($nominalLainnya, 0, ',', '.') }} @endif</span>
                         </button>
                         @error('nominal')
                             <p class="text-red-500 text-sm mt-3 text-center font-medium">{{ $message }}</p>
@@ -146,68 +148,68 @@
             </div>
 
             <!-- Right: Info & Stats -->
-            <div class="lg:w-[45%] flex flex-col gap-10">
+            <div class="lg:w-[45%] flex flex-col gap-8">
                 <!-- Usage Cards Section -->
                 <div>
-                    <div class="mb-3 sm:mb-4">
-                        <span class="inline-block bg-white text-primary-600 border border-primary-100 shadow-xs font-black tracking-widest text-[10px] sm:text-xs px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full uppercase">
-                            Transparansi
-                        </span>
+                    <div class="flex items-center gap-3 mb-2.5">
+                        <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Transparansi Penyaluran</span>
                     </div>
                     <h3 class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight leading-tight mb-5">Donasi Anda Digunakan Untuk:</h3>
                     
                     <div class="space-y-4">
-                        <div class="bg-white p-5 rounded-2xl flex items-start gap-4 border border-slate-100 shadow-sm hover:shadow-md transition-shadow group">
-                            <div class="w-12 h-12 bg-sky-50 rounded-xl flex items-center justify-center text-sky-500 group-hover:bg-sky-500 group-hover:text-white transition-colors shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        <div class="bg-white p-5 rounded-2xl flex items-start gap-4 border border-slate-200/90 shadow-2xs hover:border-primary-600/40 hover:shadow-xs transition-all group">
+                            <div class="w-11 h-11 rounded-xl bg-primary-50 border border-primary-200/70 text-primary-700 flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-primary-600 group-hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-800 mb-1">Bahan Bakar Ambulans</h4>
-                                <p class="text-sm text-slate-500 leading-relaxed">Memastikan armada selalu siap menjemput pasien tanpa hambatan bensin.</p>
+                                <h4 class="font-extrabold text-slate-900 mb-1 text-sm sm:text-base">Bahan Bakar Ambulans</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Memastikan armada selalu siap menjemput dan mengantar pasien tanpa hambatan biaya BBM.</p>
                             </div>
                         </div>
 
-                        <div class="bg-white p-5 rounded-2xl flex items-start gap-4 border border-slate-100 shadow-sm hover:shadow-md transition-shadow group">
-                            <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-colors shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <div class="bg-white p-5 rounded-2xl flex items-start gap-4 border border-slate-200/90 shadow-2xs hover:border-primary-600/40 hover:shadow-xs transition-all group">
+                            <div class="w-11 h-11 rounded-xl bg-primary-50 border border-primary-200/70 text-primary-700 flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-primary-600 group-hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h6m-3-3v6m-2 11v-4a1 1 0 011-1h2a1 1 0 011 1v4h-4z"/></svg>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-800 mb-1">Perawatan & Pengadaan Alat Medis</h4>
-                                <p class="text-sm text-slate-500 leading-relaxed">Melengkapi isi dalam ambulans dengan peralatan medis yang memadai dan tabung oksigen.</p>
+                                <h4 class="font-extrabold text-slate-900 mb-1 text-sm sm:text-base">Perawatan &amp; Pengadaan Alat Medis</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Melengkapi kabin ambulans dengan tabung oksigen, tandu evakuasi, dan peralatan pertolongan pertama.</p>
                             </div>
                         </div>
 
-                        <div class="bg-white p-5 rounded-2xl flex items-start gap-4 border border-slate-100 shadow-sm hover:shadow-md transition-shadow group">
-                            <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-amber-500 group-hover:bg-amber-500 group-hover:text-white transition-colors shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        <div class="bg-white p-5 rounded-2xl flex items-start gap-4 border border-slate-200/90 shadow-2xs hover:border-primary-600/40 hover:shadow-xs transition-all group">
+                            <div class="w-11 h-11 rounded-xl bg-primary-50 border border-primary-200/70 text-primary-700 flex items-center justify-center shrink-0 shadow-2xs group-hover:bg-primary-600 group-hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                             </div>
                             <div>
-                                <h4 class="font-bold text-slate-800 mb-1">Dukungan Operasional Relawan</h4>
-                                <p class="text-sm text-slate-500 leading-relaxed">Memberikan dukungan konsumsi dan kebutuhan dasar bagi relawan medis dan supir.</p>
+                                <h4 class="font-extrabold text-slate-900 mb-1 text-sm sm:text-base">Dukungan Operasional Relawan</h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Memberikan dukungan konsumsi dan kebutuhan dasar bagi relawan medis dan supir siaga nonstop.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Animated Stats Counter -->
-                <div class="bg-primary-600 rounded-3xl p-8 text-white relative overflow-hidden" x-data="{ count: 0 }" x-init="setTimeout(() => { let start = 0; let end = 2665; let duration = 2000; let timer = setInterval(() => { start += Math.ceil(end/50); if(start >= end) { count = end; clearInterval(timer); } else { count = start; } }, 40); }, 500)">
-                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
-                    <div class="grid grid-cols-2 gap-8 relative z-10">
+                <div class="rounded-2xl p-7 text-white relative overflow-hidden border border-white/10 shadow-lg"
+                     style="background: #077A97;"
+                     x-data="{ count: 0 }" x-init="setTimeout(() => { let start = 0; let end = 2665; let duration = 2000; let timer = setInterval(() => { start += Math.ceil(end/50); if(start >= end) { count = end; clearInterval(timer); } else { count = start; } }, 40); }, 500)">
+                    <div class="grid grid-cols-2 gap-6 relative z-10">
                         <div>
-                            <p class="text-sky-100 text-sm font-bold uppercase tracking-wider mb-1">Total Donasi</p>
-                            <h4 class="text-2xl font-black">Rp 125<span class="text-lg text-sky-200">Jt+</span></h4>
+                            <p class="text-cyan-200 text-xs font-bold uppercase tracking-wider mb-1">Total Donasi</p>
+                            <h4 class="text-2xl font-black text-white">Rp {{ number_format($totalDonasi, 0, ',', '.') }}</h4>
                         </div>
                         <div>
-                            <p class="text-sky-100 text-sm font-bold uppercase tracking-wider mb-1">Donatur</p>
-                            <h4 class="text-2xl font-black">1.250<span class="text-lg text-sky-200">+</span></h4>
+                            <p class="text-cyan-200 text-xs font-bold uppercase tracking-wider mb-1">Donatur Terdaftar</p>
+                            <h4 class="text-2xl font-black text-white">{{ number_format($totalDonaturCount) }}<span class="text-lg text-cyan-200">+</span></h4>
                         </div>
                         <div>
-                            <p class="text-sky-100 text-sm font-bold uppercase tracking-wider mb-1">Pasien Terbantu</p>
-                            <h4 class="text-2xl font-black"><span x-text="count">2665</span><span class="text-lg text-sky-200">+</span></h4>
+                            <p class="text-cyan-200 text-xs font-bold uppercase tracking-wider mb-1">Pasien Terbantu</p>
+                            <h4 class="text-2xl font-black text-white"><span x-text="count">2665</span><span class="text-lg text-cyan-200">+</span></h4>
                         </div>
                         <div>
-                            <p class="text-sky-100 text-sm font-bold uppercase tracking-wider mb-1">Armada Aktif</p>
-                            <h4 class="text-2xl font-black">8<span class="text-lg text-sky-200"> Unit</span></h4>
+                            <p class="text-cyan-200 text-xs font-bold uppercase tracking-wider mb-1">Armada Aktif</p>
+                            <h4 class="text-2xl font-black text-white">3<span class="text-lg text-cyan-200"> Unit</span></h4>
                         </div>
                     </div>
                 </div>
@@ -220,14 +222,14 @@
     <section id="daftar-donatur" class="scroll-mt-20 py-16 px-6 lg:px-12 bg-white relative">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-10 sm:mb-12">
-                <div class="mb-3 sm:mb-4">
-                    <span class="inline-block bg-white text-primary-600 border border-primary-100 shadow-xs font-black tracking-widest text-[10px] sm:text-xs px-4 py-1.5 sm:px-5 sm:py-2 rounded-full uppercase">
-                        Transparansi & Amanah Donasi
-                    </span>
+                <div class="flex items-center justify-center gap-3 mb-2.5">
+                    <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Amanah &amp; Transparansi</span>
+                    <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
                 </div>
                 <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-3">Terima Kasih Kepada Para Donatur</h2>
-                <p class="text-slate-500 font-medium max-w-2xl mx-auto text-xs sm:text-base leading-relaxed">
-                    Jazakumullah Khairan Katsiran atas kebaikan Anda. Total terkumpul <strong class="text-primary-600 font-black">Rp {{ number_format($totalDonasi, 0, ',', '.') }}</strong> dari <strong class="text-slate-700">{{ $totalDonaturCount }} Orang Baik</strong> untuk operasional ambulans siaga gratis.
+                <p class="text-slate-600 font-medium max-w-2xl mx-auto text-xs sm:text-base leading-relaxed">
+                    Jazakumullah Khairan Katsiran atas kebaikan Anda. Total terkumpul <strong class="text-primary-700 font-black">Rp {{ number_format($totalDonasi, 0, ',', '.') }}</strong> dari <strong class="text-slate-900 font-bold">{{ $totalDonaturCount }} Orang Baik</strong> untuk operasional ambulans siaga tanpa tarif.
                 </p>
             </div>
 
@@ -290,7 +292,7 @@
                                             ['bg' => 'bg-amber-100', 'text' => 'text-amber-700'],
                                             ['bg' => 'bg-indigo-100', 'text' => 'text-indigo-700'],
                                             ['bg' => 'bg-rose-100', 'text' => 'text-rose-700'],
-                                            ['bg' => 'bg-teal-100', 'text' => 'text-teal-700'],
+                                            ['bg' => 'bg-primary-100', 'text' => 'text-primary-700'],
                                         ];
                                         $theme = $colors[($chunkIndex * 3 + $loop->index) % count($colors)];
                                     @endphp
@@ -389,7 +391,7 @@
                                         ['bg' => 'bg-amber-100', 'text' => 'text-amber-700'],
                                         ['bg' => 'bg-indigo-100', 'text' => 'text-indigo-700'],
                                         ['bg' => 'bg-rose-100', 'text' => 'text-rose-700'],
-                                        ['bg' => 'bg-teal-100', 'text' => 'text-teal-700'],
+                                        ['bg' => 'bg-primary-100', 'text' => 'text-primary-700'],
                                     ];
                                     $theme = $colors[$loop->index % count($colors)];
                                 @endphp
@@ -504,10 +506,10 @@
     <section class="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-12 bg-white overflow-hidden">
         
         <!-- Soft Blue Gradient Background -->
-        <div class="absolute inset-0 bg-gradient-to-b from-sky-50/40 via-white to-white pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-primary-50/50 via-white to-white pointer-events-none"></div>
 
         <!-- Soft Glow Behind Gallery (Right side) -->
-        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] md:w-[700px] h-[500px] md:h-[700px] bg-gradient-to-tr from-primary-600/5 to-sky-300/5 rounded-full blur-[80px] pointer-events-none"></div>
+        <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] md:w-[700px] h-[500px] md:h-[700px] bg-gradient-to-tr from-primary-600/5 to-primary-400/10 rounded-full blur-[80px] pointer-events-none"></div>
 
         <!-- Star of Life Watermark (Top Left) -->
         <div class="absolute -left-10 -top-10 pointer-events-none rotate-12 text-primary-600" style="opacity: 0.04;">
@@ -532,7 +534,7 @@
                     thumb: '{{ asset('images/beranda_utama_thumb.jpg') }}',
                     badge: 'Video Testimoni',
                     title: 'Video Testimoni: Respon Cepat Evakuasi Medis',
-                    desc: 'Ungkapan rasa syukur keluarga pasien saat diantar ke fasilitas kesehatan rujukan secara gratis dan tepat waktu.'
+                    desc: 'Ungkapan rasa syukur keluarga pasien saat diantar ke fasilitas kesehatan rujukan secara tanpa tarif dan tepat waktu.'
                 },
                 {
                     type: 'video',
@@ -588,16 +590,13 @@
                 
                 <!-- Left Column (Text & CTA) -->
                 <div class="w-full lg:w-[42%] flex flex-col justify-center text-center lg:text-left">
-                    <div class="mb-3 sm:mb-4">
-                        <span class="inline-flex items-center gap-2 bg-white text-primary-600 border border-primary-100 shadow-sm font-black tracking-widest text-[10px] sm:text-xs px-4 py-1.5 sm:px-5 sm:py-2 rounded-full uppercase w-fit mx-auto lg:mx-0">
-                            <svg class="w-3.5 h-3.5 text-primary-600" fill="currentColor" viewBox="0 0 20 20"><path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"/></svg>
-                            Dokumentasi Aksi Nyata & Video
-                        </span>
+                    <div class="flex items-center gap-3 mb-2.5 justify-center lg:justify-start">
+                        <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Aksi Nyata &amp; Dokumentasi</span>
                     </div>
                     <h2 class="text-2xl sm:text-3xl lg:text-[2.2rem] font-black text-slate-900 tracking-tight leading-tight sm:leading-snug mb-4 sm:mb-6">
                         Satu aksi kebaikan Anda hari ini, bisa jadi adalah jawaban atas doa mereka yang sedang dalam kesulitan darurat medis.
                     </h2>
-                    <div class="w-14 sm:w-16 h-1 bg-primary-600 rounded-full mb-6 sm:mb-8 mx-auto lg:mx-0"></div>
                     <div class="flex justify-center lg:justify-start">
                         <button onclick="document.getElementById('form-donasi').scrollIntoView({behavior: 'smooth'})" class="bg-primary-600 hover:bg-primary-700 text-white px-7 sm:px-8 py-3.5 sm:py-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 shadow-lg shadow-primary-600/25 hover:shadow-xl hover:shadow-primary-600/35 hover:-translate-y-1 active:scale-95 flex items-center gap-2.5 w-fit group cursor-pointer">
                             <span>Donasi Sekarang</span>
@@ -677,13 +676,13 @@
     <section class="py-12 sm:py-16 px-4 sm:px-6 lg:px-12 bg-slate-50 border-t border-slate-200/80">
         <div class="max-w-7xl mx-auto">
             <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-                <div class="mb-3 sm:mb-4">
-                    <span class="inline-block bg-white text-primary-600 border border-primary-100 shadow-xs font-black tracking-widest text-[10px] sm:text-xs px-4 py-1.5 sm:px-5 sm:py-2 rounded-full uppercase">
-                        Rating & Testimoni
-                    </span>
+                <div class="flex items-center justify-center gap-3 mb-2.5">
+                    <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
+                    <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Rating &amp; Testimoni</span>
+                    <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
                 </div>
                 <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight mb-2.5 sm:mb-3">Apa Kata Mereka?</h2>
-                <p class="text-slate-500 font-medium text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">Pengalaman nyata masyarakat, keluarga pasien, dan donatur terhadap layanan Ambulans Siaga.</p>
+                <p class="text-slate-600 font-medium text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">Pengalaman nyata masyarakat, keluarga pasien, dan donatur terhadap layanan Ambulans Siaga.</p>
             </div>
             
             <!-- ================= DESKTOP VIEW: 3 CARDS GRID (hidden md:grid) ================= -->
@@ -801,17 +800,15 @@
             </div>
 
             <!-- Interaktif: Form Kirim Pesan Kebaikan & Umpan Balik Layanan -->
-            <div class="max-w-2xl mx-auto bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-200/80 relative overflow-hidden">
-                <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-br from-primary-600/10 to-teal-500/5 pointer-events-none"></div>
-
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-xs border border-slate-200/90 relative overflow-hidden">
                 <div class="text-center mb-6">
-                    <div class="mb-3">
-                        <span class="inline-block bg-sky-50 text-primary-600 border border-primary-200/80 shadow-xs font-black tracking-widest text-[10px] sm:text-xs px-3.5 py-1.5 rounded-full uppercase">
-                            Umpan Balik Publik
-                        </span>
+                    <div class="flex items-center justify-center gap-3 mb-2.5">
+                        <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.2em] text-primary-700">Umpan Balik Publik</span>
+                        <span class="w-8 h-[2px] bg-primary-600 shrink-0"></span>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight leading-tight">Kirimkan Doa, Pesan Kebaikan, atau Ulasan Layanan</h3>
-                    <p class="text-slate-500 text-xs sm:text-sm mt-2 max-w-md mx-auto leading-relaxed">Pesan Anda akan tampil di halaman ini dan memberikan semangat bagi para pejuang kemanusiaan.</p>
+                    <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-md mx-auto leading-relaxed">Pesan Anda akan tampil di halaman ini dan memberikan semangat bagi para pejuang kemanusiaan.</p>
                 </div>
 
                 @if($feedbackSuccessMessage)
@@ -913,7 +910,7 @@
                     <!-- Kota / Domisili -->
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Kota / Domisili <span class="text-slate-400 font-normal">(Opsional)</span></label>
-                        <input type="text" wire:model="feedbackLokasi" placeholder="Contoh: Cilacap, Jawa Tengah" class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 text-xs sm:text-sm transition bg-white">
+                        <input type="text" wire:model="feedbackLokasi" placeholder="Contoh: Kota / Domisili Anda" class="w-full px-3.5 py-2.5 sm:py-3 rounded-xl border border-slate-200 focus:border-primary-600 focus:ring-2 focus:ring-primary-600/20 text-xs sm:text-sm transition bg-white">
                     </div>
 
                     <!-- Pesan Testimoni / Doa Kebaikan -->

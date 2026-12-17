@@ -21,8 +21,16 @@ class OrderIndex extends Component
             $this->redirectRoute('supir.dashboard');
             return;
         }
-        if ($user && ($user->hasRole('operator') || $user->hasRole('admin'))) {
-            $this->redirectRoute('operator.orders.index');
+        if ($user && $user->hasRole('admin')) {
+            $this->redirectRoute('filament.admin.resources.pesanan-darurat.index');
+            return;
+        }
+        if ($user && $user->hasRole('operator')) {
+            $this->redirectRoute('filament.operator.resources.pesanan-darurat.index');
+            return;
+        }
+        if ($user && $user->hasRole('mitra')) {
+            $this->redirectRoute('filament.mitra.resources.riwayat-pesanan.index');
             return;
         }
     }
